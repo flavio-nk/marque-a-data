@@ -685,12 +685,12 @@ class Component extends DCLogic {
       : (words[0] ? words[0].slice(0, 2) : '');
     const initials = (p.initials && String(p.initials).trim().slice(0, 5)) || autoInitials;
     this.iniText = initials;
-    // selo de cera (lacre): clássico usa a cor do tema
-    const sc = p.seal && typeof p.seal === 'object' ? p.seal : {};
-    const sealStyle = api.WAX_ANIMS.indexOf(anim) !== -1 && (sc.style === 'ramo' || sc.style === 'cera') ? sc.style : 'classico';
+    // selo (lacre): estilo, cor do selo e cor do texto; clássico sem escolhas usa as cores do tema
+    const sealOk = api.WAX_ANIMS.indexOf(anim) !== -1;
+    const sc = sealOk ? api.sealClean(p.seal) : {};
+    const sealStyle = sc.style || 'classico';
     this.sealStyle = sealStyle;
-    const waxColor = /^#[0-9a-f]{6}$/i.test(sc.color || '') ? sc.color : (/^#[0-9a-f]{6}$/i.test(accent || '') ? accent : api.WAX_DEFAULT);
-    const wax = { box: sealStyle === 'classico' ? '' : 'background: ' + api.waxSeal(waxColor, sealStyle === 'ramo' ? 'ramo' : '') + ' center / 100% 100% no-repeat; border-radius: 0; box-shadow: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.32)); color: ' + api.waxInk(waxColor) + '; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38), 0 -1px 0 rgba(0, 0, 0, 0.22); --wx: ' + (sealStyle === 'ramo' ? '0' : '0.78') + ';' };
+    const wax = { box: sealOk ? api.sealBox(sc, accent, p.btnFg) + (sealStyle === 'classico' ? '' : '--wx: ' + (sealStyle === 'ramo' ? '0' : '0.78') + ';') : '' };
     return {
       // fonte e tamanho escolhidos para cada texto da abertura (vazio = padrão do tema)
       ts: (() => { const t = (p.tst && typeof p.tst === 'object') ? p.tst : {}; const o = {}; ['vars', 'ti', 'ki', 'da', 'hd', 'hi', 'gr', 'in'].forEach((k) => { o[k] = typeof t[k] === 'string' ? t[k] : ''; });

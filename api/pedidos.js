@@ -83,7 +83,11 @@ function customOf(c, themes) {
   if (c.seal && typeof c.seal === 'object') {
     const seal = {};
     if (c.seal.style === 'ramo' || c.seal.style === 'cera') seal.style = c.seal.style;
-    if (c.seal.color != null && c.seal.color !== '') { if (!HEX.test(String(c.seal.color))) throw httpError(400, 'Cor do selo inválida.'); seal.color = String(c.seal.color).toUpperCase(); }
+    for (const k of ['color', 'ink']) {
+      if (c.seal[k] == null || c.seal[k] === '') continue;
+      if (!HEX.test(String(c.seal[k]))) throw httpError(400, 'Cor do selo inválida.');
+      seal[k] = String(c.seal[k]).toUpperCase();
+    }
     if (Object.keys(seal).length) out.seal = seal;
   }
   if (c.texts && typeof c.texts === 'object') {

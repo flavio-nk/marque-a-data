@@ -365,29 +365,47 @@ textarea.pd-tx{min-height:52px}
           <span class="pd-help">Aparece antes de o convite abrir.</span>
         </div>
         <sc-if value="{{waxPick}}" hint-placeholder-val="{{ false }}">
-          <div role="group" aria-labelledby="pd-selo-l" data-testid="pd-selo" style="display: flex; flex-direction: column; gap: 8px">
+          <div role="group" aria-labelledby="pd-selo-l" data-testid="pd-selo" style="display: flex; flex-direction: column; gap: 12px">
             <span id="pd-selo-l" class="pd-lbl" style="margin: 0">Selo</span>
             <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-              <sc-for list="{{sealOpts}}" as="so" hint-placeholder-count="3">
+              <sc-for list="{{sp.styleOpts}}" as="so" hint-placeholder-count="3">
                 <button type="button" data-seal="{{so.key}}" aria-pressed="{{so.on}}" onClick="{{so.pick}}" title="{{so.desc}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 96px; padding: 10px 4px; border-radius: 14px; border: 2px solid {{so.border}}; background: {{so.bg}}; cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1.25; color: #1B1916; text-align: center">
                   <span aria-hidden="true" style="width: 46px; height: 46px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{so.thumb}}">{{so.ini}}</span>
                   {{so.label}}
                 </button>
               </sc-for>
             </div>
-            <sc-if value="{{waxColorOn}}" hint-placeholder-val="{{ false }}">
-              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px">
-                <span style="font-size: 14px; font-weight: 600; margin-right: 2px">Cor da cera</span>
-                <sc-for list="{{waxSwatches}}" as="ws" hint-placeholder-count="6">
-                  <button type="button" data-wax="{{ws.hex}}" aria-pressed="{{ws.on}}" aria-label="{{ws.label}}" title="{{ws.label}}" onClick="{{ws.pick}}" style="width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid {{ws.ring}}; background: {{ws.hex}}; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer"></button>
-                </sc-for>
-                <input type="color" id="pd-wax" value="{{waxColor}}" onChange="{{onWax}}" aria-label="Outra cor de cera" title="Outra cor" style="width: 34px; height: 34px; padding: 0; border: 0; background: transparent; cursor: pointer">
-                <sc-if value="{{waxCustom}}" hint-placeholder-val="{{ false }}">
-                  <button type="button" onClick="{{waxReset}}" class="pd-chip" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Cor do visual</button>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+                <span style="font-size: 14px; font-weight: 600">{{sp.colorLabel}}</span>
+                <span class="pd-sub" style="font-size: 13px">· {{sp.colorSub}}</span>
+                <sc-if value="{{sp.colorCustom}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{sp.colorReset}}" class="pd-chip" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Cor do visual</button>
                 </sc-if>
               </div>
-              <span class="pd-help">{{waxSub}}. O selo aparece igual em todas as versões.</span>
-            </sc-if>
+              <div role="group" aria-label="Cores prontas do selo" style="display: grid; grid-template-columns: repeat(auto-fill, 32px); gap: 6px">
+                <sc-for list="{{sp.swatches}}" as="ws" hint-placeholder-count="10">
+                  <button type="button" data-wax="{{ws.hex}}" aria-pressed="{{ws.on}}" aria-label="{{ws.label}}" title="{{ws.label}}" onClick="{{ws.pick}}" style="width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 2px solid {{ws.ring}}; background: {{ws.hex}}; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer"></button>
+                </sc-for>
+                <input type="color" id="pd-wax" value="{{sp.color}}" onChange="{{sp.onColor}}" aria-label="Outra cor: {{sp.colorLabel}}" title="Outra cor" style="width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer">
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+                <span style="font-size: 14px; font-weight: 600">{{sp.inkLabel}}</span>
+                <span class="pd-sub" style="font-size: 13px">· {{sp.inkSub}}</span>
+                <sc-if value="{{sp.inkCustom}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{sp.inkReset}}" class="pd-chip" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Automática</button>
+                </sc-if>
+              </div>
+              <div role="group" aria-label="Cores prontas do texto do selo" style="display: grid; grid-template-columns: repeat(auto-fill, 32px); gap: 6px">
+                <sc-for list="{{sp.inkSwatches}}" as="ks" hint-placeholder-count="10">
+                  <button type="button" data-ink="{{ks.hex}}" aria-pressed="{{ks.on}}" aria-label="{{ks.label}}" title="{{ks.label}}" onClick="{{ks.pick}}" style="width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 2px solid {{ks.ring}}; background: {{ks.hex}}; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer"></button>
+                </sc-for>
+                <input type="color" id="pd-ink" value="{{sp.ink}}" onChange="{{sp.onInk}}" aria-label="Outra cor: {{sp.inkLabel}}" title="Outra cor" style="width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer">
+              </div>
+            </div>
+            <span class="pd-help">O selo aparece igual em todas as versões.</span>
           </div>
         </sc-if>
         <sc-if value="{{sealOn}}" hint-placeholder-val="{{ true }}">
@@ -824,12 +842,7 @@ class Component extends DCLogic {
     if (str(cu.kicker, 40)) out.kicker = str(cu.kicker, 40);
     if (str(cu.headline, 80)) out.headline = str(cu.headline, 80);
     if (str(cu.initials, 5)) out.initials = str(cu.initials, 5);
-    if (cu.seal && (cu.seal.style === 'ramo' || cu.seal.style === 'cera' || /^#[0-9a-f]{6}$/i.test(cu.seal.color || ''))) {
-      const sl = {};
-      if (cu.seal.style === 'ramo' || cu.seal.style === 'cera') sl.style = cu.seal.style;
-      if (/^#[0-9a-f]{6}$/i.test(cu.seal.color || '')) sl.color = cu.seal.color.toUpperCase();
-      out.seal = sl;
-    }
+    { const sl = api.sealClean(cu.seal); if (Object.keys(sl).length) out.seal = sl; }
     const texts = {};
     Object.keys(cu.texts || {}).slice(0, 80).forEach((k) => { texts[k] = String(cu.texts[k] == null ? '' : cu.texts[k]).replace(/\r\n/g, '\n').slice(0, 600); });
     if (Object.keys(texts).length) out.texts = texts;
@@ -1360,37 +1373,12 @@ class Component extends DCLogic {
       onHeadline: (e) => this.setCustom({ headline: e.target.value }),
       onInitials: (e) => this.setCustom({ initials: e.target.value.slice(0, 5) }),
       sealOn: api.SEAL_ANIMS.indexOf(T.anim) !== -1 && !(api.WAX_ANIMS.indexOf(T.anim) !== -1 && cu.seal && cu.seal.style === 'ramo'),
-      ...(() => {
-        const sc = cu.seal || {};
-        const style = sc.style === 'ramo' || sc.style === 'cera' ? sc.style : 'classico';
-        const col = /^#[0-9a-f]{6}$/i.test(sc.color || '') ? sc.color.toUpperCase() : '';
-        const waxColor = col || (/^#[0-9a-f]{6}$/i.test(T.accent || '') ? T.accent.toUpperCase() : api.WAX_DEFAULT);
-        const setSeal = (patch) => {
-          const cur = Object.assign({ style: 'classico', color: '' }, this.state.custom.seal || {}, patch);
-          const sl = {};
-          if (cur.style === 'ramo' || cur.style === 'cera') sl.style = cur.style;
-          if (/^#[0-9a-f]{6}$/i.test(cur.color || '')) sl.color = cur.color.toUpperCase();
-          this.setCustom({ seal: Object.keys(sl).length ? sl : null });
-        };
-        const ini = (String(cu.initials || '').trim() || api.autoInitials(String(f.names || '').trim()) || 'A&L').slice(0, 3);
-        return {
-          waxPick: api.WAX_ANIMS.indexOf(T.anim) !== -1, waxColorOn: style !== 'classico',
-          sealOpts: api.SEAL_STYLES.map((x) => {
-            const on = style === x.key;
-            return {
-              key: x.key, label: x.label, desc: x.desc, on: on ? 'true' : 'false', border: on ? '#5B3FD6' : '#E4DFD6', bg: on ? '#F3F0FF' : '#FFFFFF',
-              ini: x.key === 'ramo' ? '' : ini,
-              thumb: x.key === 'classico'
-                ? 'border-radius: 50%; background: ' + T.accent + '; color: ' + (T.btnFg || '#FFFFFF') + ';'
-                : 'background: ' + api.waxSeal(waxColor, x.key === 'ramo' ? 'ramo' : '') + ' center / 100% 100% no-repeat; color: ' + api.waxInk(waxColor) + '; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25)); font-size: 10px;',
-              pick: () => { setSeal({ style: x.key }); this.look('capa'); }
-            };
-          }),
-          waxSwatches: api.WAX_SWATCHES.map(([hex, label]) => ({ hex, label, on: waxColor === hex ? 'true' : 'false', ring: waxColor === hex ? '#5B3FD6' : '#E4DFD6', pick: () => setSeal({ color: hex }) })),
-          waxSub: col ? 'Cor escolhida' : 'Igual ao destaque do visual', waxCustom: !!col, waxReset: () => setSeal({ color: '' }),
-          waxColor, onWax: (e) => { const v = String(e.target.value || '').toUpperCase(); if (/^#[0-9A-F]{6}$/.test(v)) setSeal({ color: v }); }
-        };
-      })(),
+      waxPick: api.WAX_ANIMS.indexOf(T.anim) !== -1,
+      sp: api.sealPanel({
+        seal: cu.seal, accent: T.accent, btnFg: T.btnFg, ringOff: '#E4DFD6',
+        ini: (String(cu.initials || '').trim() || api.autoInitials(String(f.names || '').trim()) || 'A&L'),
+        onChange: (seal) => { this.setCustom({ seal }); this.look('capa'); }
+      }),
       initialsPh: api.autoInitials(String(f.names || '').trim()) || 'A&P',
       onFx: (e) => { const v = e.target.value; this.setStyle({ fx: v === baseTheme.fx ? null : v }); this.look('capa'); },
       watchOpening: replay, noOpening: !T.anim || T.anim === 'nenhuma',

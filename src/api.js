@@ -171,12 +171,24 @@ export const SEAL_STYLES = [
 // Aberturas em que o selo é um lacre (as outras usam as iniciais de outro jeito)
 export const WAX_ANIMS = ['envelope', 'portas', 'lacre', 'dobradura'];
 export const WAX_DEFAULT = '#8FA7C9';
-export const WAX_SWATCHES = [['#8FA7C9', 'Azul sereno'], ['#7A2633', 'Vinho'], ['#C9A45C', 'Dourado'], ['#8FA58A', 'Verde-sálvia'], ['#D4A5A5', 'Rosé'], ['#2E2B33', 'Grafite']];
+// cores prontas do selo (valem para o clássico e para a cera)
+export const WAX_SWATCHES = [
+  ['#8FA7C9', 'Azul sereno'], ['#5E7FB1', 'Azul francês'], ['#22355E', 'Azul-marinho'], ['#A99BC9', 'Lavanda'],
+  ['#D4A5A5', 'Rosé'], ['#B97C86', 'Rosa antigo'], ['#E08A6F', 'Coral'], ['#B8643F', 'Terracota'],
+  ['#B3282D', 'Vermelho'], ['#7A2633', 'Vinho'], ['#E3D1AE', 'Champanhe'], ['#C9A45C', 'Dourado'],
+  ['#A8653A', 'Cobre'], ['#8FA58A', 'Verde-sálvia'], ['#6B7344', 'Verde-oliva'], ['#1F6B54', 'Esmeralda'],
+  ['#EFE6D2', 'Marfim'], ['#B9BCC2', 'Prata'], ['#2E2B33', 'Grafite'], ['#141414', 'Preto']
+];
+// cores prontas do texto do selo (iniciais ou ramo)
+export const INK_SWATCHES = [
+  ['#FFFFFF', 'Branco'], ['#F5EEDC', 'Marfim'], ['#D8B46A', 'Dourado'], ['#D3D6DB', 'Prata'],
+  ['#E8B4B8', 'Rosé'], ['#22355E', 'Azul-marinho'], ['#6E1F2B', 'Vinho'], ['#1F6B54', 'Esmeralda'], ['#2E2B33', 'Grafite'], ['#141414', 'Preto']
+];
 function waxHex(h) { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
 function waxMix(a, b, t) { const x = waxHex(a), y = waxHex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
-export function waxSealSvg(color, emblem) {
+export function waxSealSvg(color, emblem, ink) {
   const c = /^#[0-9a-f]{6}$/i.test(color || '') ? color : WAX_DEFAULT;
-  const hi = waxMix(c, '#FFFFFF', 0.42), lt = waxMix(c, '#FFFFFF', 0.2), dk = waxMix(c, '#000000', 0.22), dd = waxMix(c, '#000000', 0.38);
+  const hi = /^#[0-9a-f]{6}$/i.test(ink || '') ? ink : waxMix(c, '#FFFFFF', 0.42), lt = waxMix(c, '#FFFFFF', 0.2), dk = waxMix(c, '#000000', 0.22), dd = waxMix(c, '#000000', 0.38);
   // borda irregular de cera escorrida
   const pts = [];
   for (let i = 0; i < 96; i++) {
@@ -219,13 +231,67 @@ export function waxSealSvg(color, emblem) {
 }
 // endereço data: do selo de cera, para usar como fundo (CSS)
 const waxCache = new Map();
-export function waxSeal(color, emblem) {
-  const k = (color || '') + '|' + (emblem || '');
-  if (!waxCache.has(k)) waxCache.set(k, "url('data:image/svg+xml;utf8," + encodeURIComponent(waxSealSvg(color, emblem)) + "')");
+export function waxSeal(color, emblem, ink) {
+  const k = (color || '') + '|' + (emblem || '') + '|' + (ink || '');
+  if (!waxCache.has(k)) waxCache.set(k, "url('data:image/svg+xml;utf8," + encodeURIComponent(waxSealSvg(color, emblem, ink)) + "')");
   return waxCache.get(k);
 }
 // cor do texto em relevo sobre a cera
 export function waxInk(color) { return waxMix(/^#[0-9a-f]{6}$/i.test(color || '') ? color : WAX_DEFAULT, '#000000', 0.42); }
+const isHex6 = (v) => /^#[0-9a-f]{6}$/i.test(v || '');
+// selo normalizado: { style, color, ink } (só o que foi escolhido)
+export function sealClean(seal) {
+  const x = seal && typeof seal === 'object' ? seal : {};
+  const out = {};
+  if (x.style === 'ramo' || x.style === 'cera') out.style = x.style;
+  if (isHex6(x.color)) out.color = x.color.toUpperCase();
+  if (isHex6(x.ink)) out.ink = x.ink.toUpperCase();
+  return out;
+}
+// estilo CSS do selo (fundo e cor do texto). Vazio = selo clássico sem mudanças.
+export function sealBox(seal, accent, btnFg, small) {
+  const x = sealClean(seal);
+  const style = x.style || 'classico';
+  if (style === 'classico') return (x.color ? 'background: ' + x.color + '; ' : '') + (x.ink ? 'color: ' + x.ink + '; ' : '');
+  const wax = x.color || (isHex6(accent) ? accent.toUpperCase() : WAX_DEFAULT);
+  return 'background: ' + waxSeal(wax, style === 'ramo' ? 'ramo' : '', style === 'ramo' ? x.ink : '') + ' center / 100% 100% no-repeat; border-radius: 0; box-shadow: none; filter: drop-shadow(0 ' + (small ? '2px 2px' : '3px 4px') + ' rgba(0, 0, 0, 0.3)); color: ' + (x.ink || waxInk(wax)) + '; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38), 0 -1px 0 rgba(0, 0, 0, 0.22); ';
+}
+// painel de escolha do selo (editor e pedido): estilos, cor do selo e cor do texto
+export function sealPanel({ seal, accent, btnFg, ini, onChange, ringOn = '#5B3FD6', ringOff = '#E3E1EA' }) {
+  const x = sealClean(seal);
+  const style = x.style || 'classico';
+  const set = (patch) => {
+    const next = sealClean(Object.assign({}, x, patch));
+    if (patch.style === 'classico') delete next.style;
+    onChange(Object.keys(next).length ? next : null);
+  };
+  const auto = style === 'classico' ? (isHex6(accent) ? accent.toUpperCase() : WAX_DEFAULT) : (isHex6(accent) ? accent.toUpperCase() : WAX_DEFAULT);
+  const color = x.color || auto;
+  const autoInk = style === 'classico' ? (isHex6(btnFg) ? btnFg.toUpperCase() : '#FFFFFF') : (style === 'ramo' ? waxMix(color, '#FFFFFF', 0.42).toUpperCase() : waxInk(color).toUpperCase());
+  const ink = x.ink || autoInk;
+  const hexIn = (fn) => (e) => { const v = String((e && e.target && e.target.value) || '').toUpperCase(); if (/^#[0-9A-F]{6}$/.test(v)) fn(v); };
+  return {
+    style,
+    styleOpts: SEAL_STYLES.map((o) => {
+      const on = style === o.key;
+      const box = sealBox(Object.assign({}, x, { style: o.key, ink: o.key === style ? x.ink : '' }), accent, btnFg, true);
+      return {
+        key: o.key, label: o.label, desc: o.desc, on: on ? 'true' : 'false', border: on ? ringOn : ringOff, bg: on ? '#F3F0FF' : '#FFFFFF',
+        ini: o.key === 'ramo' ? '' : String(ini || 'A&L').slice(0, 3),
+        thumb: o.key === 'classico' ? 'border-radius: 50%; background: ' + (x.color || accent) + '; color: ' + (on && x.ink ? x.ink : (btnFg || '#FFFFFF')) + ';' : box + ' font-size: 10px;',
+        pick: () => set({ style: o.key })
+      };
+    }),
+    colorLabel: style === 'classico' ? 'Cor do selo' : 'Cor da cera',
+    color, colorCustom: !!x.color, colorSub: x.color ? (WAX_SWATCHES.find((w) => w[0] === x.color) || [0, 'Cor escolhida'])[1] : 'Igual ao destaque do tema',
+    swatches: WAX_SWATCHES.map(([hex, label]) => ({ hex, label, on: color === hex ? 'true' : 'false', ring: color === hex ? ringOn : ringOff, pick: () => set({ color: hex }) })),
+    onColor: hexIn((v) => set({ color: v })), colorReset: () => set({ color: '' }),
+    inkLabel: style === 'ramo' ? 'Cor do ramo' : 'Cor do texto (iniciais)',
+    ink, inkCustom: !!x.ink, inkSub: x.ink ? (INK_SWATCHES.find((w) => w[0] === x.ink) || [0, 'Cor escolhida'])[1] : 'Automática (combina com o selo)',
+    inkSwatches: INK_SWATCHES.map(([hex, label]) => ({ hex, label, on: x.ink === hex ? 'true' : 'false', ring: x.ink === hex ? ringOn : ringOff, pick: () => set({ ink: hex }) })),
+    onInk: hexIn((v) => set({ ink: v })), inkReset: () => set({ ink: '' })
+  };
+}
 
 // Aberturas que mostram o selo com as iniciais
 export const SEAL_ANIMS = ['envelope', 'lacre', 'portas', 'dobradura', 'confete', 'polaroid', 'monograma'];
@@ -870,6 +936,10 @@ export const api = {
   WAX_ANIMS,
   WAX_DEFAULT,
   WAX_SWATCHES,
+  INK_SWATCHES,
+  sealClean,
+  sealBox,
+  sealPanel,
   waxSeal,
   waxInk,
   autoInitials,

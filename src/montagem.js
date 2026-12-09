@@ -227,7 +227,7 @@ export function fromOrder(order, theme, now, themeId) {
     status: 'rascunho',
     theme: th, themeBase: th, eventDate, setup,
     opening: Object.assign({ headline: String(cu.headline || '').trim() || 'Você recebeu um convite', title: '', subtitle: '', hint: '', trigger: 'toque', initials: String(cu.initials || '').trim().slice(0, 5) }, main && main.url ? { photoUrl: main.url } : {},
-      cu.seal && (cu.seal.style || cu.seal.color) ? { seal: Object.assign({}, cu.seal.style ? { style: cu.seal.style } : {}, cu.seal.color ? { color: cu.seal.color } : {}) } : {},
+      cu.seal && (cu.seal.style || cu.seal.color || cu.seal.ink) ? { seal: Object.assign({}, cu.seal.style ? { style: cu.seal.style } : {}, cu.seal.color ? { color: cu.seal.color } : {}, cu.seal.ink ? { ink: cu.seal.ink } : {}) } : {},
       cu.openStyles && Object.keys(cu.openStyles).length ? { styles: cu.openStyles } : {}),
     music: cu.musicFile && cu.musicFile.url
       ? { kind: 'arquivo', preset: 'valsa', fileUrl: cu.musicFile.url, fileName: cu.musicFile.name || '', link: '', volume: 70, loop: true }
