@@ -395,6 +395,18 @@ const SHAPES = [
   ['rasgado', 'Papel rasgado', 'c:polygon(0 3%, 8% 0, 17% 2.5%, 26% 0.5%, 36% 3%, 46% 0, 57% 2.5%, 67% 0.5%, 78% 3%, 88% 0.5%, 100% 2.5%, 100% 97%, 91% 100%, 81% 97.5%, 70% 99.5%, 60% 97%, 49% 100%, 39% 97.5%, 28% 99.5%, 18% 97%, 8% 99.5%, 0 97%)', 0]
 ];
 const FRAMES = [['tema', 'Padrão do layout'], ['nenhuma', 'Sem moldura'], ['polaroid', 'Polaroid'], ['fita', 'Fita adesiva'], ['sombra', 'Sombra suave'], ['contorno', 'Contorno deslocado'], ['dupla', 'Filete duplo']];
+// fundo atrás da foto (aparece quando a foto não preenche o espaço, por exemplo com zoom menor que 100%)
+const FILLS = [['', 'Automático'], ['transparente', 'Fundo do convite'], ['branco', 'Branco'], ['preto', 'Preto'], ['cor', 'Outra cor']];
+function photoFill(b, T, framed) {
+  const v = String(b.pfill || '');
+  if (v === 'transparente') return 'transparent';
+  if (v === 'branco') return '#FFFFFF';
+  if (v === 'preto') return '#000000';
+  if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+  // automático: sem foto, o espaço reservado do tema; com foto, o papel da moldura (polaroid e fita) ou o fundo do convite
+  if (!(b.fileUrl || b.url)) return T.ph || '#2B4538';
+  return framed ? '#FFFFFF' : 'transparent';
+}
 const MOTIONS = [['nenhum', 'Parada'], ['kenburns', 'Zoom lento (cinema)'], ['flutuar', 'Flutuar'], ['respirar', 'Respirar']];
 
 function photoLook(b, T, idx) {
@@ -413,7 +425,7 @@ function photoLook(b, T, idx) {
     radius = kind === 'r:' ? v : '0'; clip = kind === 'c:' ? v : 'none'; mask = kind === 'm:' ? v : '';
   }
   const outer = ['position: relative', 'box-sizing: border-box'];
-  const inner = ['position: relative', 'display: flex', 'flex-direction: column', 'align-items: center', 'justify-content: center', 'gap: 6px', 'box-sizing: border-box', 'overflow: hidden', 'background: ' + (T.ph || '#2B4538'), 'border-radius: ' + radius];
+  const inner = ['position: relative', 'display: flex', 'flex-direction: column', 'align-items: center', 'justify-content: center', 'gap: 6px', 'box-sizing: border-box', 'overflow: hidden', 'border-radius: ' + radius];
   if (clip !== 'none') inner.push('clip-path: ' + clip);
   if (mask) inner.push('-webkit-mask-image: ' + mask, 'mask-image: ' + mask, '-webkit-mask-size: 100% 100%', 'mask-size: 100% 100%');
   let tape = false, polaroid = false;
@@ -430,10 +442,12 @@ function photoLook(b, T, idx) {
     else if (frameKey === 'dupla') outer.push('padding: 5px', 'border: 4px double ' + (T.accent || '#CDAE6B'));
   }
   if (frameKey === 'fita' && byTheme) { tape = true; outer.push('padding: 7px', 'background: #FFFFFF'); }
+  const fill = photoFill(b, T, tape || polaroid);
+  inner.push('background: ' + fill);
   const offset = frameKey === 'contorno' && !byTheme;
   return {
     outer: outer.join('; '), inner: inner.join('; '),
-    tape, polaroid, offset,
+    tape, polaroid, offset, fill,
     offsetStyle: offset ? 'position: absolute; left: 10px; top: 10px; right: 0; bottom: 0; border: 1.5px solid ' + (T.accent || '#CDAE6B') + '; border-radius: ' + radius + (clip !== 'none' ? '; clip-path: ' + clip : '') : '',
     motion: ['kenburns', 'flutuar', 'respirar'].indexOf(b.motion) !== -1 ? 'pm-' + b.motion : '',
     caption: !!b.caption && !!String(b.label || '').trim(),
@@ -444,6 +458,7 @@ function photoLook(b, T, idx) {
 export const photo = {
   formats: FORMATS.map((f) => ({ key: f[0], label: f[1] })),
   filters: FILTERS.map((f) => ({ key: f[0], label: f[1], css: f[2] })),
+  fills: FILLS.map((f) => ({ key: f[0], label: f[1] })),
   pageRatio: PAGE_RATIO,
   zoomMin: ZOOM_MIN, zoomMax: ZOOM_MAX,
   placeRatio: PLACE_RATIO,

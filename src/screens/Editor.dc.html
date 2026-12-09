@@ -327,6 +327,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
                           <sc-for list="{{photoMotions}}" as="pm" hint-placeholder-count="4"><option value="{{pm.key}}">{{pm.label}}</option></sc-for>
                         </select>
                       </div>
+                      <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
+                        <div>
+                          <label class="lbl" for="foto-fill">Fundo atrás da foto</label>
+                          <div style="display: flex; gap: 8px; align-items: center">
+                            <select class="fld" id="foto-fill" value="{{sel.pfillSel}}" onChange="{{f.pfill}}" style="flex: 1 1 auto">
+                              <sc-for list="{{photoFills}}" as="pfl" hint-placeholder-count="5"><option value="{{pfl.key}}">{{pfl.label}}</option></sc-for>
+                            </select>
+                            <sc-if value="{{sel.pfillCustom}}" hint-placeholder-val="{{ false }}">
+                              <input id="foto-fill-cor" type="color" value="{{sel.pfillColor}}" onInput="{{f.pfillColor}}" onChange="{{f.pfillColor}}" aria-label="Cor do fundo atrás da foto" style="width: 44px; height: 40px; padding: 0; border: 1px solid #D6D3E0; border-radius: 8px; background: #FFFFFF; cursor: pointer; flex: none">
+                            </sc-if>
+                          </div>
+                          <span style="display: block; margin-top: 4px; font-size: 12px; color: #5E5A6B">Aparece quando a foto não preenche o espaço (por exemplo, com zoom menor que 100%).</span>
+                        </div>
+                      </sc-if>
                       <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input id="foto-caption" type="checkbox" checked="{{sel.caption}}" onChange="{{f.caption}}" style="width: 18px; height: 18px; accent-color: #5B3FD6"> Mostrar a legenda no convite</label>
                       <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
                         <div style="display: flex; flex-direction: column; gap: 8px">
@@ -1874,6 +1888,20 @@ class Component extends DCLogic {
     return '[seu-domínio]/ana-e-pedro';
   }
 
+  // cor inicial de "Outra cor" no fundo atrás da foto: o fundo do convite
+  // fundo do quadro no editor de foto: o mesmo que fica atrás da foto no convite
+  peFill(pe, T) {
+    if (pe.kind !== 'block') return T.ph;
+    const blk = this.state.pages.reduce((f, p) => f || p.blocks.find((x) => x.id === pe.id), null);
+    const f = blk ? api.photo.look(Object.assign({}, blk, { fileUrl: blk.fileUrl || pe.url }), T).fill : T.ph;
+    return f === 'transparent' ? T.bg : f;
+  }
+
+  fillBase() {
+    const bg = String((this.state.theme && this.state.theme.bg) || '#FFFFFF').toUpperCase();
+    return /^#[0-9A-F]{6}$/.test(bg) ? bg : '#FFFFFF';
+  }
+
   patchSel(patch) {
     const sid = this.state.sel;
     this.setBlocks((bs) => bs.map((x) => (x.id === sid ? Object.assign({}, x, patch) : x)));
@@ -2093,7 +2121,7 @@ class Component extends DCLogic {
       imgStyle: api.photo.style(d, r),
       frameSize: r >= 1 ? 'width: min(100%, 560px)' : 'height: min(60vh, 560px)',
       frameRadius: isBg ? '18px' : pe.kind === 'place' ? '14px 14px 0 0' : (T.photoR === '999px 999px 0 0' ? '999px 999px 0 0' : '4px'),
-      frameBg: isBg ? T.bg : T.ph,
+      frameBg: isBg ? T.bg : this.peFill(pe, T),
       cursor: this.peDrag ? 'grabbing' : 'grab',
       gridOpacity: this.peDrag ? '1' : '0.45',
       hasDim: isBg && n(bg.dim, 35) > 0,
@@ -2726,6 +2754,9 @@ class Component extends DCLogic {
         isOrient: s.type === 'orientacoes', isProgramacao: s.type === 'programacao', isCitacao: s.type === 'citacao',
         textLabel: ({ orientacoes: 'Orientações', titulo: 'Título', programacao: 'Programação', citacao: 'Frase' })[s.type] || 'Texto',
         shape: s.shape || 'tema', pframe: s.pframe || 'tema', motion: s.motion || 'nenhum', caption: !!s.caption,
+        pfillSel: /^#[0-9a-f]{6}$/i.test(String(s.pfill || '')) ? 'cor' : (s.pfill || ''),
+        pfillCustom: /^#[0-9a-f]{6}$/i.test(String(s.pfill || '')),
+        pfillColor: /^#[0-9a-f]{6}$/i.test(String(s.pfill || '')) ? s.pfill : this.fillBase(),
         cdStyle: s.cdStyle || 'cartoes',
         isGaleria: s.type === 'galeria', isOrnamento: s.type === 'ornamento',
         ...this.galleryVals(s),
@@ -3130,6 +3161,9 @@ class Component extends DCLogic {
         autoplay: () => this.patchSel({ autoplay: !(s && s.autoplay) }),
         shape: (e) => this.patchSel({ shape: e.target.value, edit: Object.assign({}, (s && s.edit) || {}, { px: 0, py: 0 }) }),
         pframe: (e) => this.patchSel({ pframe: e.target.value }),
+        // "Outra cor" começa pela cor de fundo do convite; depois, o seletor de cor ajusta
+        pfill: (e) => { const v = e.target.value; this.patchSel({ pfill: v === 'cor' ? (/^#[0-9a-f]{6}$/i.test(String((s && s.pfill) || '')) ? s.pfill : this.fillBase()) : v }); },
+        pfillColor: (e) => { const v = String(e.target.value || '').toUpperCase(); if (/^#[0-9A-F]{6}$/.test(v)) this.patchSel({ pfill: v }); },
         motion: (e) => this.patchSel({ motion: e.target.value }),
         caption: () => this.patchSel({ caption: !(s && s.caption) }),
         cdStyle: (e) => this.patchSel({ cdStyle: e.target.value }),
@@ -3264,7 +3298,7 @@ class Component extends DCLogic {
       onFont: (e) => this.patchTheme({ fontKey: e.target.value }),
       onFx: (e) => this.patchTheme({ fx: e.target.value }),
       onPageFx: (e) => this.patchTheme({ pageFx: e.target.value }),
-      photoShapes: api.photo.shapes, photoFrames: api.photo.frames, photoMotions: api.photo.motions,
+      photoShapes: api.photo.shapes, photoFrames: api.photo.frames, photoMotions: api.photo.motions, photoFills: api.photo.fills,
       blockAnims: api.design.blockAnims, fontOptions: api.design.fonts.map((f) => ({ key: f.key, label: f.label + ' (' + f.desc + ')' })),
       layoutOptions: api.design.layouts, fxOptions: api.design.fx, pageFxOptions: api.design.pageFx,
       animOptions: api.design.anims.map((a) => ({ key: a.key, label: a.key === 'nenhuma' ? 'Sem abertura (já abre o convite)' : a.label })),

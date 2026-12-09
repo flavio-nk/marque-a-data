@@ -2005,6 +2005,17 @@ def t_design(pg, browser):
     ok('Foto: forma e moldura na prévia', fr.get_attribute('data-photo-shape') == 'coracao' and fr.get_attribute('data-photo-frame') == 'polaroid')
     ok('Foto: legenda escrita na moldura', 'Nós dois' in fr.inner_text())
     ok('Foto: movimento lento', pg.locator('[data-canvas] .pm-kenburns').count() == 1)
+    # fundo atrás da foto (aparece quando a foto não preenche o espaço)
+    bgOf = "() => getComputedStyle(document.querySelector('[data-canvas] [data-photo-frame]').children[0]).backgroundColor"
+    ok('Foto: fundo automático com moldura polaroid é o papel branco', pg.evaluate(bgOf) == 'rgb(255, 255, 255)', pg.evaluate(bgOf))
+    pg.select_option('#foto-frame', 'nenhuma'); pg.wait_for_timeout(200)
+    ok('Foto: sem moldura, o fundo automático é o do convite (transparente)', pg.evaluate(bgOf) == 'rgba(0, 0, 0, 0)', pg.evaluate(bgOf))
+    pg.select_option('#foto-fill', 'cor'); pg.wait_for_timeout(200)
+    pg.evaluate("() => { const i = document.querySelector('#foto-fill-cor'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, '#123456'); i.dispatchEvent(new Event('input', {bubbles: true})); }"); pg.wait_for_timeout(200)
+    ok('Foto: outra cor escolhida atrás da foto', pg.evaluate(bgOf) == 'rgb(18, 52, 86)', pg.evaluate(bgOf))
+    pg.select_option('#foto-fill', 'branco'); pg.wait_for_timeout(200)
+    ok('Foto: fundo branco', pg.evaluate(bgOf) == 'rgb(255, 255, 255)' and count(pg, '#foto-fill-cor') == 0)
+    pg.select_option('#foto-frame', 'polaroid'); pg.select_option('#foto-fill', ''); pg.wait_for_timeout(200)
     # contagem: estilo
     pg.click('[data-ovl="c3"]'); pg.wait_for_timeout(200)
     pg.select_option('#cd-style', 'flip'); pg.wait_for_timeout(200)
