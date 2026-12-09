@@ -488,7 +488,7 @@ body{margin:0}
 
   <sc-if value="{{isClosed}}" hint-placeholder-val="{{ true }}">
     <div key="abertura" style="position: absolute; inset: 0; z-index: 5">
-      <dc-import name="Abertura" reveal="{{ true }}" tst="{{opening.tst}}" photo="{{opening.photo}}" recipient="{{opening.recipient}}" headline="{{opening.headline}}" hint="{{opening.hint}}" trigger="{{opening.trigger}}" initials="{{opening.initials}}" on-edit-initials="{{opening.onEditInitials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{kicker}}" titulo="{{opening.title}}" data="{{opening.subtitle}}" btn-radius="{{T.radius}}" show-link="{{ false }}" music="{{noMusic}}" sound-choice="{{soundChoice}}" on-open="{{onOpen}}" on-opened="{{onOpened}}" hint-size="390px,844px"></dc-import>
+      <dc-import name="Abertura" reveal="{{ true }}" tst="{{opening.tst}}" photo="{{opening.photo}}" recipient="{{opening.recipient}}" headline="{{opening.headline}}" hint="{{opening.hint}}" trigger="{{opening.trigger}}" seal="{{opening.seal}}" initials="{{opening.initials}}" on-edit-initials="{{opening.onEditInitials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{kicker}}" titulo="{{opening.title}}" data="{{opening.subtitle}}" btn-radius="{{T.radius}}" show-link="{{ false }}" music="{{noMusic}}" sound-choice="{{soundChoice}}" on-open="{{onOpen}}" on-opened="{{onOpened}}" hint-size="390px,844px"></dc-import>
     </div>
   </sc-if>
   <sc-if value="{{ribbon}}" hint-placeholder-val="{{ false }}">
@@ -1325,7 +1325,7 @@ class Component extends DCLogic {
         return {
           recipient,
           headline: this.nm(o.headline === undefined ? 'Você recebeu um convite' : o.headline),
-          hint: this.nm(o.hint || ''), trigger: o.trigger || 'toque', initials: o.initials || '',
+          hint: this.nm(o.hint || ''), trigger: o.trigger || 'toque', initials: o.initials || '', seal: o.seal && typeof o.seal === 'object' ? o.seal : null,
           onEditInitials: typeof this.props.onEditInitials === 'function' ? this.props.onEditInitials : null,
           photo: o.photoUrl && /^(https?:|blob:|\/)/i.test(o.photoUrl) ? o.photoUrl : '',
           title: this.nm(o.title || api.namesOf(inv) || inv.coverTitle || inv.title),

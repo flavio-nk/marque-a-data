@@ -80,6 +80,12 @@ function customOf(c, themes) {
   if (kicker) out.kicker = kicker;
   if (headline) out.headline = headline;
   if (initials) out.initials = initials;
+  if (c.seal && typeof c.seal === 'object') {
+    const seal = {};
+    if (c.seal.style === 'ramo' || c.seal.style === 'cera') seal.style = c.seal.style;
+    if (c.seal.color != null && c.seal.color !== '') { if (!HEX.test(String(c.seal.color))) throw httpError(400, 'Cor do selo inválida.'); seal.color = String(c.seal.color).toUpperCase(); }
+    if (Object.keys(seal).length) out.seal = seal;
+  }
   if (c.texts && typeof c.texts === 'object') {
     const texts = {};
     const keys = Object.keys(c.texts).slice(0, 80);

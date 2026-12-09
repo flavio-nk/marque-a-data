@@ -204,7 +204,7 @@ const MUSIC = ['valsa', 'caixinha', 'festa'];
 
 // Convite completo a partir de um pedido (já validado) e de um tema (formato salvo).
 // themeId: o visual (as personalizações de capa, cores, letras e abertura são por visual).
-// order.custom: { byTheme: { <visual>: { layout, fontKey, bodyKey, italic, anim, fx, colors } }, kicker, headline, initials, texts, textStyles, openStyles, musicFile }
+// order.custom: { byTheme: { <visual>: { layout, fontKey, bodyKey, italic, anim, fx, colors } }, kicker, headline, initials, seal, texts, textStyles, openStyles, musicFile }
 export function fromOrder(order, theme, now, themeId) {
   const kind = KINDS[order.kind] ? order.kind : 'outro';
   const K = KINDS[kind];
@@ -227,6 +227,7 @@ export function fromOrder(order, theme, now, themeId) {
     status: 'rascunho',
     theme: th, themeBase: th, eventDate, setup,
     opening: Object.assign({ headline: String(cu.headline || '').trim() || 'Você recebeu um convite', title: '', subtitle: '', hint: '', trigger: 'toque', initials: String(cu.initials || '').trim().slice(0, 5) }, main && main.url ? { photoUrl: main.url } : {},
+      cu.seal && (cu.seal.style || cu.seal.color) ? { seal: Object.assign({}, cu.seal.style ? { style: cu.seal.style } : {}, cu.seal.color ? { color: cu.seal.color } : {}) } : {},
       cu.openStyles && Object.keys(cu.openStyles).length ? { styles: cu.openStyles } : {}),
     music: cu.musicFile && cu.musicFile.url
       ? { kind: 'arquivo', preset: 'valsa', fileUrl: cu.musicFile.url, fileName: cu.musicFile.name || '', link: '', volume: 70, loop: true }

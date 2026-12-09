@@ -1831,6 +1831,7 @@ def t_confra(pg, browser):
     d.click('[data-pref="capa"]'); d.wait_for_timeout(400)
     ok('Capa: todos os 15 desenhos mostram a foto enviada', d.evaluate("() => [...document.querySelectorAll('[data-layout]')].every(b => b.innerHTML.includes('/api/upload'))"))
     d.click('[data-layout="deco"]'); d.click('[data-anim="confete"]'); d.fill('#pd-kicker', 'Confra 2027'); d.wait_for_timeout(300)
+    ok('Pedido: abertura sem lacre não mostra a escolha do selo', count(d, '[data-testid="pd-selo"]') == 0)
     ok('Pedido: abertura com selo pede as iniciais (opcional)', count(d, '#pd-initials') == 1 and d.get_attribute('#pd-initials', 'placeholder') == 'Co')
     d.click('[data-testid="pd-ver-abertura"]'); d.wait_for_timeout(1200)
     pb = d.locator('[data-testid="pv-lado"] [data-ini]').first.bounding_box()
@@ -2495,6 +2496,66 @@ def t_vinculo(pg, browser):
     pg.set_viewport_size({'width': 1280, 'height': 900})
 
 
+def t_selo(pg, browser):
+    """Selo de cera (clássico, cera com ramo, cera com iniciais) no editor, no convidado e no pedido."""
+    import json as _j
+    J = "async ([m, u, b]) => { const r = await fetch(u, {method: m, headers: {'content-type': 'application/json'}, body: b}); let d = null; try { d = await r.json(); } catch (e) {} return [r.status, d]; }"
+    go(pg, 'Temas', 1200)
+    pg.click('[aria-label="Tema Jardim"]'); pg.click('button:has-text("Usar este tema")'); pg.wait_for_timeout(900)
+    wizard(pg, 'Casamento', 'Bia & Caio', day='2027-11-13', time='17:00')
+    wait_saved(pg)
+    sid = pg.url.split('#/Editor/')[1].split('?')[0]
+    tab(pg, 'Abertura'); pg.wait_for_timeout(400)
+    pg.select_option('#op-anim', 'neblina'); pg.wait_for_timeout(300)
+    ok('Selo: escolha só aparece nas aberturas com lacre', count(pg, '[data-testid="op-seal"]') == 0)
+    pg.select_option('#op-anim', 'envelope'); pg.wait_for_timeout(400)
+    ok('Selo: três estilos, clássico marcado', [pg.locator('[data-seal]').nth(i).get_attribute('data-seal') for i in range(count(pg, '[data-seal]'))] == ['classico', 'ramo', 'cera'] and pg.get_attribute('[data-seal="classico"]', 'aria-pressed') == 'true' and count(pg, '#op-wax') == 0)
+    pg.click('[data-seal="ramo"]'); pg.wait_for_timeout(300)
+    ok('Selo: cera com ramo esconde as iniciais e mostra a cor da cera', count(pg, '#op-initials') == 0 and count(pg, '#op-wax') == 1 and count(pg, '[data-wax]') == 6 and 'Duplo clique no selo' not in text(pg))
+    pg.click('[data-wax="#7A2633"]'); pg.wait_for_timeout(300)
+    bg = pg.evaluate("() => { const e = document.querySelector('main [data-ini]').parentElement; return getComputedStyle(e).backgroundImage }")
+    ok('Selo: a prévia mostra a cera (desenho próprio) na cor escolhida', 'data:image/svg+xml' in bg and '7a2633' in bg.lower(), bg[:120])
+    pg.click('[data-seal="cera"]'); pg.wait_for_timeout(300)
+    ok('Selo: cera com iniciais volta a mostrar o campo das iniciais', count(pg, '#op-initials') == 1 and pg.locator('main [data-ini]').first.inner_text().strip() == 'B&C')
+    pg.click('[data-seal="ramo"]'); pg.wait_for_timeout(300)
+    wait_saved(pg)
+    inv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", sid)
+    ok('Selo: estilo e cor salvos no convite', inv['opening'].get('seal') == {'style': 'ramo', 'color': '#7A2633'}, inv['opening'].get('seal'))
+    publish(pg)
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}); g = ctx.new_page()
+    g.goto(BASE + 'c/' + sid); g.wait_for_timeout(2500)
+    gbg = g.evaluate("() => { const e = document.querySelector('[data-ini]'); return e ? getComputedStyle(e.parentElement).backgroundImage : '' }")
+    ok('Convidado: selo de cera com ramo no envelope', 'data:image/svg+xml' in gbg and '7a2633' in gbg.lower(), gbg[:100])
+    ctx.close()
+    pg.click('[data-seal="classico"]'); pg.wait_for_timeout(300)
+    cbg = pg.evaluate("() => getComputedStyle(document.querySelector('main [data-ini]').parentElement).backgroundImage")
+    ok('Selo: clássico volta ao círculo na cor do tema', 'svg' not in cbg, cbg[:80])
+    # pedido
+    d = browser.new_context(viewport={'width': 1366, 'height': 900}).new_page(); d.set_default_timeout(8000)
+    d.on('pageerror', lambda e: errors.append('[selo pedido] %s' % e))
+    d.goto(BASE + 'pedido'); d.wait_for_timeout(1200)
+    d.click('[data-kind="casamento"]'); d.fill('#pd-names', 'Duda & Edu'); d.fill('#pd-day', '2027-11-20')
+    d.click('[data-testid="pd-continuar"]'); d.wait_for_timeout(800)
+    d.click('[data-theme="jardim"]'); d.wait_for_timeout(200)
+    d.click('[data-testid="pd-continuar"]'); d.wait_for_timeout(500)
+    d.fill('#pd-nome', 'Duda'); d.fill('#pd-whats', '(11) 96666-5555')
+    d.click('[data-testid="pd-mais-toggle"]'); d.click('[data-pref="capa"]'); d.wait_for_timeout(400)
+    d.click('[data-anim="lacre"]'); d.wait_for_timeout(300)
+    ok('Pedido: escolha do selo na abertura com lacre', count(d, '[data-testid="pd-selo"] [data-seal]') == 3)
+    d.click('[data-seal="ramo"]'); d.click('[data-wax="#C9A45C"]'); d.wait_for_timeout(400)
+    pv = d.evaluate('window.__ciPrevia')
+    ok('Pedido: selo na prévia', pv['opening'].get('seal') == {'style': 'ramo', 'color': '#C9A45C'} and count(d, '#pd-initials') == 0, pv['opening'].get('seal'))
+    d.click('[data-testid="pd-enviar"]'); d.wait_for_timeout(2000)
+    orders = pg.evaluate("fetch('/api/pedidos').then(r => r.json())")
+    o = [x for x in orders if x['names'] == 'Duda & Edu'][0]
+    vinv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", o['invites'][0])
+    ok('Pedido: convite montado com o selo escolhido', vinv['opening'].get('seal') == {'style': 'ramo', 'color': '#C9A45C'}, vinv['opening'].get('seal'))
+    base = {'kind': 'casamento', 'names': 'X & Y', 'themes': ['jardim'], 'contact': {'name': 'Z', 'phone': '11999998888'}}
+    st, _ = d.evaluate(J, ['POST', '/api/pedidos?action=send', _j.dumps(dict(base, custom={'seal': {'style': 'ramo', 'color': 'red;x'}}))])
+    ok('Pedido: recusa cor de selo inválida', st == 400, st)
+    d.context.close()
+
+
 def t_login_extras(browser):
     ctx = browser.new_context(viewport={'width': 1280, 'height': 900}); lp = ctx.new_page()
     lp.goto(BASE + '#/Main'); lp.wait_for_timeout(900)
@@ -2728,7 +2789,7 @@ def main():
       for name, fn, arg in [('login', t_login, pg), ('criar', t_create, pg), ('editar', t_edit_persist, pg), ('prévia', t_preview, pg),
                             ('rascunho', t_unpublished_guest, b), ('publicar', t_publish, pg), ('convidado', t_guest, b),
                             ('respostas', t_rsvps, pg), ('painel', t_dashboard, pg), ('desfazer', t_undo, pg),
-                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('fontes', lambda: t_fontes(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('dados ligados', lambda: t_vinculo(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
+                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('fontes', lambda: t_fontes(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('dados ligados', lambda: t_vinculo(pg, b), None), ('selo de cera', lambda: t_selo(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
           safe(name, fn, arg)
       b.close()
 

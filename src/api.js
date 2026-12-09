@@ -161,6 +161,72 @@ export function dateText(iso, fmtKey) {
     default: return f.dots;
   }
 }
+// ---------- Selo de cera (abertura) ----------
+// Estilos do selo nas aberturas com lacre: clássico (cor do tema), cera com ramo, cera com iniciais
+export const SEAL_STYLES = [
+  { key: 'classico', label: 'Clássico', desc: 'Círculo na cor do tema, com as iniciais' },
+  { key: 'ramo', label: 'Cera com ramo', desc: 'Lacre de cera com um ramo em relevo' },
+  { key: 'cera', label: 'Cera com iniciais', desc: 'Lacre de cera com as iniciais em relevo' }
+];
+// Aberturas em que o selo é um lacre (as outras usam as iniciais de outro jeito)
+export const WAX_ANIMS = ['envelope', 'portas', 'lacre', 'dobradura'];
+export const WAX_DEFAULT = '#8FA7C9';
+export const WAX_SWATCHES = [['#8FA7C9', 'Azul sereno'], ['#7A2633', 'Vinho'], ['#C9A45C', 'Dourado'], ['#8FA58A', 'Verde-sálvia'], ['#D4A5A5', 'Rosé'], ['#2E2B33', 'Grafite']];
+function waxHex(h) { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+function waxMix(a, b, t) { const x = waxHex(a), y = waxHex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+export function waxSealSvg(color, emblem) {
+  const c = /^#[0-9a-f]{6}$/i.test(color || '') ? color : WAX_DEFAULT;
+  const hi = waxMix(c, '#FFFFFF', 0.42), lt = waxMix(c, '#FFFFFF', 0.2), dk = waxMix(c, '#000000', 0.22), dd = waxMix(c, '#000000', 0.38);
+  // borda irregular de cera escorrida
+  const pts = [];
+  for (let i = 0; i < 96; i++) {
+    const a = (i / 96) * Math.PI * 2;
+    const r = 45.5 + 1.1 * Math.sin(5 * a + 0.4) + 1.2 * Math.sin(8 * a + 2.1) + 0.8 * Math.sin(13 * a + 0.9) + 0.5 * Math.sin(21 * a + 1.3);
+    pts.push((50 + r * Math.cos(a)).toFixed(2) + ' ' + (50 + r * Math.sin(a)).toFixed(2));
+  }
+  const blob = 'M' + pts.join(' L') + ' Z';
+  // ramo: caule curvo e folhas alternadas
+  let sprig = '';
+  if (emblem === 'ramo') {
+    const P = (t) => { const x0 = 41, y0 = 72, cx = 45, cy = 49, x1 = 60, y1 = 27; const u = 1 - t; return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]; };
+    const D = (t) => { const x0 = 41, y0 = 72, cx = 45, cy = 49, x1 = 60, y1 = 27; return [2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx), 2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy)]; };
+    const parts = [];
+    parts.push('<path d="M41 72 Q45 49 60 27" fill="none" stroke="FILL" stroke-width="1.9" stroke-linecap="round"/>');
+    const leaves = [[0.12, 1, 1], [0.24, -1, 1.04], [0.37, 1, 1.02], [0.5, -1, 0.98], [0.62, 1, 0.9], [0.74, -1, 0.82], [0.85, 1, 0.7], [0.94, -1, 0.58]];
+    for (const [t, side, s] of leaves) {
+      const [x, y] = P(t); const [dx, dy] = D(t);
+      const ang = Math.atan2(dy, dx) * 180 / Math.PI + side * 48;
+      const L = 12.5 * s, W = 4.4 * s;
+      parts.push('<path transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + ang.toFixed(1) + ')" d="M0 0 Q' + (L * 0.45).toFixed(2) + ' ' + (-W).toFixed(2) + ' ' + L.toFixed(2) + ' 0 Q' + (L * 0.45).toFixed(2) + ' ' + W.toFixed(2) + ' 0 0 Z" fill="FILL"/>');
+    }
+    const [tx, ty] = P(1);
+    parts.push('<path transform="translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ') rotate(-55)" d="M0 0 Q4.6 -3.2 9.5 0 Q4.6 3.2 0 0 Z" fill="FILL"/>');
+    const g = parts.join('');
+    sprig = '<g transform="translate(50 50) scale(0.9) translate(-50 -50)"><g opacity="0.5" transform="translate(0.8 1.1)">' + g.replace(/FILL/g, dd) + '</g>' + '<g>' + g.replace(/FILL/g, hi) + '</g></g>';
+  }
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+    + '<defs><radialGradient id="w" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="' + lt + '"/><stop offset="0.55" stop-color="' + c + '"/><stop offset="1" stop-color="' + dk + '"/></radialGradient>'
+    + '<radialGradient id="p" cx="58%" cy="62%" r="70%"><stop offset="0" stop-color="' + c + '"/><stop offset="1" stop-color="' + waxMix(c, '#000000', 0.1) + '"/></radialGradient>'
+    + '<radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>'
+    + '<path d="' + blob + '" fill="url(#w)"/>'
+    + '<circle cx="50" cy="50" r="34" fill="none" stroke="' + hi + '" stroke-width="2.6" opacity="0.38"/>'
+    + '<circle cx="50" cy="50" r="31.5" fill="url(#p)" stroke="' + dd + '" stroke-width="1.3" stroke-opacity="0.32"/>'
+    + '<path d="M22 44 A30 30 0 0 1 44 21" fill="none" stroke="' + dd + '" stroke-width="2.6" stroke-opacity="0.2" stroke-linecap="round"/>'
+    + sprig
+    + '<ellipse cx="33" cy="27" rx="13" ry="7" transform="rotate(-32 33 27)" fill="url(#g)"/>'
+    + '</svg>';
+  return svg;
+}
+// endereço data: do selo de cera, para usar como fundo (CSS)
+const waxCache = new Map();
+export function waxSeal(color, emblem) {
+  const k = (color || '') + '|' + (emblem || '');
+  if (!waxCache.has(k)) waxCache.set(k, "url('data:image/svg+xml;utf8," + encodeURIComponent(waxSealSvg(color, emblem)) + "')");
+  return waxCache.get(k);
+}
+// cor do texto em relevo sobre a cera
+export function waxInk(color) { return waxMix(/^#[0-9a-f]{6}$/i.test(color || '') ? color : WAX_DEFAULT, '#000000', 0.42); }
+
 // Aberturas que mostram o selo com as iniciais
 export const SEAL_ANIMS = ['envelope', 'lacre', 'portas', 'dobradura', 'confete', 'polaroid', 'monograma'];
 // Iniciais automáticas (mesma regra da abertura): "Ana & Leo" → "A&L"; um nome só → 2 primeiras letras
@@ -800,6 +866,12 @@ export const api = {
   dateText,
   namesOf,
   SEAL_ANIMS,
+  SEAL_STYLES,
+  WAX_ANIMS,
+  WAX_DEFAULT,
+  WAX_SWATCHES,
+  waxSeal,
+  waxInk,
   autoInitials,
   boundText,
   resolveBound,

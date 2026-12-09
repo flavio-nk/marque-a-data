@@ -276,7 +276,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <sc-if value="{{isOpeningView}}" hint-placeholder-val="{{ false }}">
           <div style="width: 340px; height: 720px; overflow: hidden">
             <div style="width: 390px; height: 844px; transform: scale(0.8718); transform-origin: top left">
-              <dc-import name="Abertura" key="{{openingKey}}" tst="{{op.tst}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" initials="{{op.initials}}" on-edit-initials="{{op.onInlineInitials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
+              <dc-import name="Abertura" key="{{openingKey}}" tst="{{op.tst}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" seal="{{op.seal}}" initials="{{op.initials}}" on-edit-initials="{{op.onInlineInitials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
             </div>
           </div>
         </sc-if>
@@ -946,6 +946,36 @@ button:disabled{opacity:.5;cursor:not-allowed}
                   <span style="font-size: 12px; color: #5E5A6B">Papel, cortina, portas ou capa</span>
                 </label>
               </div>
+              <sc-if value="{{op.sealOn}}" hint-placeholder-val="{{ false }}">
+                <div role="group" aria-labelledby="op-seal-l" data-testid="op-seal" style="display: flex; flex-direction: column; gap: 8px">
+                  <span id="op-seal-l" class="lbl" style="margin: 0">Selo</span>
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                    <sc-for list="{{op.sealOpts}}" as="so" hint-placeholder-count="3">
+                      <button type="button" data-seal="{{so.key}}" aria-pressed="{{so.on}}" onClick="{{so.pick}}" title="{{so.desc}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 92px; padding: 10px 4px; border-radius: 12px; border: 2px solid {{so.border}}; background: {{so.bg}}; cursor: pointer; font-size: 12px; font-weight: 600; line-height: 1.25; color: #17151F; text-align: center">
+                        <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{so.thumb}}">{{so.ini}}</span>
+                        {{so.label}}
+                      </button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{op.waxOn}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #E3E1EA; border-radius: 12px">
+                      <input type="color" id="op-wax" value="{{op.waxColor}}" onChange="{{op.onWax}}" style="width: 40px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none">
+                      <label for="op-wax" style="flex: 1; display: flex; flex-direction: column; line-height: 1.3; cursor: pointer">
+                        <span style="font-size: 14px; font-weight: 600">Cor da cera</span>
+                        <span style="font-size: 12px; color: #5E5A6B">{{op.waxSub}}</span>
+                      </label>
+                      <sc-if value="{{op.waxCustom}}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{op.waxReset}}" aria-label="Voltar à cor do tema" title="Voltar à cor do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border-radius: 9px; border: 1px solid #E3E1EA; background: #FFFFFF; color: #3D3A4A; font-size: 16px; cursor: pointer">↺</button>
+                      </sc-if>
+                    </div>
+                    <div role="group" aria-label="Cores de cera prontas" style="display: flex; flex-wrap: wrap; gap: 6px">
+                      <sc-for list="{{op.waxSwatches}}" as="ws" hint-placeholder-count="6">
+                        <button type="button" data-wax="{{ws.hex}}" aria-pressed="{{ws.on}}" aria-label="{{ws.label}}" title="{{ws.label}}" onClick="{{ws.pick}}" style="width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid {{ws.ring}}; background: {{ws.hex}}; box-shadow: inset 0 0 0 2px #FFFFFF; cursor: pointer"></button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
               <div>
                 <label class="lbl" for="op-headline">Texto no topo</label>
                 <input class="fld" id="op-headline" value="{{op.headline}}" onChange="{{op.onHeadline}}" placeholder="Deixe vazio para não mostrar">
@@ -1008,7 +1038,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 </div>
                 <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Vazio: usa a data do evento (aba Evento).</span>
               </div>
-              <sc-if value="{{op.usesInitials}}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{op.showInitials}}" hint-placeholder-val="{{ true }}">
                 <div>
                   <label class="lbl" for="op-initials">Iniciais no selo</label>
                   <input class="fld" id="op-initials" maxlength="5" value="{{op.initials}}" onChange="{{op.onInitials}}" placeholder="{{op.initialsPlaceholder}}">
@@ -3581,7 +3611,7 @@ class Component extends DCLogic {
       pagesTabBg: isPages ? '#FFFFFF' : 'transparent', openTabBg: isPages ? 'transparent' : '#FFFFFF',
       viewPages: () => this.setState({ view: 'pages' }),
       viewOpening: () => { this.previewStop(); this.setState({ view: 'opening', previewing: '' }); },
-      openingNote: 'Mostrando a abertura (convite fechado). Toque no celular para testar.' + (api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1 ? ' Duplo clique no selo troca as iniciais.' : ''),
+      openingNote: 'Mostrando a abertura (convite fechado). Toque no celular para testar.' + (api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1 && !(api.WAX_ANIMS.indexOf(st.theme.anim) !== -1 && st.opening && st.opening.seal && st.opening.seal.style === 'ramo') ? ' Duplo clique no selo troca as iniciais.' : ''),
       previewCaption: isPages ? 'Página ' + (idx + 1) + ' de ' + st.pages.length + ' · ' + cur.name + ' · arraste para mover, duplo clique para editar o texto' : 'Convite fechado · toque no celular para ver a abertura',
       noLink: false,
       isBlockPanel, isThemePanel, isMusicPanel,
@@ -3604,6 +3634,20 @@ class Component extends DCLogic {
         const dots = st.eventDate ? api.fmt.dots(st.eventDate) : (st.date || '');
         const trig = o.trigger || 'toque';
         const autoIni = api.autoInitials(o.title || coverT || '');
+        const sealOn = api.WAX_ANIMS.indexOf(st.theme.anim) !== -1;
+        const sc0 = o.seal && typeof o.seal === 'object' ? o.seal : {};
+        const sealStyle = sc0.style === 'ramo' || sc0.style === 'cera' ? sc0.style : 'classico';
+        const sealCol = /^#[0-9a-f]{6}$/i.test(sc0.color || '') ? sc0.color.toUpperCase() : '';
+        const waxColor = sealCol || (/^#[0-9a-f]{6}$/i.test(st.theme.accent || '') ? st.theme.accent.toUpperCase() : api.WAX_DEFAULT);
+        const setSeal = (patch) => {
+          const cur = Object.assign({ style: 'classico', color: '' }, (this.state.opening || {}).seal || {}, patch);
+          const seal = {};
+          if (cur.style === 'ramo' || cur.style === 'cera') seal.style = cur.style;
+          if (/^#[0-9a-f]{6}$/i.test(cur.color || '')) seal.color = cur.color.toUpperCase();
+          const next = Object.assign({}, this.state.opening);
+          if (Object.keys(seal).length) next.seal = seal; else delete next.seal;
+          this.setState({ opening: next });
+        };
         const pr = st.personal || {};
         const tpl = pr.greeting == null || pr.greeting === '' ? 'Para {nome}' : String(pr.greeting);
         const ti = tpl.search(/\{nome\}/i);
@@ -3645,6 +3689,26 @@ class Component extends DCLogic {
           initialsPlaceholder: autoIni || 'A&P', initialsAuto: autoIni || '—',
           hintPlaceholder: trig === 'botao' ? 'Abrir convite' : (trig === 'deslizar' ? 'Deslize para cima para abrir' : (st.theme.anim === 'envelope' ? 'Toque para abrir a carta' : 'Toque para abrir')),
           usesInitials: api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1,
+          showInitials: api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1 && !(sealOn && sealStyle === 'ramo'),
+          seal: o.seal || null, sealOn, waxOn: sealOn && sealStyle !== 'classico',
+          sealOpts: api.SEAL_STYLES.map((x) => {
+            const on = sealStyle === x.key;
+            return {
+              key: x.key, label: x.label, desc: x.desc, on: on ? 'true' : 'false',
+              border: on ? '#5B3FD6' : '#E3E1EA', bg: on ? '#F3F0FF' : '#FFFFFF',
+              ini: x.key === 'ramo' ? '' : (o.initials || autoIni || 'A&L').slice(0, 3),
+              thumb: x.key === 'classico'
+                ? 'border-radius: 50%; background: ' + st.theme.accent + '; color: ' + (st.theme.btnFg || '#FFFFFF') + ';'
+                : 'background: ' + api.waxSeal(waxColor, x.key === 'ramo' ? 'ramo' : '') + ' center / 100% 100% no-repeat; color: ' + api.waxInk(waxColor) + '; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25)); font-size: 10px;',
+              pick: () => setSeal({ style: x.key })
+            };
+          }),
+          waxColor, waxCustom: !!sealCol, waxSub: sealCol ? 'Cor escolhida' : 'Igual ao destaque do tema',
+          onWax: (e) => { const v = String(e.target.value || '').toUpperCase(); if (/^#[0-9A-F]{6}$/.test(v)) setSeal({ color: v }); },
+          waxReset: () => setSeal({ color: '' }),
+          waxSwatches: api.WAX_SWATCHES.map(([hex, label]) => ({
+            hex, label, on: waxColor.toUpperCase() === hex ? 'true' : 'false', ring: waxColor.toUpperCase() === hex ? '#5B3FD6' : '#E3E1EA', pick: () => setSeal({ color: hex })
+          })),
           wantsPhoto: st.theme.anim === 'polaroid',
           photo: o.photoUrl || '', hasPhoto: !!o.photoUrl,
           photoStatus: o.photoUploading ? 'Enviando…' : 'Esta foto aparece se revelando na abertura.',
