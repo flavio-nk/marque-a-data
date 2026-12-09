@@ -146,7 +146,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <main style="flex: 999 1 420px; min-width: 0; padding: {{lay.mainPad}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px">
       <sc-if value="{{isOpeningView}}" hint-placeholder-val="{{ false }}">
         <div role="status" style="width: 360px; max-width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #EFECFB; color: #2F1F8F; font-size: 13px; box-sizing: border-box">
-          <span style="flex: 1">Mostrando a abertura (convite fechado). Toque no celular para testar.</span>
+          <span style="flex: 1">{{openingNote}}</span>
           <button onClick="{{viewPages}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer">Voltar às páginas</button>
         </div>
       </sc-if>
@@ -276,7 +276,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <sc-if value="{{isOpeningView}}" hint-placeholder-val="{{ false }}">
           <div style="width: 340px; height: 720px; overflow: hidden">
             <div style="width: 390px; height: 844px; transform: scale(0.8718); transform-origin: top left">
-              <dc-import name="Abertura" key="{{openingKey}}" tst="{{op.tst}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" initials="{{op.initials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
+              <dc-import name="Abertura" key="{{openingKey}}" tst="{{op.tst}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" initials="{{op.initials}}" on-edit-initials="{{op.onInlineInitials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
             </div>
           </div>
         </sc-if>
@@ -1023,7 +1023,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                     <button onClick="{{op.ts.initials.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
                   </sc-if>
                 </div>
-                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Até 5 letras ou símbolos (ex.: A&amp;L, 15). Vazio: <strong>{{op.initialsAuto}}</strong>, tirado dos nomes.</span>
+                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Até 5 letras ou símbolos (ex.: A&amp;L, 15). Vazio: <strong>{{op.initialsAuto}}</strong>, tirado dos nomes. Também dá para trocar com um duplo clique no selo, na prévia.</span>
                 </div>
               </sc-if>
               <div>
@@ -1127,13 +1127,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <input class="fld" id="ev-names" value="{{evx.names}}" onChange="{{evx.onNames}}" placeholder="{{evx.namesPh}}">
             <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">O nome que o convidado vê primeiro, na abertura.</span>
           </div>
-          <sc-if value="{{op.usesInitials}}" hint-placeholder-val="{{ true }}">
-            <div>
-              <label class="lbl" for="ev-initials">Iniciais no selo da abertura</label>
-              <input class="fld" id="ev-initials" maxlength="5" value="{{op.initials}}" onChange="{{op.onInitials}}" placeholder="{{op.initialsPlaceholder}}" autocomplete="off">
-              <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Vazio: <strong>{{op.initialsAuto}}</strong>, tirado dos nomes. Fonte e tamanho em Aparência › Abertura.</span>
-            </div>
-          </sc-if>
           <div>
             <label class="lbl" for="ev-kicker">Chamada (ex.: Casamento, Aniversário)</label>
             <input class="fld" id="ev-kicker" value="{{kicker}}" onChange="{{onKicker}}">
@@ -3588,6 +3581,7 @@ class Component extends DCLogic {
       pagesTabBg: isPages ? '#FFFFFF' : 'transparent', openTabBg: isPages ? 'transparent' : '#FFFFFF',
       viewPages: () => this.setState({ view: 'pages' }),
       viewOpening: () => { this.previewStop(); this.setState({ view: 'opening', previewing: '' }); },
+      openingNote: 'Mostrando a abertura (convite fechado). Toque no celular para testar.' + (api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1 ? ' Duplo clique no selo troca as iniciais.' : ''),
       previewCaption: isPages ? 'Página ' + (idx + 1) + ' de ' + st.pages.length + ' · ' + cur.name + ' · arraste para mover, duplo clique para editar o texto' : 'Convite fechado · toque no celular para ver a abertura',
       noLink: false,
       isBlockPanel, isThemePanel, isMusicPanel,
@@ -3671,7 +3665,7 @@ class Component extends DCLogic {
               this.setState({ toast: 'Não foi possível enviar a foto: ' + err.message });
             });
           },
-          onTrigger: set('trigger'), onHeadline: set('headline'), onTitle: set('title'), onSubtitle: set('subtitle'), onHint: set('hint'), onInitials: set('initials'),
+          onTrigger: set('trigger'), onHeadline: set('headline'), onTitle: set('title'), onSubtitle: set('subtitle'), onHint: set('hint'), onInitials: set('initials'), onInlineInitials: (v) => { this.setState({ opening: Object.assign({}, this.state.opening, { initials: String(v || '').slice(0, 5) }) }); },
           onPaper: (e) => this.patchTheme({ paper: e.target.value })
         };
       })(),

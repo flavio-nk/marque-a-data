@@ -488,7 +488,7 @@ body{margin:0}
 
   <sc-if value="{{isClosed}}" hint-placeholder-val="{{ true }}">
     <div key="abertura" style="position: absolute; inset: 0; z-index: 5">
-      <dc-import name="Abertura" reveal="{{ true }}" tst="{{opening.tst}}" photo="{{opening.photo}}" recipient="{{opening.recipient}}" headline="{{opening.headline}}" hint="{{opening.hint}}" trigger="{{opening.trigger}}" initials="{{opening.initials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{kicker}}" titulo="{{opening.title}}" data="{{opening.subtitle}}" btn-radius="{{T.radius}}" show-link="{{ false }}" music="{{noMusic}}" sound-choice="{{soundChoice}}" on-open="{{onOpen}}" on-opened="{{onOpened}}" hint-size="390px,844px"></dc-import>
+      <dc-import name="Abertura" reveal="{{ true }}" tst="{{opening.tst}}" photo="{{opening.photo}}" recipient="{{opening.recipient}}" headline="{{opening.headline}}" hint="{{opening.hint}}" trigger="{{opening.trigger}}" initials="{{opening.initials}}" on-edit-initials="{{opening.onEditInitials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{kicker}}" titulo="{{opening.title}}" data="{{opening.subtitle}}" btn-radius="{{T.radius}}" show-link="{{ false }}" music="{{noMusic}}" sound-choice="{{soundChoice}}" on-open="{{onOpen}}" on-opened="{{onOpened}}" hint-size="390px,844px"></dc-import>
     </div>
   </sc-if>
   <sc-if value="{{ribbon}}" hint-placeholder-val="{{ false }}">
@@ -498,7 +498,7 @@ body{margin:0}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"route":{"editor":null},"invite":{"editor":null},"preview":{"editor":null},"edit":{"editor":null},"editPage":{"editor":null},"startPages":{"editor":null},"goPage":{"editor":null},"goKey":{"editor":null},"replay":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"route":{"editor":null},"invite":{"editor":null},"preview":{"editor":null},"edit":{"editor":null},"editPage":{"editor":null},"startPages":{"editor":null},"goPage":{"editor":null},"goKey":{"editor":null},"replay":{"editor":null},"onEditInitials":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -1326,6 +1326,7 @@ class Component extends DCLogic {
           recipient,
           headline: this.nm(o.headline === undefined ? 'Você recebeu um convite' : o.headline),
           hint: this.nm(o.hint || ''), trigger: o.trigger || 'toque', initials: o.initials || '',
+          onEditInitials: typeof this.props.onEditInitials === 'function' ? this.props.onEditInitials : null,
           photo: o.photoUrl && /^(https?:|blob:|\/)/i.test(o.photoUrl) ? o.photoUrl : '',
           title: this.nm(o.title || api.namesOf(inv) || inv.coverTitle || inv.title),
           subtitle: this.nm(o.subtitle || api.fmt.dots(inv.eventDate)),

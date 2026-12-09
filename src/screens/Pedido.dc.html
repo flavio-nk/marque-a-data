@@ -376,7 +376,7 @@ textarea.pd-tx{min-height:52px}
               <input class="pd-in" id="pd-initials-size" type="number" min="50" max="250" step="5" value="{{ost.initials.size}}" onChange="{{ost.initials.onSize}}" aria-label="{{ost.initials.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
               <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">%</span>
             </div>
-            <span class="pd-help">Até 5 letras ou símbolos, como A&amp;L ou 15. Vazio: <strong>{{initialsPh}}</strong>, tirado dos nomes.</span>
+            <span class="pd-help">Até 5 letras ou símbolos, como A&amp;L ou 15. Vazio: <strong>{{initialsPh}}</strong>, tirado dos nomes. Também dá para trocar com um duplo clique no selo, na prévia.</span>
           </div>
         </sc-if>
         <div>
@@ -633,7 +633,7 @@ textarea.pd-tx{min-height:52px}
         </sc-if>
         <div class="{{pv.pulse}}" style="width: {{pv.w}}; height: {{pv.h}}; border-radius: {{pv.r}}; overflow: hidden; flex: none; border: 6px solid #1B1916; box-shadow: 0 18px 44px rgba(27, 25, 22, 0.28); background: #1B1916">
           <div style="width: 390px; height: 844px; transform: scale({{pv.s}}); transform-origin: top left">
-            <dc-import name="Convite" invite="{{pv.invite}}" preview="{{ true }}" start-pages="{{ true }}" go-page="{{pv.page}}" go-key="{{pv.key}}" replay="{{pv.replay}}" hint-size="390px,844px"></dc-import>
+            <dc-import name="Convite" invite="{{pv.invite}}" preview="{{ true }}" start-pages="{{ true }}" go-page="{{pv.page}}" go-key="{{pv.key}}" replay="{{pv.replay}}" on-edit-initials="{{pv.onEditInitials}}" hint-size="390px,844px"></dc-import>
           </div>
         </div>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
@@ -669,7 +669,7 @@ textarea.pd-tx{min-height:52px}
         </sc-if>
         <div class="{{pv.pulse}}" style="width: {{pv.w}}; height: {{pv.h}}; border-radius: {{pv.r}}; overflow: hidden; flex: none; border: 6px solid #1B1916; box-shadow: 0 18px 44px rgba(27, 25, 22, 0.28); background: #1B1916">
           <div style="width: 390px; height: 844px; transform: scale({{pv.s}}); transform-origin: top left">
-            <dc-import name="Convite" invite="{{pv.invite}}" preview="{{ true }}" start-pages="{{ true }}" go-page="{{pv.page}}" go-key="{{pv.key}}" replay="{{pv.replay}}" hint-size="390px,844px"></dc-import>
+            <dc-import name="Convite" invite="{{pv.invite}}" preview="{{ true }}" start-pages="{{ true }}" go-page="{{pv.page}}" go-key="{{pv.key}}" replay="{{pv.replay}}" on-edit-initials="{{pv.onEditInitials}}" hint-size="390px,844px"></dc-import>
           </div>
         </div>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
@@ -1161,6 +1161,7 @@ class Component extends DCLogic {
     };
     const pvBase = {
       invite: pvInv, page: st.pvPage, key: st.pvKey, replay: st.pvReplay,
+      onEditInitials: (v) => this.setCustom({ initials: String(v || '').slice(0, 5) }),
       s: sc.toFixed(4), w: Math.round(390 * sc) + 'px', h: Math.round(844 * sc) + 'px', r: Math.round(34 * sc) + 'px', boxW: Math.round(390 * sc + 12) + 'px',
       heading: st.done ? 'O seu pedido' : 'Prévia ao vivo',
       status: pth.sample ? 'visual de exemplo' : (pth.ids.length > 1 ? 'versão ' + (idx + 1) + ' de ' + pth.ids.length : ''),
