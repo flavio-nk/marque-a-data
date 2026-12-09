@@ -1023,6 +1023,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                     <button onClick="{{op.ts.initials.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
                   </sc-if>
                 </div>
+                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Até 5 letras ou símbolos (ex.: A&amp;L, 15). Vazio: <strong>{{op.initialsAuto}}</strong>, tirado dos nomes.</span>
                 </div>
               </sc-if>
               <div>
@@ -1126,6 +1127,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <input class="fld" id="ev-names" value="{{evx.names}}" onChange="{{evx.onNames}}" placeholder="{{evx.namesPh}}">
             <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">O nome que o convidado vê primeiro, na abertura.</span>
           </div>
+          <sc-if value="{{op.usesInitials}}" hint-placeholder-val="{{ true }}">
+            <div>
+              <label class="lbl" for="ev-initials">Iniciais no selo da abertura</label>
+              <input class="fld" id="ev-initials" maxlength="5" value="{{op.initials}}" onChange="{{op.onInitials}}" placeholder="{{op.initialsPlaceholder}}" autocomplete="off">
+              <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Vazio: <strong>{{op.initialsAuto}}</strong>, tirado dos nomes. Fonte e tamanho em Aparência › Abertura.</span>
+            </div>
+          </sc-if>
           <div>
             <label class="lbl" for="ev-kicker">Chamada (ex.: Casamento, Aniversário)</label>
             <input class="fld" id="ev-kicker" value="{{kicker}}" onChange="{{onKicker}}">
@@ -3601,8 +3609,7 @@ class Component extends DCLogic {
         const coverT = String(st.names || '').trim() || (coverBlock ? api.boundText(coverBlock, { eventDate: st.eventDate, names: st.names }) || coverBlock.text : st.title);
         const dots = st.eventDate ? api.fmt.dots(st.eventDate) : (st.date || '');
         const trig = o.trigger || 'toque';
-        const words = String(o.title || coverT || '').split(' ').filter((w) => w && w !== '&' && w !== 'e');
-        const autoIni = String(o.title || coverT || '').indexOf('&') !== -1 && words.length >= 2 ? words[0][0] + '&' + words[words.length - 1][0] : (words[0] ? words[0].slice(0, 2) : '');
+        const autoIni = api.autoInitials(o.title || coverT || '');
         const pr = st.personal || {};
         const tpl = pr.greeting == null || pr.greeting === '' ? 'Para {nome}' : String(pr.greeting);
         const ti = tpl.search(/\{nome\}/i);
@@ -3641,9 +3648,9 @@ class Component extends DCLogic {
           hint: o.hint || '', initials: o.initials || '',
           titlePlaceholder: coverT || 'Título do evento',
           subtitlePlaceholder: dots || 'Ex.: 17 · 04 · 2027',
-          initialsPlaceholder: autoIni || 'A&P',
+          initialsPlaceholder: autoIni || 'A&P', initialsAuto: autoIni || '—',
           hintPlaceholder: trig === 'botao' ? 'Abrir convite' : (trig === 'deslizar' ? 'Deslize para cima para abrir' : (st.theme.anim === 'envelope' ? 'Toque para abrir a carta' : 'Toque para abrir')),
-          usesInitials: ['envelope', 'lacre', 'portas', 'dobradura', 'confete', 'polaroid', 'monograma'].indexOf(st.theme.anim) !== -1,
+          usesInitials: api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1,
           wantsPhoto: st.theme.anim === 'polaroid',
           photo: o.photoUrl || '', hasPhoto: !!o.photoUrl,
           photoStatus: o.photoUploading ? 'Enviando…' : 'Esta foto aparece se revelando na abertura.',

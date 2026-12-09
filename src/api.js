@@ -161,6 +161,14 @@ export function dateText(iso, fmtKey) {
     default: return f.dots;
   }
 }
+// Aberturas que mostram o selo com as iniciais
+export const SEAL_ANIMS = ['envelope', 'lacre', 'portas', 'dobradura', 'confete', 'polaroid', 'monograma'];
+// Iniciais automáticas (mesma regra da abertura): "Ana & Leo" → "A&L"; um nome só → 2 primeiras letras
+export function autoInitials(text) {
+  const t = String(text || '');
+  const words = t.split(' ').filter((w) => w && w !== '&' && w !== 'e');
+  return t.indexOf('&') !== -1 && words.length >= 2 ? words[0][0] + '&' + words[words.length - 1][0] : (words[0] ? words[0].slice(0, 2) : '');
+}
 export function namesOf(inv) {
   return String((inv && (inv.names || (inv.setup && inv.setup.names))) || '').trim();
 }
@@ -791,6 +799,8 @@ export const api = {
   DATE_FORMATS,
   dateText,
   namesOf,
+  SEAL_ANIMS,
+  autoInitials,
   boundText,
   resolveBound,
   autoBind,

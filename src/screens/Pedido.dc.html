@@ -364,6 +364,21 @@ textarea.pd-tx{min-height:52px}
           </div>
           <span class="pd-help">Aparece antes de o convite abrir.</span>
         </div>
+        <sc-if value="{{sealOn}}" hint-placeholder-val="{{ true }}">
+          <div>
+            <label class="pd-lbl" for="pd-initials">Iniciais no selo <span class="pd-opt">(opcional)</span></label>
+            <input class="pd-in" id="pd-initials" value="{{cu.initials}}" onInput="{{onInitials}}" placeholder="{{initialsPh}}" maxlength="5" autocomplete="off">
+            <div class="pd-tsrow" style="display: flex; align-items: center; gap: 8px; margin-top: 8px">
+              <select class="pd-in" id="pd-initials-font" value="{{ost.initials.font}}" onChange="{{ost.initials.onFont}}" aria-label="{{ost.initials.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 8px 10px; font-size: 14px">
+                <option value="">Fonte do visual</option>
+                <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+              </select>
+              <input class="pd-in" id="pd-initials-size" type="number" min="50" max="250" step="5" value="{{ost.initials.size}}" onChange="{{ost.initials.onSize}}" aria-label="{{ost.initials.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
+              <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">%</span>
+            </div>
+            <span class="pd-help">Até 5 letras ou símbolos, como A&amp;L ou 15. Vazio: <strong>{{initialsPh}}</strong>, tirado dos nomes.</span>
+          </div>
+        </sc-if>
         <div>
           <label class="pd-lbl" for="pd-fx">Efeito de fundo</label>
           <select class="pd-in" id="pd-fx" value="{{cv.fx}}" onChange="{{onFx}}">
@@ -703,7 +718,7 @@ class Component extends DCLogic {
       picks,
       palette: saved.palette || null,
       photos: Object.assign({ main: null, venue: null, gallery: [] }, saved.photos || {}),
-      custom: Object.assign({ byTheme: {}, kicker: '', headline: '', texts: {}, textStyles: {}, openStyles: {}, musicFile: null }, saved.custom || {}),
+      custom: Object.assign({ byTheme: {}, kicker: '', headline: '', initials: '', texts: {}, textStyles: {}, openStyles: {}, musicFile: null }, saved.custom || {}),
       musicAsk: false, musicErr: '',
       customThemes: [],
       showAll: false, uploading: 0, upPct: 0, phError: '', error: '', busy: false, done: null, signup: false,
@@ -758,7 +773,7 @@ class Component extends DCLogic {
     id = String(id || '');
     if (id.indexOf('pd-tx-') === 0) return id.split('-')[2] || null;
     return {
-      'pd-names': 'capa', 'pd-day': 'capa', 'pd-time': 'capa', 'pd-frase': 'capa', 'pd-kicker': 'capa', 'pd-headline': 'capa', 'pd-fx': 'capa',
+      'pd-names': 'capa', 'pd-day': 'capa', 'pd-time': 'capa', 'pd-frase': 'capa', 'pd-kicker': 'capa', 'pd-headline': 'capa', 'pd-initials': 'capa', 'pd-fx': 'capa',
       'pd-musica': 'capa', 'pd-foto-principal': 'capa', 'pd-paleta-foto': 'capa', 'pd-italico': 'capa',
       'pd-place': 'detalhes', 'pd-addr': 'detalhes', 'pd-placeurl': 'detalhes', 'pd-traje': 'detalhes', 'pd-orient': 'detalhes', 'pd-presentes': 'detalhes', 'pd-foto-local': 'detalhes',
       'pd-prog': 'programacao', 'pd-galeria': 'galeria', 'pd-rsvp': 'presenca'
@@ -782,6 +797,7 @@ class Component extends DCLogic {
     if (Object.keys(byTheme).length) out.byTheme = byTheme;
     if (str(cu.kicker, 40)) out.kicker = str(cu.kicker, 40);
     if (str(cu.headline, 80)) out.headline = str(cu.headline, 80);
+    if (str(cu.initials, 5)) out.initials = str(cu.initials, 5);
     const texts = {};
     Object.keys(cu.texts || {}).slice(0, 80).forEach((k) => { texts[k] = String(cu.texts[k] == null ? '' : cu.texts[k]).replace(/\r\n/g, '\n').slice(0, 600); });
     if (Object.keys(texts).length) out.texts = texts;
@@ -797,7 +813,7 @@ class Component extends DCLogic {
     });
     if (Object.keys(ts).length) out.textStyles = ts;
     const os = {};
-    ['kicker', 'headline'].forEach((k) => {
+    ['kicker', 'headline', 'initials'].forEach((k) => {
       const v = (cu.openStyles || {})[k] || {};
       const o = {};
       if (font(v.f)) o.f = v.f;
@@ -1180,7 +1196,7 @@ class Component extends DCLogic {
     };
     // fonte e tamanho (%) da chamada e da frase da abertura
     const ost = {};
-    [['kicker', 'Chamada'], ['headline', 'Frase da abertura']].forEach(([k, label]) => {
+    [['kicker', 'Chamada'], ['headline', 'Frase da abertura'], ['initials', 'Iniciais no selo']].forEach(([k, label]) => {
       const x = (cu.openStyles || {})[k] || {};
       const setO = (patch) => {
         const all = Object.assign({}, this.state.custom.openStyles || {});
@@ -1309,6 +1325,9 @@ class Component extends DCLogic {
       onKicker: (e) => { this.setCustom({ kicker: e.target.value }); this.look('capa'); },
       kickerPh: (this.themeObj(curTid || tid) || {}).openKicker || K.kicker || 'Convite',
       onHeadline: (e) => this.setCustom({ headline: e.target.value }),
+      onInitials: (e) => this.setCustom({ initials: e.target.value.slice(0, 5) }),
+      sealOn: api.SEAL_ANIMS.indexOf(T.anim) !== -1,
+      initialsPh: api.autoInitials(String(f.names || '').trim()) || 'A&P',
       onFx: (e) => { const v = e.target.value; this.setStyle({ fx: v === baseTheme.fx ? null : v }); this.look('capa'); },
       watchOpening: replay, noOpening: !T.anim || T.anim === 'nenhuma',
       musicSel, musicFileHas: !!(cu.musicFile && cu.musicFile.url), musicFileName: cu.musicFile ? cu.musicFile.name || 'Minha música' : '',

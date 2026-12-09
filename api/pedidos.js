@@ -76,9 +76,10 @@ function customOf(c, themes) {
     if (Object.keys(o).length) byTheme[tid] = o;
   }
   if (Object.keys(byTheme).length) out.byTheme = byTheme;
-  const kicker = str(c.kicker, 40), headline = str(c.headline, 80);
+  const kicker = str(c.kicker, 40), headline = str(c.headline, 80), initials = str(c.initials, 5);
   if (kicker) out.kicker = kicker;
   if (headline) out.headline = headline;
+  if (initials) out.initials = initials;
   if (c.texts && typeof c.texts === 'object') {
     const texts = {};
     const keys = Object.keys(c.texts).slice(0, 80);
@@ -105,7 +106,7 @@ function customOf(c, themes) {
   }
   if (c.openStyles && typeof c.openStyles === 'object') {
     const os = {};
-    for (const k of ['kicker', 'headline']) {
+    for (const k of ['kicker', 'headline', 'initials']) {
       const v = c.openStyles[k];
       if (!v || typeof v !== 'object') continue;
       const o = {};

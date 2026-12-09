@@ -1787,10 +1787,18 @@ def t_confra(pg, browser):
     inv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", iid)
     ok('Criação: convite nasce com o visual, a foto e os nomes', inv['title'] == 'Fim de ano da Acme' and inv['theme']['baseName'] == 'Happy hour' and inv['setup']['kind'] == 'confraternizacao' and inv.get('names') == 'Fim de ano da Acme' and (inv['opening'].get('photoUrl') or '').startswith('/api/upload'), [inv['title'], inv['theme'].get('baseName'), inv.get('names')])
     ok('Criação: rascunho da criação limpo', pg.evaluate("localStorage.getItem('ci:criar')") in (None, 'null'))
+    tab(pg, 'Evento'); pg.wait_for_timeout(200)
+    ok('Selo: iniciais no painel Evento, com as automáticas de exemplo', count(pg, '#ev-initials') == 1 and pg.get_attribute('#ev-initials', 'placeholder') == 'Fi' and 'Vazio: Fi' in text(pg))
+    pg.fill('#ev-initials', 'ACME'); pg.press('#ev-initials', 'Tab'); pg.wait_for_timeout(300)
+    tab(pg, 'Abertura'); pg.wait_for_timeout(300)
+    ok('Selo: o mesmo valor no campo da Abertura', pg.input_value('#op-initials') == 'ACME')
+    wait_saved(pg)
     pg.evaluate("(id) => fetch('/api/invites?action=publish&id=' + id, {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify({on: true})})", iid); pg.wait_for_timeout(300)
     g = browser.new_context(viewport={'width': 390, 'height': 844}).new_page()
     g.goto(BASE + 'c/' + iid); g.wait_for_timeout(2500)
     ok('Convidado: abertura com foto e toque para abrir', count(g, '[aria-label="Toque para abrir o convite"]') == 1)
+    seal = g.evaluate("() => { const e = [...document.querySelectorAll('span')].find(x => x.textContent.trim() === 'ACME' && !x.querySelector('span')); if (!e) return null; const r = e.getBoundingClientRect(); const s = e.parentElement.closest('span[style*=\"border-radius\"]') || e.parentElement; const q = s.getBoundingClientRect(); return [r.width, q.width] }")
+    ok('Convidado: selo com as iniciais personalizadas, cabendo no selo', seal is not None and seal[0] <= seal[1], seal)
     g.click('[aria-label="Toque para abrir o convite"]'); g.wait_for_timeout(3000)
     ok('Convidado: capa com os nomes do evento e a foto enviada', 'Fim de ano da Acme' in text(g) and g.evaluate("() => [...document.querySelectorAll('img')].some(i => i.src.includes('/api/upload'))"), text(g)[:200])
     g.context.close()
@@ -1810,6 +1818,8 @@ def t_confra(pg, browser):
     d.click('[data-pref="capa"]'); d.wait_for_timeout(400)
     ok('Capa: todos os 15 desenhos mostram a foto enviada', d.evaluate("() => [...document.querySelectorAll('[data-layout]')].every(b => b.innerHTML.includes('/api/upload'))"))
     d.click('[data-layout="deco"]'); d.click('[data-anim="confete"]'); d.fill('#pd-kicker', 'Confra 2027'); d.wait_for_timeout(300)
+    ok('Pedido: abertura com selo pede as iniciais (opcional)', count(d, '#pd-initials') == 1 and d.get_attribute('#pd-initials', 'placeholder') == 'Co')
+    d.fill('#pd-initials', 'B&C'); d.select_option('#pd-initials-font', 'cinzel'); d.wait_for_timeout(300)
     d.select_option('#pd-kicker-font', 'pinyon'); d.fill('#pd-kicker-size', '120'); d.press('#pd-kicker-size', 'Tab'); d.wait_for_timeout(300)
     kf = d.evaluate("() => { const e = [...document.querySelectorAll('[data-layout=\"deco\"] span')].find(x => x.textContent.trim() === 'Confra 2027'); return e ? getComputedStyle(e).fontFamily : '' }")
     ok('Criação: chamada com fonte própria na miniatura da capa', 'Pinyon Script' in kf, kf)
@@ -1822,6 +1832,7 @@ def t_confra(pg, browser):
     pv = d.evaluate('window.__ciPrevia')
     t = pv['theme']
     lb = pv['pages'][0]['blocks'][-1]
+    ok('Pedido: iniciais do selo na prévia', pv['opening'].get('initials') == 'B&C' and pv['opening'].get('styles', {}).get('initials') == {'f': 'cinzel'}, [pv['opening'].get('initials'), pv['opening'].get('styles')])
     ok('Pedido: personalizações chegam à prévia', pv['kicker'] == 'Confra 2027' and t['layout'] == 'deco' and t['anim'] == 'confete' and t['bg'] == '#C2361F' and t['fontKey'] == 'unbounded' and lb['text'] == 'Bora!' and lb.get('fontKey') == 'caveat' and lb.get('fontSize') == 19 and pv['opening'].get('styles', {}).get('kicker') == {'f': 'pinyon', 's': 120}, [pv['kicker'], t.get('layout'), t.get('anim'), t.get('bg'), lb.get('text')])
     d.click('[data-testid="pd-enviar"]'); d.wait_for_timeout(2000)
     ok('Pedido: enviado com as personalizações', count(d, '[data-testid="pd-enviado"]') == 1, text(d)[:200])
@@ -1829,6 +1840,7 @@ def t_confra(pg, browser):
     orders = pg.evaluate("fetch('/api/pedidos').then(r => r.json())")
     o = [x for x in orders if x['names'] == 'Confra da Beta'][0]
     vinv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", o['invites'][0])
+    ok('Pedido: iniciais do selo no convite montado', vinv['opening'].get('initials') == 'B&C', vinv['opening'].get('initials'))
     ok('Pedido: convite montado igual à prévia (tema, abertura, música e textos)', all(_j.dumps(vinv[k], sort_keys=True) == _j.dumps(pv[k], sort_keys=True) for k in ['theme', 'kicker', 'opening', 'music', 'title', 'eventDate']) and [b.get('text') for p in vinv['pages'] for b in p['blocks']] == [b.get('text') for p in pv['pages'] for b in p['blocks']])
 
 
