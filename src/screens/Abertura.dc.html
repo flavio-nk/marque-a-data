@@ -82,7 +82,7 @@ body{margin:0}
             <span style="position: absolute; inset: 0; display: block; background: {{paper}}; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); z-index: 3; box-shadow: inset 0 -50px 60px rgba(0, 0, 0, 0.05)"></span>
             <span style="position: absolute; left: 0; top: 0; width: 100%; height: 125px; display: block; background: {{paper}}; box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.05); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transform: {{envFlap}}; z-index: {{envFlapZ}}; transition: transform .6s ease, z-index 0s linear .3s"></span>
             <span style="position: absolute; left: 22px; right: 22px; top: 148px; bottom: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 4; color: {{paperInk}}; opacity: {{fadeOut}}; transition: opacity .25s ease"><sc-if value="{{hasRecipient}}" hint-placeholder-val="{{ false }}"><span data-testid="destinatario" style="display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; max-width: 100%; min-width: 0"><sc-if value="{{recipient.hasPre}}" hint-placeholder-val="{{ true }}"><span style="font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; opacity: 0.8">{{recipient.pre}}</span></sc-if><span style="max-width: 100%; font-family: {{font}}; font-size: {{recipient.envSize}}px; line-height: 1.1; font-weight: {{weight}}; font-style: {{fstyle}}; overflow-wrap: anywhere">{{recipient.name}}</span><sc-if value="{{recipient.hasPost}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; opacity: 0.85">{{recipient.post}}</span></sc-if></span></sc-if></span>
-            <span style="position: absolute; left: 131px; top: 96px; width: 48px; height: 48px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; font-family: {{font}}; font-size: 16px; font-weight: 600; z-index: 5; opacity: {{fadeOut}}; transition: opacity .25s ease">{{initials}}</span>
+            <span style="position: absolute; left: 131px; top: 96px; width: 48px; height: 48px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; font-family: {{font}}; font-size: 16px; font-weight: 600; z-index: 5; opacity: {{fadeOut}}; transition: opacity .25s ease"><span data-ini="1" style="display: inline-block; line-height: 1; white-space: nowrap; transform: {{iniShift}}">{{initials}}</span></span>
           </span>
         </span>
       </sc-if>
@@ -118,7 +118,7 @@ body{margin:0}
             <span style="position: absolute; left: 12px; top: 392px; width: 7px; height: 60px; border-radius: 4px; display: block; background: {{accent}}"></span>
           </span>
           <span style="position: absolute; left: 40px; right: 40px; top: 200px; height: 150px; display: flex; align-items: center; justify-content: center; color: {{paperInk}}; opacity: {{fadeOut}}; transition: opacity .3s ease"><sc-if value="{{hasRecipient}}" hint-placeholder-val="{{ false }}"><span data-testid="destinatario" style="display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; max-width: 100%; min-width: 0"><sc-if value="{{recipient.hasPre}}" hint-placeholder-val="{{ true }}"><span style="font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; opacity: 0.8">{{recipient.pre}}</span></sc-if><span style="max-width: 100%; font-family: {{font}}; font-size: calc(28px * {{recipient.k}}); line-height: 1.1; font-weight: {{weight}}; font-style: {{fstyle}}; overflow-wrap: anywhere">{{recipient.name}}</span><sc-if value="{{recipient.hasPost}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; opacity: 0.85">{{recipient.post}}</span></sc-if></span></sc-if></span>
-          <span style="position: absolute; left: 50%; top: 372px; width: 100px; height: 100px; margin-left: -50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; font-family: {{font}}; font-size: 28px; font-weight: 600; opacity: {{fadeOut}}; transition: opacity .3s ease">{{initials}}</span>
+          <span style="position: absolute; left: 50%; top: 372px; width: 100px; height: 100px; margin-left: -50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; font-family: {{font}}; font-size: 28px; font-weight: 600; opacity: {{fadeOut}}; transition: opacity .3s ease"><span data-ini="1" style="display: inline-block; line-height: 1; white-space: nowrap; transform: {{iniShift}}">{{initials}}</span></span>
         </span>
       </sc-if>
 
@@ -132,7 +132,7 @@ body{margin:0}
             <span style="font-size: 13px; font-weight: 600">{{data}}</span>
             <sc-if value="{{hasRecipient}}" hint-placeholder-val="{{ false }}"><span data-testid="destinatario" style="display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; max-width: 100%; min-width: 0; margin-top: 26px; padding: 0 32px; box-sizing: border-box"><sc-if value="{{recipient.hasPre}}" hint-placeholder-val="{{ true }}"><span style="font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; opacity: 0.8">{{recipient.pre}}</span></sc-if><span style="max-width: 100%; font-family: {{font}}; font-size: calc(26px * {{recipient.k}}); line-height: 1.1; font-weight: {{weight}}; font-style: {{fstyle}}; overflow-wrap: anywhere">{{recipient.name}}</span><sc-if value="{{recipient.hasPost}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; opacity: 0.85">{{recipient.post}}</span></sc-if></span></sc-if>
           </span>
-          <span style="position: absolute; left: 50%; top: 370px; width: 104px; height: 104px; margin-left: -52px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25), inset 0 0 0 8px rgba(0, 0, 0, 0.10); font-family: {{font}}; font-size: 28px; font-weight: 600; transform: {{sealT}}; opacity: {{fadeOut}}; transition: transform .45s ease, opacity .45s ease">{{initials}}</span>
+          <span style="position: absolute; left: 50%; top: 370px; width: 104px; height: 104px; margin-left: -52px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25), inset 0 0 0 8px rgba(0, 0, 0, 0.10); font-family: {{font}}; font-size: 28px; font-weight: 600; transform: {{sealT}}; opacity: {{fadeOut}}; transition: transform .45s ease, opacity .45s ease"><span data-ini="1" style="display: inline-block; line-height: 1; white-space: nowrap; transform: {{iniShift}}">{{initials}}</span></span>
         </span>
       </sc-if>
 
@@ -212,7 +212,7 @@ body{margin:0}
               <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: {{paper}}; color: {{paperInk}}; transform: rotateX(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 -18px 30px rgba(0, 0, 0, 0.06)">
                 <span style="font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 700">{{kicker}}</span>
                 <span style="font-family: {{font}}; font-size: 32px; line-height: 1; font-weight: {{weight}}; font-style: {{fstyle}}; padding: 0 16px; text-align: center">{{titulo}}</span>
-                <span style="position: absolute; left: 50%; bottom: -26px; width: 52px; height: 52px; margin-left: -26px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; font-family: {{font}}; font-size: 16px; font-weight: 600; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), inset 0 0 0 5px rgba(0, 0, 0, 0.1)">{{initials}}</span>
+                <span style="position: absolute; left: 50%; bottom: -26px; width: 52px; height: 52px; margin-left: -26px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; display: flex; align-items: center; justify-content: center; background: {{accent}}; color: {{btnFg}}; font-family: {{font}}; font-size: 16px; font-weight: 600; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), inset 0 0 0 5px rgba(0, 0, 0, 0.1)"><span data-ini="1" style="display: inline-block; line-height: 1; white-space: nowrap; transform: {{iniShift}}">{{initials}}</span></span>
               </span>
             </span>
           </span>
@@ -268,7 +268,7 @@ body{margin:0}
           <span style="position: absolute; left: 50%; top: 270px; width: 250px; margin-left: -125px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: {{paperInk}}; transform: {{cfBadge}}; opacity: {{fadeOut}}; transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .35s ease .15s">
             <span class="ab-pulse" style="width: 170px; height: 170px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: {{accent}}; color: {{btnFg}}; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25), inset 0 0 0 8px rgba(255, 255, 255, 0.22)">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l4-11 7 7zM14 4v2M19 9h2M17 6l1.5-1.5M12 2l.5 1M20 13l1 .5"></path></svg>
-              <span style="font-family: {{font}}; font-size: 34px; line-height: 1; font-weight: 600">{{initials}}</span>
+              <span style="font-family: {{font}}; font-size: 34px; line-height: 1; font-weight: 600"><span data-ini="1" style="display: inline-block; line-height: 1; white-space: nowrap; transform: {{iniShift}}">{{initials}}</span></span>
             </span>
             <span style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 800">{{kicker}}</span>
             <span style="font-family: {{font}}; font-size: 36px; line-height: 1; font-weight: {{weight}}; font-style: {{fstyle}}; text-align: center">{{titulo}}</span>
@@ -353,7 +353,7 @@ body{margin:0}
                 <img src="{{photo}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{plFilter}}; transition: filter 2s ease .1s">
               </sc-if>
               <sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}">
-                <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, {{ph}} 0%, {{accent}} 100%); color: {{btnFg}}; font-family: {{font}}; font-size: 64px; font-weight: 600; filter: {{plFilter}}; transition: filter 2s ease .1s">{{initials}}</span>
+                <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, {{ph}} 0%, {{accent}} 100%); color: {{btnFg}}; font-family: {{font}}; font-size: 64px; font-weight: 600; filter: {{plFilter}}; transition: filter 2s ease .1s"><span data-ini="1" style="display: inline-block; line-height: 1; white-space: nowrap; transform: {{iniShift}}">{{initials}}</span></span>
               </sc-if>
               <span style="position: absolute; inset: 0; display: block; background: linear-gradient(180deg, #2C3437 0%, #3E3A35 100%); opacity: {{plDev}}; transition: opacity 1.8s ease .1s"></span>
             </span>
@@ -377,7 +377,7 @@ body{margin:0}
               <span class="ab-ring" style="position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid {{accent}}"></span>
               <span style="position: absolute; inset: 12px; border-radius: 50%; border: 1px solid {{accent}}; opacity: 0.55"></span>
               <span style="position: absolute; inset: 26px; border-radius: 50%; background: {{paperLight}}; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06)"></span>
-              <span style="position: relative; font-family: {{font}}; font-size: 76px; line-height: 1; font-weight: {{weight}}; font-style: {{fstyle}}; letter-spacing: 0.02em">{{initials}}</span>
+              <span style="position: relative; font-family: {{font}}; font-size: 76px; line-height: 1; font-weight: {{weight}}; font-style: {{fstyle}}; letter-spacing: 0.02em"><span data-ini="1" style="display: inline-block; line-height: 1; white-space: nowrap; transform: {{iniShift}}">{{initials}}</span></span>
             </span>
             <span style="display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: {{fadeOut}}; transition: opacity .3s ease; padding: 0 30px; text-align: center">
               <span style="font-family: {{font}}; font-size: 30px; line-height: 1.05; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
@@ -425,6 +425,35 @@ class Component extends DCLogic {
     this.onTapOutside = () => { if (typeof this.tapOutside === 'function') this.tapOutside(); };
     window.addEventListener('ci:tap-outside', this.onTapOutside);
     this.initScratch();
+    this.centerInitials();
+  }
+  // Iniciais no lacre: letras cursivas têm o desenho deslocado da caixa da letra, então o
+  // "centro" do CSS não é o centro visível. Mede o desenho real (canvas) e corrige em em.
+  centerInitials() {
+    if (typeof document === 'undefined') return;
+    const font = this.props.font ?? "'Cormorant Garamond', Georgia, serif";
+    const weight = '600';
+    const text = this.iniText || '';
+    const key = font + '|' + text;
+    if (!text || this.iniKey === key) return;
+    this.iniKey = key;
+    const spec = weight + ' 100px ' + font;
+    const measure = () => {
+      if (this.iniKey !== key) return;
+      try {
+        const g = document.createElement('canvas').getContext('2d');
+        g.font = spec;
+        const m = g.measureText(text);
+        if (!m || m.actualBoundingBoxAscent == null || m.fontBoundingBoxAscent == null) return;
+        const dx = (m.width / 2) - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+        const base = (100 - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+        const dy = 50 - (base + (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2);
+        const r = (x) => Math.max(-0.4, Math.min(0.4, Math.round(x) / 100));
+        const shift = 'translate(' + r(dx) + 'em, ' + r(dy) + 'em)';
+        if (shift !== this.state.iniShift) this.setState({ iniShift: shift });
+      } catch (e) {}
+    };
+    try { document.fonts.load(spec, text).then(measure, measure); } catch (e) { measure(); }
   }
   mixHex(a, b, t) {
     const p = (h) => { h = String(h || '#000000').replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) || 0); };
@@ -485,6 +514,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate(prev) {
     this.initScratch();
+    this.centerInitials();
     const musicChanged = JSON.stringify(prev.music || null) !== JSON.stringify(this.props.music || null);
     if (prev.anim !== this.props.anim || prev.paper !== this.props.paper || musicChanged) {
       clearTimeout(this.t);
@@ -630,7 +660,9 @@ class Component extends DCLogic {
       ? words[0][0] + '&' + words[words.length - 1][0]
       : (words[0] ? words[0].slice(0, 2) : '');
     const initials = (p.initials && String(p.initials).trim().slice(0, 5)) || autoInitials;
+    this.iniText = initials;
     return {
+      iniShift: this.state.iniShift || 'none',
       bg, fg, accent, paper, titulo,
       layout: p.layout ?? 'arco',
       ph: p.ph ?? '#2B4538',
