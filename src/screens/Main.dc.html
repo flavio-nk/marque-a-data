@@ -26,7 +26,7 @@ button{font-family:inherit}
 .sbtn:hover{background:#F4F1FE}
 .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#5B3FD6;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
 .pbtn[disabled]{opacity:.6;cursor:default}
-@media (max-width:640px){.fab{display:inline-flex}.newbtn{display:none!important}}
+@media (max-width:640px){.newbtn{flex:1 1 100%;justify-content:center}}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #F4F3F8; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
@@ -73,9 +73,10 @@ button{font-family:inherit}
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px">
       <sc-for list="{{invites}}" as="inv" hint-placeholder-count="5">
         <article data-invite="{{inv.id}}" style="position: relative; background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 16px; display: flex; flex-direction: column">
-          <div style="height: 140px; border-radius: 16px 16px 0 0; background: {{inv.bg}}; color: {{inv.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; opacity: {{inv.coverOpacity}}">
-            <span style="font-family: {{inv.font}}; font-size: 32px; font-weight: 500; line-height: 1.05; padding: 0 16px; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box">{{inv.monogram}}</span>
-            <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600">Tema {{inv.theme}}</span>
+          <div data-testid="card-cover" aria-hidden="true" style="height: 220px; border-radius: 16px 16px 0 0; background: {{inv.band}}; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; opacity: {{inv.coverOpacity}}">
+            <div style="width: 168px; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 22px rgba(23, 21, 31, 0.22)">
+              <dc-import name="CapaPreview" layout="{{inv.cp.layout}}" bg="{{inv.cp.bg}}" fg="{{inv.cp.fg}}" accent="{{inv.cp.accent}}" ph="{{inv.cp.ph}}" btn-fg="{{inv.cp.btnFg}}" font="{{inv.cp.font}}" body-font="{{inv.cp.body}}" weight="{{inv.cp.weight}}" fstyle="{{inv.cp.fstyle}}" kicker="{{inv.cp.kicker}}" titulo="{{inv.cp.title}}" data="{{inv.cp.date}}" btn-radius="{{inv.cp.radius}}" photo="{{inv.cp.photo}}" aspect="4 / 5" hint-size="168px,210px"></dc-import>
+            </div>
             <span style="position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px; background: {{inv.badgeBg}}; color: {{inv.badgeFg}}; font-size: 12px; font-weight: 700">{{inv.status}}</span>
           </div>
           <div style="padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto">
@@ -99,14 +100,7 @@ button{font-family:inherit}
               <p data-testid="card-pix" style="margin: 0; padding: 8px 12px; border-radius: 10px; background: #FFF1D6; color: #6B3A00; font-size: 13px; font-weight: 600">{{inv.payLine}}</p>
             </sc-if>
             <sc-if value="{{inv.showSteps}}" hint-placeholder-val="{{ false }}">
-              <div data-testid="card-steps" style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #FAF9FC; border: 1px solid #EEEDF3">
-                <p style="margin: 0; font-size: 13px; font-weight: 700">{{inv.stepsTitle}}</p>
-                <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 13px">
-                  <sc-for list="{{inv.steps}}" as="sp" hint-placeholder-count="4">
-                    <li style="color: {{sp.color}}">{{sp.mark}} {{sp.label}}</li>
-                  </sc-for>
-                </ul>
-              </div>
+              <p data-testid="card-steps" style="margin: 0; font-size: 14px; font-weight: 600; color: {{inv.nextColor}}">{{inv.nextLine}}</p>
             </sc-if>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid #EEEDF3">
@@ -539,7 +533,21 @@ class Component extends DCLogic {
         stepsTitle: (missing <= 1 ? 'Falta 1 passo para ' : 'Faltam ' + missing + ' passos para ') + (release ? 'liberar' : 'publicar'),
         showPay: !!i.pagamento && !acc.liberado,
         payLine: i.pagamento ? 'Pix gerado · expira às ' + new Date(i.pagamento.expiresAt).toTimeString().slice(0, 5) : '',
-        steps: ready.steps.map((x) => ({ label: x.label, mark: x.ok ? '✓' : '○', color: x.ok ? '#135C2E' : '#8A4B00' })),
+        // só a próxima pendência (a lista completa fica no Guia do editor)
+        nextLine: (() => {
+          const left = ready.steps.filter((x) => !x.ok && x.key !== 'publicado');
+          if (!left.length) return release ? 'Pronto para liberar' : 'Pronto para publicar';
+          return (left.length === 1 ? 'Falta 1 passo: ' : 'Faltam ' + left.length + ' passos. Próximo: ') + left[0].label.charAt(0).toLowerCase() + left[0].label.slice(1);
+        })(),
+        nextColor: ready.steps.some((x) => !x.ok && x.key !== 'publicado') ? '#8A4B00' : '#135C2E',
+        band: 'color-mix(in srgb, ' + (th.bg || '#1F3329') + ' 18%, #F4F3F8)',
+        cp: (() => {
+          const T = api.themeTokens(th);
+          const d = i.eventDate ? api.fmt.dots(i.eventDate) : '';
+          return { layout: T.layout, bg: T.bg, fg: T.fg, accent: T.accent, ph: T.ph, btnFg: T.btnFg, font: T.font, body: T.body, weight: T.weight, fstyle: T.fstyle, radius: T.radius,
+            kicker: th.starter === 'savedate' ? 'Save the Date' : (i.kicker || 'Convite'), title: i.names || (i.coverTitle && i.coverTitle !== 'Save the Date' ? i.coverTitle : i.title),
+            date: th.starter === 'savedate' ? d.replace(/ · /g, ' . ') : d, photo: i.coverPhoto || '' };
+        })(),
         primaryLabel: waiting ? (i.statusLabel === 'Suspenso' ? 'Ver situação' : 'Ver o Pix') : (draft ? 'Continuar editando' : 'Ver respostas'),
         primaryHref: waiting ? '#/Liberar/' + i.id : (draft ? '#/Editor/' + i.id : '#/Respostas/' + i.id),
         primaryBg: ended ? '#FFFFFF' : '#5B3FD6', primaryFg: ended ? '#17151F' : '#FFFFFF', primaryRing: ended ? '#D6D3E0' : '#5B3FD6',

@@ -35,8 +35,8 @@ textarea.pd-tx{min-height:52px}
 .pd-x:focus-visible{outline:2px solid #FFFFFF;outline-offset:1px}
 .pd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pd-chip{min-height:36px;padding:0 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
-.pd-chip:focus-visible,.pd-fab:focus-visible,.pd-pvx:focus-visible{outline:2px solid #5B3FD6;outline-offset:2px}
-.pd-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;min-height:52px;padding:0 18px 0 8px;border-radius:999px;border:0;background:#1B1916;color:#FFFFFF;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(27,25,22,.35);cursor:pointer}
+.pd-chip:focus-visible,.pd-pvbtn:focus-visible,.pd-more:focus-visible,.pd-pref:focus-visible,.pd-pvx:focus-visible{outline:2px solid #5B3FD6;outline-offset:2px}
+.pd-pvbtn{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:#1B1916;color:#FFFFFF;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.pd-more{width:100%;min-height:60px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #E7E2DA;border-radius:16px;background:#FFFFFF;color:#1B1916;font:inherit;cursor:pointer}.pd-caret{font-size:16px;color:#6B655C}.pd-pref{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:10px 16px;border:0;border-top:1px solid #EFEBE5;color:#1B1916;font:inherit;cursor:pointer}
 .pd-pvx:hover{background:rgba(255,255,255,.14)}
 .pd-pick{position:relative;border-radius:14px;background:#FFFFFF;cursor:pointer;color:#1B1916;text-align:left}
 .pd-pick:hover{border-color:#B9B1A5}
@@ -61,12 +61,27 @@ textarea.pd-tx{min-height:52px}
           </sc-if>
           <strong style="font-size: 16px">{{headTitle}}</strong>
         </span>
-        <sc-if value="{{showSteps}}" hint-placeholder-val="{{ true }}">
-          <span data-testid="pd-etapa" style="font-size: 13px; color: #6B655C">Etapa {{stepNum}} de {{stepTotal}} · {{stepName}}</span>
-        </sc-if>
+        <span style="display: flex; align-items: center; gap: 10px">
+          <sc-if value="{{showSteps}}" hint-placeholder-val="{{ true }}">
+            <span data-testid="pd-etapa" style="font-size: 13px; color: #6B655C">Etapa {{stepNum}} de {{stepTotal}} · {{stepName}}</span>
+          </sc-if>
+          <sc-if value="{{pvFab}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="pd-pvbtn" data-testid="pv-abrir" onClick="{{pv.open}}" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Ver o convite
+            </button>
+          </sc-if>
+        </span>
       </div>
       <sc-if value="{{showSteps}}" hint-placeholder-val="{{ true }}">
-        <div aria-hidden="true" style="margin-top: 10px; height: 6px; border-radius: 999px; background: #EFEBE5; overflow: hidden"><span style="display: block; height: 100%; width: {{progress}}; background: #5B3FD6; border-radius: 999px; transition: width .3s ease"></span></div>
+        <ol aria-label="Etapas" data-testid="pd-etapas" style="margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{stepsBar}}" as="sb" hint-placeholder-count="3">
+            <li aria-current="{{sb.current}}" style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+              <span aria-hidden="true" style="height: 5px; border-radius: 999px; background: {{sb.bar}}"></span>
+              <span style="font-size: 12px; font-weight: {{sb.weight}}; color: {{sb.fg}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sb.label}}</span>
+            </li>
+          </sc-for>
+        </ol>
       </sc-if>
     </div>
   </header>
@@ -132,6 +147,25 @@ textarea.pd-tx{min-height:52px}
         <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Escolha o visual</h1>
         <p style="margin: 8px 0 0; color: #6B655C">{{visualIntro}}</p>
       </div>
+      <section class="pd-card" aria-labelledby="pd-f1">
+        <div>
+          <h2 id="pd-f1" class="pd-h2">Foto principal <span class="pd-opt" style="font-size: 14px">(opcional)</span></h2>
+          <p class="pd-sub">{{mainHelp}}</p>
+        </div>
+        <sc-if value="{{ph.main.has}}" hint-placeholder-val="{{ false }}">
+          <div data-testid="pd-foto-principal" style="position: relative; width: 180px; max-width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: #EFEBE5">
+            <img src="{{ph.main.url}}" alt="Foto principal enviada" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <button type="button" class="pd-x" onClick="{{ph.main.remove}}" aria-label="Remover a foto principal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ph.main.empty}}" hint-placeholder-val="{{ true }}">
+          <label class="pd-up">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 8"></path></svg>
+            {{ph.main.label}}
+            <input id="pd-foto-principal" type="file" accept="image/*" onChange="{{ph.main.onFile}}" aria-label="Enviar a foto principal" disabled="{{ph.busy}}">
+          </label>
+        </sc-if>
+      </section>
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
         <strong data-testid="pd-escolhidos" style="font-size: 15px">{{pickLabel}}</strong>
         <sc-if value="{{canToggleAll}}" hint-placeholder-val="{{ true }}">
@@ -157,29 +191,11 @@ textarea.pd-tx{min-height:52px}
     </sc-if>
 
     <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
-      <div>
-        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Envie as fotos</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">Todas são opcionais, mas deixam o convite com a sua cara. As fotos são reduzidas antes do envio, então pode mandar direto do celular.</p>
-      </div>
-      <section class="pd-card" aria-labelledby="pd-f1">
-        <div>
-          <h2 id="pd-f1" class="pd-h2">Foto principal</h2>
-          <p class="pd-sub">{{mainHelp}}</p>
-        </div>
-        <sc-if value="{{ph.main.has}}" hint-placeholder-val="{{ false }}">
-          <div data-testid="pd-foto-principal" style="position: relative; width: 180px; max-width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: #EFEBE5">
-            <img src="{{ph.main.url}}" alt="Foto principal enviada" style="width: 100%; height: 100%; object-fit: cover; display: block">
-            <button type="button" class="pd-x" onClick="{{ph.main.remove}}" aria-label="Remover a foto principal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
-          </div>
-        </sc-if>
-        <sc-if value="{{ph.main.empty}}" hint-placeholder-val="{{ true }}">
-          <label class="pd-up">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-9 8"></path></svg>
-            {{ph.main.label}}
-            <input id="pd-foto-principal" type="file" accept="image/*" onChange="{{ph.main.onFile}}" aria-label="Enviar a foto principal" disabled="{{ph.busy}}">
-          </label>
-        </sc-if>
-      </section>
+      <button type="button" class="pd-more" data-testid="pd-mais-fotos" onClick="{{toggleMoreFotos}}" aria-expanded="{{moreFotosAttr}}">
+        <span style="flex: 1; display: flex; flex-direction: column; text-align: left"><strong style="font-size: 15px">Mais fotos: galeria e foto do local <span class="pd-opt" style="font-size: 14px">(opcional)</span></strong><span class="pd-sub">{{moreFotosSub}}</span></span>
+        <span aria-hidden="true" class="pd-caret">{{moreFotosCaret}}</span>
+      </button>
+      <sc-if value="{{moreFotosOpen}}" hint-placeholder-val="{{ false }}">
       <section class="pd-card" aria-labelledby="pd-f2">
         <div>
           <h2 id="pd-f2" class="pd-h2">Galeria <span class="pd-opt" style="font-size: 14px">(até 10 fotos)</span></h2>
@@ -220,17 +236,60 @@ textarea.pd-tx{min-height:52px}
           </label>
         </sc-if>
       </section>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{photoStep}}" hint-placeholder-val="{{ false }}">
       <sc-if value="{{ph.hasError}}" hint-placeholder-val="{{ false }}">
         <p role="alert" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FDECEA; color: #8C1D13; font-size: 14px">{{ph.error}}</p>
       </sc-if>
     </sc-if>
 
 
-    <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{s7order}}" hint-placeholder-val="{{ false }}">
       <div>
-        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Capa e abertura</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">A capa é a primeira coisa que o convidado vê. Escolha o desenho, os textos de destaque e a animação que abre o convite.</p>
+        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Para onde mandamos o convite?</h1>
+        <p style="margin: 8px 0 0; color: #6B655C">{{summary}}</p>
       </div>
+      <form id="pd-contato" onSubmit="{{submit}}" class="pd-card" style="margin: 0" aria-label="Seus dados">
+        <div>
+          <label class="pd-lbl" for="pd-nome">Seu nome</label>
+          <input class="pd-in" id="pd-nome" autocomplete="name" value="{{f.cname}}" onInput="{{on.cname}}" maxlength="120">
+        </div>
+        <div>
+          <label class="pd-lbl" for="pd-whats">WhatsApp com DDD</label>
+          <input class="pd-in" id="pd-whats" type="tel" inputmode="tel" autocomplete="tel" value="{{f.cphone}}" onInput="{{on.cphone}}" placeholder="(11) 98765-4321" maxlength="30">
+        </div>
+        <div>
+          <label class="pd-lbl" for="pd-email">E-mail <span class="pd-opt">(opcional)</span></label>
+          <input class="pd-in" id="pd-email" type="email" autocomplete="email" value="{{f.cemail}}" onInput="{{on.cemail}}" maxlength="160">
+        </div>
+        <div>
+          <label class="pd-lbl" for="pd-msg">Quer contar mais alguma coisa? <span class="pd-opt">(opcional)</span></label>
+          <textarea class="pd-in" id="pd-msg" value="{{f.cmsg}}" onInput="{{on.cmsg}}" placeholder="Uma ideia, um prazo, um detalhe…" maxlength="1000"></textarea>
+        </div>
+        <div class="pd-hp" aria-hidden="true">
+          <label for="pd-site">Não preencha</label>
+          <input id="pd-site" tabindex="-1" autocomplete="off" value="{{f.site}}" onInput="{{on.site}}">
+        </div>
+      </form>
+    </sc-if>
+    <sc-if value="{{s7order}}" hint-placeholder-val="{{ false }}">
+      <section class="pd-card" data-testid="pd-mais" style="gap: 0; padding: 0; overflow: hidden">
+        <button type="button" class="pd-more" data-testid="pd-mais-toggle" onClick="{{prefs.toggle}}" aria-expanded="{{prefs.attr}}" style="border: 0; border-radius: 0">
+          <span style="flex: 1; display: flex; flex-direction: column; text-align: left"><strong style="font-size: 15px">Quero deixar mais do meu jeito <span class="pd-opt" style="font-size: 14px">(opcional)</span></strong><span class="pd-sub">Se não escolher, nossa equipe decide com base no visual.</span></span>
+          <span aria-hidden="true" class="pd-caret">{{prefs.caret}}</span>
+        </button>
+        <sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{prefs.rows}}" as="r" hint-placeholder-count="3">
+            <button type="button" class="pd-pref" data-pref="{{r.key}}" onClick="{{r.toggle}}" aria-expanded="{{r.attr}}" style="background: {{r.bg}}">
+              <span style="flex: 1; display: flex; flex-direction: column; text-align: left"><strong style="font-size: 14px">{{r.label}}</strong><span style="font-size: 13px; color: #6B655C">{{r.sub}}</span></span>
+              <span style="flex: none; font-size: 13px; font-weight: 700; color: #4A32C4">{{r.action}}</span>
+            </button>
+          </sc-for>
+        </sc-if>
+      </section>
+    </sc-if>
+    <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
       <sc-if value="{{showVersionPick}}" hint-placeholder-val="{{ false }}">
         <div role="group" aria-label="Versão em ajuste" data-testid="pd-ajuste-versoes" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #F1EDFF">
           <span style="font-size: 14px; font-weight: 600; color: #3D2C8C; margin-right: 4px">Ajustando a versão:</span>
@@ -351,10 +410,6 @@ textarea.pd-tx{min-height:52px}
     </sc-if>
 
     <sc-if value="{{s5}}" hint-placeholder-val="{{ false }}">
-      <div>
-        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Cores e letras</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">Use uma paleta pronta, escolha cada cor ou tire as cores de uma foto. Depois, a letra do título e dos textos.</p>
-      </div>
       <sc-if value="{{showVersionPick}}" hint-placeholder-val="{{ false }}">
         <div role="group" aria-label="Versão em ajuste" data-testid="pd-ajuste-versoes" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #F1EDFF">
           <span style="font-size: 14px; font-weight: 600; color: #3D2C8C; margin-right: 4px">Ajustando a versão:</span>
@@ -449,10 +504,6 @@ textarea.pd-tx{min-height:52px}
     </sc-if>
 
     <sc-if value="{{s6}}" hint-placeholder-val="{{ false }}">
-      <div>
-        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Textos do convite</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">Preencha só o que fizer sentido para o seu evento. O que ficar em branco não entra no convite. Em seguida, revise o texto de cada página.</p>
-      </div>
       <section class="pd-card" aria-label="Detalhes">
         <div>
           <label class="pd-lbl" for="pd-traje">Traje <span class="pd-opt">(opcional)</span></label>
@@ -504,50 +555,9 @@ textarea.pd-tx{min-height:52px}
       </section>
     </sc-if>
 
-    <sc-if value="{{s7order}}" hint-placeholder-val="{{ false }}">
-      <div>
-        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Para onde mandamos o convite?</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">{{summary}}</p>
-      </div>
-      <form onSubmit="{{submit}}" class="pd-card" style="margin: 0" aria-label="Seus dados">
-        <div>
-          <label class="pd-lbl" for="pd-nome">Seu nome</label>
-          <input class="pd-in" id="pd-nome" autocomplete="name" value="{{f.cname}}" onInput="{{on.cname}}" maxlength="120">
-        </div>
-        <div>
-          <label class="pd-lbl" for="pd-whats">WhatsApp com DDD</label>
-          <input class="pd-in" id="pd-whats" type="tel" inputmode="tel" autocomplete="tel" value="{{f.cphone}}" onInput="{{on.cphone}}" placeholder="(11) 98765-4321" maxlength="30">
-        </div>
-        <div>
-          <label class="pd-lbl" for="pd-email">E-mail <span class="pd-opt">(opcional)</span></label>
-          <input class="pd-in" id="pd-email" type="email" autocomplete="email" value="{{f.cemail}}" onInput="{{on.cemail}}" maxlength="160">
-        </div>
-        <div>
-          <label class="pd-lbl" for="pd-msg">Quer contar mais alguma coisa? <span class="pd-opt">(opcional)</span></label>
-          <textarea class="pd-in" id="pd-msg" value="{{f.cmsg}}" onInput="{{on.cmsg}}" placeholder="Uma ideia, um prazo, um detalhe…" maxlength="1000"></textarea>
-        </div>
-        <div class="pd-hp" aria-hidden="true">
-          <label for="pd-site">Não preencha</label>
-          <input id="pd-site" tabindex="-1" autocomplete="off" value="{{f.site}}" onInput="{{on.site}}">
-        </div>
-        <button type="submit" class="pd-btn" disabled="{{busy}}" data-testid="pd-enviar">{{sendLabel}}</button>
-      </form>
-    </sc-if>
 
-    <sc-if value="{{s7plat}}" hint-placeholder-val="{{ false }}">
-      <div>
-        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">Tudo pronto para criar</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">Confira a prévia. Ao criar, o convite abre no editor, onde você revisa os detalhes finais, publica e envia aos convidados.</p>
-      </div>
-      <section class="pd-card" aria-label="Resumo" data-testid="pd-resumo">
-        <sc-for list="{{review}}" as="r" hint-placeholder-count="5">
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #EFEBE5">
-            <span style="color: #6B655C">{{r.k}}</span>
-            <strong style="text-align: right">{{r.v}}</strong>
-          </div>
-        </sc-for>
-        <button type="button" class="pd-btn" onClick="{{create}}" disabled="{{busy}}" data-testid="pd-criar">{{createLabel}}</button>
-      </section>
+    <sc-if value="{{s7order}}" hint-placeholder-val="{{ false }}">
+      <button type="submit" form="pd-contato" class="pd-btn" disabled="{{busy}}" data-testid="pd-enviar" style="align-self: flex-end">{{sendLabel}}</button>
     </sc-if>
 
     <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
@@ -574,6 +584,12 @@ textarea.pd-tx{min-height:52px}
           </button>
         </sc-if>
         <span></span>
+        <sc-if value="{{canCreate}}" hint-placeholder-val="{{ false }}">
+          <span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px">
+            <span style="font-size: 13px; color: #6B655C; max-width: 32ch; text-align: right">Capa, abertura, música, cores e textos você ajusta no convite, vendo tudo.</span>
+            <button type="button" class="pd-btn" onClick="{{create}}" disabled="{{busy}}" data-testid="pd-criar">{{createLabel}}</button>
+          </span>
+        </sc-if>
         <sc-if value="{{canNext}}" hint-placeholder-val="{{ true }}">
           <button type="button" class="pd-btn" onClick="{{next}}" disabled="{{ph.busy}}" data-testid="pd-continuar">
             {{nextLabel}}
@@ -615,14 +631,6 @@ textarea.pd-tx{min-height:52px}
     </aside>
   </sc-if>
   </div>
-  <sc-if value="{{pvFab}}" hint-placeholder-val="{{ false }}">
-    <button type="button" class="pd-fab" data-testid="pv-abrir" onClick="{{pv.open}}" aria-haspopup="dialog">
-      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: {{pv.dotBg}}; border: 2px solid {{pv.dotFg}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: {{pv.dotFg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-      </span>
-      Ver o convite
-    </button>
-  </sc-if>
   <sc-if value="{{pvSheet}}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-modal="true" aria-label="Prévia do convite" data-testid="pv-folha" style="position: fixed; inset: 0; z-index: 60; background: #141210; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; overflow-y: auto; padding: 14px 16px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box">
       <button type="button" class="pd-pvx" data-testid="pv-fechar" onClick="{{pv.close}}" aria-label="Fechar a prévia" title="Fechar" style="position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2">
@@ -672,7 +680,8 @@ textarea.pd-tx{min-height:52px}
 //  - plataforma (tela Novo): um visual; no fim, o convite é criado aqui mesmo e abre no editor
 // Personalizações (order.custom, veja montagem.fromOrder): capa, abertura, cores e letras por visual;
 // chamada, frase da abertura, textos das páginas e música valem para todas as versões.
-const STEPS = 7;
+// passos: Evento, Visual e foto e (só no pedido) Contato; na plataforma o 3º é o próprio convite no editor
+const STEPS = 3;
 const MUSIC_KEYS = ['valsa', 'caixinha', 'festa'];
 class Component extends DCLogic {
   constructor(props) {
@@ -681,15 +690,15 @@ class Component extends DCLogic {
     this.draftKey = this.plat ? 'ci:criar' : 'ci:pedido';
     const blank = { kind: '', names: '', day: '', time: '', place: '', address: '', placeUrl: '', rsvp: true, phrase: '', dress: '', program: '', gifts: '', notes: '', music: '', cname: '', cphone: '', cemail: '', cmsg: '', site: '' };
     const saved = api.local.get(this.draftKey) || {};
-    // rascunho da versão anterior (5 etapas): Textos e Contato passaram a ser as etapas 6 e 7
+    // rascunhos de versões anteriores (5 e 7 etapas) voltam para o passo do visual ou do contato
     let step = saved.step || 1;
-    if (!saved.v && step >= 4) step = step + 2;
+    if ((saved.v || 1) < 3 && step >= 2) step = step >= 7 || (!saved.v && step >= 5) ? 3 : 2;
     const params = (props.route && props.route.params) || {};
     let picks = Array.isArray(saved.picks) ? saved.picks.slice(0, this.plat ? 1 : 3) : [];
     // tema escolhido na galeria (Temas › Usar este tema): já vem marcado
     if (this.plat && params.tema) { picks = [String(params.tema)]; step = 1; }
     this.state = {
-      step: Math.min(STEPS, Math.max(1, step)),
+      step: Math.min(this.plat ? 2 : 3, Math.max(1, step)), moreFotos: false, prefsOpen: false, pref: '',
       f: Object.assign(blank, saved.f || {}),
       picks,
       palette: saved.palette || null,
@@ -851,7 +860,7 @@ class Component extends DCLogic {
 
   persist(patch) {
     const st = Object.assign({}, this.state, patch);
-    api.local.set(this.draftKey, { v: 2, step: st.step, f: st.f, picks: st.picks, palette: st.palette, photos: st.photos, custom: st.custom });
+    api.local.set(this.draftKey, { v: 3, step: st.step, f: st.f, picks: st.picks, palette: st.palette, photos: st.photos, custom: st.custom });
   }
   set(patch) { this.persist(patch); this.setState(patch); }
   field(k, v) { this.set({ f: Object.assign({}, this.state.f, { [k]: v }), error: '' }); }
@@ -995,14 +1004,14 @@ class Component extends DCLogic {
       if (f.day && f.day < new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10)) return 'A data do evento já passou. Confira o dia.';
     }
     if (step === 2 && !this.state.picks.filter((id) => this.themeObj(id)).length) return this.plat ? 'Escolha um visual.' : 'Escolha pelo menos um visual.';
-    if ((step === 3 || step === 4) && this.state.uploading) return 'Espere o envio terminar.';
-    if (step === 6 && f.gifts && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+/i.test(String(f.gifts).trim())) return 'Confira o link da lista de presentes.';
+    if (step === 2 && this.state.uploading) return 'Espere o envio terminar.';
+    if (step === 3 && f.gifts && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+/i.test(String(f.gifts).trim())) return 'Confira o link da lista de presentes.';
     return '';
   }
 
   go(step) {
     this.set({ step, error: '' });
-    this.look({ 1: 'capa', 2: 'capa', 3: 'capa', 4: 'capa', 5: 'capa', 6: 'detalhes', 7: 'capa' }[step]);
+    this.look('capa');
     try { window.scrollTo({ top: 0 }); } catch (e) {}
   }
 
@@ -1096,9 +1105,11 @@ class Component extends DCLogic {
     const f = st.f;
     const plat = this.plat;
     const K = api.montagem.KINDS[f.kind] || {};
-    const step = st.done ? STEPS + 1 : st.step;
-    const names = ['Evento', 'Visual', 'Fotos', 'Capa e abertura', 'Cores e letras', 'Textos', plat ? 'Criar' : 'Contato'];
+    const step = st.done ? STEPS + 1 : Math.min(st.step, plat ? 2 : 3);
+    const names = ['Evento', 'Visual e foto', plat ? 'Convite pronto' : 'Contato'];
+    const lastStep = plat ? 2 : 3;
     const tl = step === 2 ? this.themeList() : { list: [], cat: null };
+    const prefOn = (k) => step === 3 && !plat && !!st.prefsOpen && st.pref === k;
     const ph = st.photos;
     const busyUp = st.uploading > 0;
     const upLabel = (base) => (busyUp ? 'Enviando… ' + (st.upPct ? st.upPct + '%' : '') : base);
@@ -1138,7 +1149,7 @@ class Component extends DCLogic {
       heading: st.done ? 'O seu pedido' : 'Prévia ao vivo',
       status: pth.sample ? 'visual de exemplo' : (pth.ids.length > 1 ? 'versão ' + (idx + 1) + ' de ' + pth.ids.length : ''),
       multi: pth.ids.length > 1, single: pth.ids.length <= 1,
-      themeNote: pth.sample ? 'Na etapa 2 você escolhe o visual. Por enquanto, um exemplo.' : 'Visual: ' + themeName(tid),
+      themeNote: pth.sample ? 'No passo 2 você escolhe o visual. Por enquanto, um exemplo.' : 'Visual: ' + themeName(tid),
       versions: pth.sample ? [] : pth.ids.map((id, i) => {
         const sel = i === idx;
         return { label: (i + 1) + '. ' + themeName(id), on: sel ? 'true' : 'false', border: sel ? '2px solid #5B3FD6' : '1px solid ' + (wide ? '#D9D4CC' : 'rgba(255,255,255,.35)'), bg: sel ? '#5B3FD6' : 'transparent', fg: sel ? '#FFFFFF' : (wide ? '#1B1916' : '#FFFFFF'), pick: () => this.setState({ pvIdx: i }) };
@@ -1235,9 +1246,10 @@ class Component extends DCLogic {
       plat, headTitle: plat ? 'Novo convite' : 'Pedido de convite digital',
       backHref: logged ? '#/Main' : '#/Criar', backLabel: logged ? 'Meus convites' : 'Voltar',
       headerMax: wide ? '1180px' : '760px', layoutMax: wide ? '1180px' : '760px',
-      intro: (plat ? 'Em 7 passos você monta o convite do seu jeito e ' : 'Em 7 passos você monta o convite do seu jeito e ') +
+      intro: (plat ? 'Em 2 passos o convite fica pronto, e você ' : 'Em 3 passos você monta o convite e ') +
         (wide ? 'vê ao lado como ele vai ficando.' : 'vê como ele vai ficando no botão “Ver o convite”.') +
-        (plat ? ' No fim, ele abre no editor para os detalhes finais.' : ' Depois, a gente confere tudo e manda o link pelo WhatsApp.'),
+        (plat ? ' Depois, ele abre no editor para você deixar com a sua cara.' : ' Depois, a gente confere tudo e manda o link pelo WhatsApp.'),
+      // o botão "Ver o convite" fica no topo (no celular) e some enquanto a pessoa digita
       pvAside: wide, pvFab: !wide && !st.pvOpen && !st.typing, pvSheet: !wide && st.pvOpen,
       pv: pvBase,
       pvc: wide ? { title: '#1B1916', muted: '#6B655C', line: '#D9D4CC' } : { title: '#FFFFFF', muted: 'rgba(255,255,255,.72)', line: 'rgba(255,255,255,.45)' },
@@ -1251,9 +1263,30 @@ class Component extends DCLogic {
         if (typing !== !!this.state.typing) this.setState({ typing });
       },
       onFocusOut: () => { if (this.state.typing) this.setState({ typing: false }); },
-      showSteps: !st.done, stepNum: step, stepTotal: STEPS, stepName: names[step - 1] || '', progress: Math.round((Math.min(step, STEPS) / STEPS) * 100) + '%',
-      s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6,
-      s7order: step === 7 && !plat, s7plat: step === 7 && plat, done: !!st.done,
+      showSteps: !st.done, stepNum: step, stepTotal: STEPS, stepName: names[step - 1] || '',
+      stepsBar: names.map((n, k) => ({ label: (k + 1) + ' · ' + n + (k + 1 < step ? ' ✓' : ''), current: k + 1 === step ? 'step' : 'false', bar: k + 1 <= step ? '#5B3FD6' : '#E7E2DA', fg: k + 1 === step ? '#3B26A8' : (k + 1 < step ? '#3B26A8' : '#6B655C'), weight: k + 1 === step ? '700' : '600' })),
+      s1: step === 1, s2: step === 2, photoStep: step === 2,
+      // pedido: galeria e foto do local numa área opcional no passo 2; capa, cores e textos nas preferências do passo 3
+      s3: step === 2 && !plat,
+      moreFotosOpen: !!st.moreFotos, moreFotosAttr: st.moreFotos ? 'true' : 'false', moreFotosCaret: st.moreFotos ? '▴' : '▾',
+      moreFotosSub: (ph.gallery.length || ph.venue) ? [ph.gallery.length ? (ph.gallery.length === 1 ? '1 foto na galeria' : ph.gallery.length + ' fotos na galeria') : '', ph.venue ? 'foto do local' : ''].filter(Boolean).join(' · ') : 'Uma página de fotos e a foto do lugar da festa.',
+      toggleMoreFotos: () => this.setState({ moreFotos: !this.state.moreFotos }),
+      s4: prefOn('capa'),
+      s5: prefOn('cores'),
+      s6: prefOn('textos'),
+      prefs: (() => {
+        const rowsDef = [['capa', 'Capa, abertura e música', 'Desenho da capa, animação de abertura, frase e música'], ['cores', 'Cores e letras', 'Paleta, cores próprias e letras do título e dos textos'], ['textos', 'Textos, traje e programação', 'Traje, programação, presentes e o texto de cada página']];
+        return {
+          open: !!st.prefsOpen, attr: st.prefsOpen ? 'true' : 'false', caret: st.prefsOpen ? '▴' : '▾',
+          toggle: () => this.setState({ prefsOpen: !this.state.prefsOpen, pref: '' }),
+          rows: rowsDef.map(([key, label, sub]) => {
+            const open = st.pref === key;
+            return { key, label, sub, attr: open ? 'true' : 'false', bg: open ? '#F1EDFF' : '#FFFFFF', action: open ? 'Fechar' : 'Escolher',
+              toggle: () => { this.setState({ pref: open ? '' : key }); this.look(key === 'textos' ? 'detalhes' : 'capa'); } };
+          })
+        };
+      })(),
+      s7order: step === 3 && !plat, done: !!st.done,
       f, on, cu,
       types: this.kinds().map((k) => {
         const sel = f.kind === k.key;
@@ -1261,18 +1294,18 @@ class Component extends DCLogic {
       }),
       namesLabel: K.names || 'Nome do evento', namesPh: K.ph || 'Ex.: Festa de fim de ano',
       visualIntro: plat
-        ? 'Escolha o visual de partida. Nas próximas etapas você ajusta a capa, a abertura, as cores, as letras e os textos.'
-        : 'Marque de 1 a 3 visuais de que você mais gostou. Cada um vira uma versão do seu convite, já com os seus dados. Nas próximas etapas você ajusta capa, cores, letras e textos.',
+        ? 'Escolha o visual de partida. Ele já aparece com os seus dados, e você ajusta o resto no convite.'
+        : 'Marque de 1 a 3 visuais de que você mais gostou. Cada um vira uma versão do seu convite, já com os seus dados.',
       themes: tl.list,
       pickLabel: plat
         ? (st.picks.length ? 'Visual escolhido: ' + themeName(st.picks[0]) : 'Nenhum visual escolhido ainda')
         : (st.picks.length ? st.picks.length + (st.picks.length === 1 ? ' visual escolhido' : ' visuais escolhidos') + ' de 3' : 'Nenhum visual escolhido ainda'),
       canToggleAll: !!tl.cat, toggleAllLabel: st.showAll ? 'Ver só os de ' + (K.label || '').toLowerCase() : 'Ver todos os visuais',
       toggleAll: () => this.setState({ showAll: !st.showAll }),
-      showVersionPick: (step === 4 || step === 5) && editVersions.length > 1, editVersions,
+      showVersionPick: (prefOn('capa') || prefOn('cores')) && editVersions.length > 1, editVersions,
       cv, ost, layoutOpts, animOpts, fxOpts: api.design.fx,
       textFontOptions: api.design.fonts.map((x) => ({ key: x.key, label: x.label })),
-      layoutHelp: 'É a capa que aparece na abertura, antes das páginas. ' + (cv.photo ? 'Cada desenho já mostra a sua foto principal.' : 'Envie a foto principal na etapa 3 para vê-la na capa.'),
+      layoutHelp: 'É a capa que aparece na abertura, antes das páginas. ' + (cv.photo ? 'Cada desenho já mostra a sua foto principal.' : 'Envie a foto principal no passo 2 para vê-la na capa.'),
       onKicker: (e) => { this.setCustom({ kicker: e.target.value }); this.look('capa'); },
       kickerPh: (this.themeObj(curTid || tid) || {}).openKicker || K.kicker || 'Convite',
       onHeadline: (e) => this.setCustom({ headline: e.target.value }),
@@ -1312,7 +1345,7 @@ class Component extends DCLogic {
       },
       fontOpts, bodyOpts, italicOn: !!T.italic,
       toggleItalic: () => { const v = !T.italic; this.setStyle({ italic: v === !!baseTheme.italic ? null : v }); this.look('capa'); },
-      textPages: step === 6 ? this.textPages(pvInv) : [],
+      textPages: prefOn('textos') ? this.textPages(pvInv) : [],
       mainHelp: f.kind === 'casamento' ? 'Uma foto do casal para a capa e para a abertura do convite.' : 'A foto que vai na capa e na abertura do convite.',
       ph: {
         busy: busyUp,
@@ -1339,8 +1372,9 @@ class Component extends DCLogic {
       signupClose: () => this.setState({ signup: false }),
       doneText: st.done ? 'Obrigado, ' + st.done.name + '! Já começamos a preparar o seu convite. Em breve você recebe uma mensagem no WhatsApp ' + st.done.phone + ' com o link para conferir.' : '',
       hasError: !!st.error, error: st.error,
-      showNav: !st.done, canBack: step > 1 && step <= STEPS, canNext: step < STEPS,
-      nextLabel: step === STEPS - 1 ? 'Último passo' : 'Continuar',
+      showNav: !st.done, canBack: step > 1 && step <= lastStep, canNext: step < lastStep,
+      canCreate: plat && step === 2,
+      nextLabel: step === 1 ? 'Continuar: visual e foto' : 'Último passo: contato',
       back: () => this.go(Math.max(1, step - 1)),
       next: () => {
         const err = this.check(step);

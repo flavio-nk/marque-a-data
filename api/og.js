@@ -72,7 +72,7 @@ function infoOf(inv, acc) {
   if (!pub) return { pub: false, title: SITE, description: GENERIC_DESC, v: DESENHO + '-g' };
   const th = inv.theme || {};
   const su = inv.setup || {};
-  const names = clean(su.names) || clean(inv.coverTitle) || clean(inv.title) || 'Convite';
+  const names = clean(inv.names) || clean(su.names) || clean(inv.coverTitle) || clean(inv.title) || 'Convite';
   const mapa = (inv.pages || []).flatMap((p) => (p && p.blocks) || []).find((b) => b && b.type === 'mapa');
   const place = clean(mapa && mapa.text) || clean(su.place);
   const dp = dateParts(inv.eventDate);

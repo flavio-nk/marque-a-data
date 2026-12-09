@@ -52,11 +52,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <button onClick="{{undo}}" disabled="{{cantUndo}}" aria-label="Desfazer" title="Desfazer (Ctrl+Z)" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E3E1EA; background: #FFFFFF; color: #17151F; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-4"></path></svg></button>
         <button onClick="{{redo}}" disabled="{{cantRedo}}" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E3E1EA; background: #FFFFFF; color: #17151F; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9a5 5 0 0 0 0 10h4"></path></svg></button>
       </div>
-      <button type="button" data-testid="ready-chip" onClick="{{rd.open}}" aria-label="{{rd.aria}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{rd.ring}}; background: {{rd.bg}}; color: {{rd.fg}}; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap">
-        <span aria-hidden="true" style="display: flex; gap: 3px">
-          <sc-for list="{{rd.bars}}" as="bar" hint-placeholder-count="5"><span style="width: 12px; height: 6px; border-radius: 3px; background: {{bar.c}}"></span></sc-for>
-        </span>
-        {{rd.label}}
+      <button type="button" data-testid="guide-btn" onClick="{{gd.toggle}}" aria-expanded="{{gd.expanded}}" aria-label="{{gd.aria}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid {{gd.btnRing}}; background: {{gd.btnBg}}; color: {{gd.btnFg}}; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>
+        Guia
+        <span data-testid="guide-badge" style="padding: 1px 8px; border-radius: 999px; background: {{gd.badgeBg}}; color: {{gd.badgeFg}}; font-size: 12px; font-weight: 700">{{gd.badge}}</span>
       </button>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
         <button onClick="{{openPreview}}" title="Ver o convite como o convidado vê" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">
@@ -67,6 +66,49 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
     </div>
   </header>
+
+  <sc-if value="{{gd.open}}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" onClick="{{gd.close}}" style="position: fixed; inset: 0; z-index: 44; background: rgba(15, 14, 20, 0.28)"></div>
+    <aside role="dialog" aria-labelledby="guide-title" data-testid="guide" onKeyDown="{{gd.onKey}}" style="{{gd.style}}">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <h2 id="guide-title" style="margin: 0; font-size: 19px; font-weight: 800">Guia de próximos passos</h2>
+        <button type="button" class="xbtn" onClick="{{gd.close}}" aria-label="Fechar o Guia" title="Fechar" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #5E5A6B">{{gd.reqTitle}}</p>
+      <ul data-testid="guide-req" style="margin: 0; padding: 0; list-style: none; border: 1px solid #E3E1EA; border-radius: 12px; overflow: hidden">
+        <sc-for list="{{gd.req}}" as="it" hint-placeholder-count="4">
+          <li style="border-bottom: 1px solid #EEECF3">
+            <button type="button" data-guide="{{it.key}}" onClick="{{it.fix}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; background: {{it.rowBg}}; color: #17151F; text-align: left; cursor: pointer; font: inherit">
+              <span aria-hidden="true" style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 50%; border: 2px solid {{it.iconRing}}; background: {{it.iconBg}}; color: #FFFFFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{it.icon}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+                <span style="font-size: 14px; font-weight: 700">{{it.label}}</span>
+                <span style="font-size: 12px; color: {{it.detailColor}}">{{it.detail}}</span>
+              </span>
+              <span style="flex: none; font-size: 13px; font-weight: 700; color: #4A32C4">{{it.action}}</span>
+            </button>
+          </li>
+        </sc-for>
+      </ul>
+      <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #5E5A6B">DEIXE COM A SUA CARA · OPCIONAL</p>
+      <ul data-testid="guide-opt" style="margin: 0; padding: 0; list-style: none; border: 1px solid #E3E1EA; border-radius: 12px; overflow: hidden">
+        <sc-for list="{{gd.opt}}" as="it" hint-placeholder-count="3">
+          <li style="border-bottom: 1px solid #EEECF3">
+            <button type="button" data-guide="{{it.key}}" onClick="{{it.fix}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; background: {{it.rowBg}}; color: #17151F; text-align: left; cursor: pointer; font: inherit">
+              <span aria-hidden="true" style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 50%; border: 2px solid {{it.iconRing}}; background: {{it.iconBg}}; color: #FFFFFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{it.icon}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35">
+                <span style="font-size: 14px; font-weight: 600">{{it.label}}</span>
+                <span style="font-size: 12px; color: {{it.detailColor}}">{{it.detail}}</span>
+              </span>
+              <span style="flex: none; font-size: 13px; font-weight: 700; color: #4A32C4">{{it.action}}</span>
+            </button>
+          </li>
+        </sc-for>
+      </ul>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5E5A6B">{{gd.foot}}</p>
+    </aside>
+  </sc-if>
 
   <div style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: stretch">
 
@@ -151,7 +193,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </div>
       </sc-if>
 
-      <div style="position: relative; width: 360px; max-width: 100%; height: 740px; border: 10px solid #17151F; border-radius: 44px; background: {{T.bg}}; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box">
+      <div data-testid="phone-frame" style="position: relative; width: 360px; max-width: 100%; height: 740px; border: 10px solid #17151F; border-radius: 44px; background: {{T.bg}}; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; zoom: {{fitZ}}">
         <sc-if value="{{isPagesView}}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{pageBg.has}}" hint-placeholder-val="{{ false }}">
             <div aria-hidden="true" data-testid="page-bg" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); aspect-ratio: {{pageBg.ratio}}; overflow: hidden; pointer-events: none">
@@ -177,6 +219,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
                     <div class="blk" role="button" tabindex="0" aria-label="{{bx.aria}}" aria-pressed="{{bx.pressed}}" data-ovl="{{bx.id}}" onPointerDown="{{bx.down}}" onDblClick="{{bx.dbl}}" onKeyDown="{{bx.key}}" style="{{bx.style}}">
                       <sc-if value="{{bx.hasAnim}}" hint-placeholder-val="{{ false }}">
                         <span style="position: absolute; top: -11px; right: 8px; padding: 1px 8px; border-radius: 999px; background: #5B3FD6; color: #FFFFFF; font: 700 12px 'Plus Jakarta Sans', sans-serif; pointer-events: none">{{bx.animLabel}}</span>
+                      </sc-if>
+                      <sc-if value="{{bx.isBound}}" hint-placeholder-val="{{ false }}">
+                        <span data-testid="bound-badge" style="position: absolute; bottom: -10px; left: 8px; padding: 1px 8px; border-radius: 999px; background: #1E6B43; color: #FFFFFF; font: 700 11px 'Plus Jakarta Sans', sans-serif; pointer-events: none; white-space: nowrap">Do evento</span>
                       </sc-if>
                       <sc-if value="{{bx.hasWarn}}" hint-placeholder-val="{{ false }}">
                         <span style="position: absolute; top: -11px; left: 8px; padding: 1px 8px; border-radius: 999px; background: {{bx.warnColor}}; color: #FFFFFF; font: 700 12px 'Plus Jakarta Sans', sans-serif; pointer-events: none; white-space: nowrap">{{bx.warn}}</span>
@@ -420,6 +465,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 </div>
               </sc-if>
 
+              <sc-if value="{{sel.isBound}}" hint-placeholder-val="{{ false }}">
+                <div data-testid="bound-panel" style="display: flex; flex-direction: column; gap: 12px">
+                  <div style="display: flex; gap: 10px; padding: 12px 14px; background: #EFECFB; border-radius: 12px; font-size: 13px; line-height: 1.5; color: #2F1F8F">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none; margin-top: 1px" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>
+                    <span><strong>{{sel.boundTitle}}</strong> · {{sel.boundInfo}}</span>
+                  </div>
+                  <div role="radiogroup" aria-label="Formato" style="display: flex; flex-direction: column; gap: 6px">
+                    <span class="lbl" style="margin: 0">Formato</span>
+                    <sc-for list="{{sel.boundFormats}}" as="bf" hint-placeholder-count="4">
+                      <button type="button" role="radio" aria-checked="{{bf.on}}" data-fmt="{{bf.key}}" onClick="{{bf.pick}}" style="min-height: 44px; padding: 8px 12px; border-radius: 10px; border: {{bf.ring}}; background: #FFFFFF; color: #17151F; text-align: left; font: inherit; font-size: 14px; cursor: pointer">{{bf.label}}</button>
+                    </sc-for>
+                  </div>
+                  <button type="button" onClick="{{sel.editEvent}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 700; font-size: 14px; cursor: pointer">Editar dados do evento ›</button>
+                  <div style="border-top: 1px solid #EEECF3; padding-top: 10px; display: flex; flex-direction: column; gap: 4px">
+                    <button type="button" data-testid="unbind" onClick="{{sel.unbind}}" style="align-self: flex-start; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: underline">Usar texto livre neste bloco</button>
+                    <span style="font-size: 12px; color: #5E5A6B">O bloco deixa de acompanhar os dados do evento e vira um texto comum.</span>
+                  </div>
+                </div>
+              </sc-if>
               <sc-if value="{{sel.isTextual}}" hint-placeholder-val="{{ false }}">
                 <div>
                   <label class="lbl" for="blk-text">{{sel.textLabel}}</label>
@@ -825,7 +889,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           
 
           <section style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEECF3; padding-top: 16px">
-<sc-if value="{{canSaveTheme}}" hint-placeholder-val="{{ true }}">            <button onClick="{{saveAsTheme}}" style="min-height: 44px; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">Salvar como novo tema</button></sc-if>
+<sc-if value="{{canSaveTheme}}" hint-placeholder-val="{{ true }}">            <button onClick="{{saveAsTheme}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Salvar como novo tema</button></sc-if>
             <button onClick="{{resetTheme}}" disabled="{{T.unmodified}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Restaurar tema {{T.baseName}}</button>
             <button onClick="{{changeTheme}}" style="align-self: center; min-height: 40px; padding: 0 8px; border: 0; background: transparent; color: #4A32C4; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline">Trocar tema base</button>
           </section>
@@ -926,7 +990,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                     <button onClick="{{op.ts.title.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
                   </sc-if>
                 </div>
-                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Vazio: usa o título da página Capa.</span>
+                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Vazio: usa os nomes dos dados do evento.</span>
               </div>
               <div>
                 <label class="lbl" for="op-subtitle">Linha abaixo do título</label>
@@ -1055,7 +1119,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div style="display: flex; flex-direction: column; gap: 14px">
           <div>
             <h2 style="margin: 0; font-size: 17px; font-weight: 700">Dados do evento</h2>
-            <p style="margin: 4px 0 0; font-size: 13px; color: #5E5A6B">Aparecem na abertura do convite, na contagem regressiva e no painel.</p>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #5E5A6B">Um lugar só: a abertura, a capa, os Detalhes, a contagem, a agenda e a prévia do WhatsApp usam estes dados.</p>
+          </div>
+          <div>
+            <label class="lbl" for="ev-names">{{evx.namesLabel}}</label>
+            <input class="fld" id="ev-names" value="{{evx.names}}" onChange="{{evx.onNames}}" placeholder="{{evx.namesPh}}">
+            <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">O nome que o convidado vê primeiro, na abertura.</span>
           </div>
           <div>
             <label class="lbl" for="ev-kicker">Chamada (ex.: Casamento, Aniversário)</label>
@@ -1096,7 +1165,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <span style="font-size: 12px; color: #5E5A6B">{{dl.note}}</span>
             </div>
           </sc-if>
-          <p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F5F4F8; font-size: 13px; color: #3D3A4A">O nome principal do convite é o título da primeira página. Clique nele na prévia (duplo clique edita o texto ali mesmo).</p>
+          <sc-if value="{{evx.hasMap}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #E3E1EA; border-radius: 12px">
+              <div>
+                <label class="lbl" for="ev-place">Local</label>
+                <input class="fld" id="ev-place" value="{{evx.place}}" onChange="{{evx.onPlace}}" placeholder="Nome do espaço, igreja, salão…">
+              </div>
+              <div>
+                <label class="lbl" for="ev-address">Endereço</label>
+                <input class="fld" id="ev-address" value="{{evx.address}}" onChange="{{evx.onAddress}}" placeholder="Rua, número, cidade">
+                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">É o mesmo do bloco de mapa: os convidados recebem o botão para abrir o caminho.</span>
+              </div>
+            </div>
+          </sc-if>
+          <p data-testid="ev-bound" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F5F4F8; font-size: 13px; color: #3D3A4A">{{evx.boundNote}}</p>
 
           <section aria-labelledby="pers-title" style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #EEECF3; padding-top: 16px">
             <h2 id="pers-title" style="margin: 0; font-size: 16px; font-weight: 700">Convite personalizado por convidado</h2>
@@ -1144,6 +1226,37 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </button>
       </sc-for>
     </nav>
+  </sc-if>
+
+  <sc-if value="{{df.open}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-labelledby="df-title" data-testid="date-fix" onKeyDown="{{df.onKey}}" style="position: fixed; inset: 0; z-index: 58; background: rgba(15, 14, 20, 0.6); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; box-sizing: border-box; overflow-y: auto">
+      <div style="position: relative; width: 100%; max-width: 600px; margin: auto 0; background: #FFFFFF; border-radius: 18px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <button type="button" class="xbtn" onClick="{{df.keep}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+        <h2 id="df-title" style="margin: 0; padding-right: 40px; font-size: 22px; font-weight: 800">Atualizar a data no convite inteiro?</h2>
+        <p style="margin: 0; font-size: 15px; color: #3D3A4A">{{df.intro}}</p>
+        <ul style="margin: 0; padding: 0; list-style: none; border: 1px solid #E3E1EA; border-radius: 12px; overflow: hidden">
+          <sc-for list="{{df.items}}" as="it" hint-placeholder-count="2">
+            <li style="border-bottom: 1px solid #EEECF3">
+              <label style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; cursor: pointer">
+                <input type="checkbox" data-date-fix="{{it.blockId}}" checked="{{it.on}}" onChange="{{it.toggle}}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #5B3FD6; flex: none">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                  <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #5E5A6B">{{it.pageLabel}}</span>
+                  <span style="font-size: 14px; white-space: pre-line; color: #8A8597; text-decoration: line-through">{{it.before}}</span>
+                  <span style="font-size: 14px; white-space: pre-line; font-weight: 700">{{it.after}}</span>
+                </span>
+              </label>
+            </li>
+          </sc-for>
+        </ul>
+        <p style="margin: 0; font-size: 13px; color: #5E5A6B">A contagem regressiva, a abertura, a agenda e a prévia do WhatsApp já usam a data nova.</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px">
+          <button onClick="{{df.keep}}" style="min-height: 46px; padding: 0 18px; border-radius: 11px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Manter como está</button>
+          <button data-testid="date-fix-apply" onClick="{{df.apply}}" disabled="{{df.none}}" style="min-height: 46px; padding: 0 20px; border-radius: 11px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer">{{df.applyLabel}}</button>
+        </div>
+      </div>
+    </div>
   </sc-if>
 
   <sc-if value="{{pub.open}}" hint-placeholder-val="{{ false }}">
@@ -1362,7 +1475,7 @@ class Component extends DCLogic {
       music: { kind: 'nenhuma', preset: 'valsa', fileUrl: '', fileName: '', link: '', volume: 70, loop: true },
       previewing: '',
       previewError: false,
-      apSec: 'tema', addOpen: false, layoutOpen: false, advOpen: false, pageSecOpen: false,
+      apSec: 'tema', addOpen: false, layoutOpen: false, advOpen: false, pageSecOpen: false, guide: false, seenOpening: false, dateFix: null,
       pub: null, slug: '', sheet: '', inline: null, histN: 0, redoN: 0,
       narrow: typeof window !== 'undefined' && window.innerWidth < 900,
       pages: it ? this.newPages(b, it) : [
@@ -1538,6 +1651,7 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResize);
     this.onKeyDown = (e) => {
       // Esc fecha os menus abertos (adicionar bloco, ajustes de layout)
+      if (e.key === 'Escape' && this.state.guide && !this.state.pub && !this.state.pe) { this.setState({ guide: false }); return; }
       if (e.key === 'Escape' && (this.state.addOpen || this.state.layoutOpen) && !this.state.pub && !this.state.pe) { this.setState({ addOpen: false, layoutOpen: false }); return; }
       if (!(e.ctrlKey || e.metaKey) || this.state.pe || this.state.inline) return;
       const k = String(e.key || '').toLowerCase();
@@ -1549,7 +1663,7 @@ class Component extends DCLogic {
       if (k === 'y' || e.shiftKey) this.redo(); else this.undo();
     };
     window.addEventListener('keydown', this.onKeyDown);
-    this.measTimer = setInterval(() => this.scheduleMeasure(), 500);
+    this.measTimer = setInterval(() => { this.scheduleMeasure(); this.fitPhone(); }, 500);
     this.scheduleMeasure();
     if (!this.inviteId) return;
     api.getInvite(this.inviteId)
@@ -1566,14 +1680,19 @@ class Component extends DCLogic {
     this.access = inv.access || null;
     this.readOnly = !!(this.access && this.access.needs && this.access.encerrado && !api.isAdmin());
     this.saved = { eventDate: inv.eventDate || null, title: inv.title || 'Novo convite' };
+    // data que os textos do convite mostram hoje (para o aviso ao mudar a data)
+    this.dateBase = inv.eventDate || null;
     const theme = Object.assign({}, this.baseTheme(), inv.theme || {});
     const base = Object.assign({}, theme, inv.themeBase || inv.theme || {});
-    const pages = inv.pages && inv.pages.length ? inv.pages : this.newPages(b, { sample: inv.coverTitle || 'Título do evento', starter: inv.theme && inv.theme.starter, setup: inv.setup || null, eventDate: inv.eventDate || null });
+    const names = api.namesOf(inv);
+    // convites antigos: textos que são exatamente a data ou os nomes passam a acompanhar os dados do evento
+    const pages = api.autoBind(inv.pages && inv.pages.length ? inv.pages : this.newPages(b, { sample: inv.coverTitle || 'Título do evento', starter: inv.theme && inv.theme.starter, setup: inv.setup || null, eventDate: inv.eventDate || null }), { eventDate: inv.eventDate || null, names });
     const music = Object.assign({ kind: 'nenhuma', preset: 'valsa', fileUrl: '', fileName: '', link: '', volume: 70, loop: true }, inv.music || {});
     const maxId = pages.reduce((mx, p) => p.blocks.reduce((m2, x) => Math.max(m2, parseInt(String(x.id).replace(/\D/g, ''), 10) || 0), mx), 100);
     this.createdAt = inv.createdAt;
+    this.setupKind = (inv.setup && inv.setup.kind) || '';
     this.setState({
-      loaded: true, title: inv.title || 'Novo convite', kicker: inv.kicker || 'Convite', eventDate: inv.eventDate || null,
+      loaded: true, title: inv.title || 'Novo convite', kicker: inv.kicker || 'Convite', eventDate: inv.eventDate || null, names,
       published: inv.status === 'publicado', theme, themeBase: base, music, pages,
       opening: Object.assign({ headline: 'Você recebeu um convite', title: '', subtitle: '', hint: '', trigger: 'toque', initials: '' }, inv.opening || {}),
       personal: Object.assign({ enabled: false, greeting: 'Convite para {nome}', generic: true }, inv.personal || {}),
@@ -1609,11 +1728,12 @@ class Component extends DCLogic {
     }));
     const music = Object.assign({}, st.music, { fileUrl: strip(st.music.fileUrl || '') });
     delete music.uploading;
-    const capa = pages[0];
+    const rpages = api.resolveBound({ pages, eventDate: st.eventDate, names: st.names }).pages;
+    const capa = rpages[0];
     const cover = capa && capa.blocks.find((x) => x.type === 'titulo');
     return {
-      id: this.inviteId, title: st.title, kicker: st.kicker, eventDate: st.eventDate, coverTitle: cover ? cover.text : st.title,
-      status: st.published ? 'publicado' : 'rascunho', theme: st.theme, themeBase: st.themeBase || this.baseTheme(), music, pages,
+      id: this.inviteId, title: st.title, kicker: st.kicker, eventDate: st.eventDate, names: (st.names || '').trim(), coverTitle: cover ? cover.text : st.title,
+      status: st.published ? 'publicado' : 'rascunho', theme: st.theme, themeBase: st.themeBase || this.baseTheme(), music, pages: rpages,
       opening: (() => { const o = Object.assign({}, st.opening, { photoUrl: strip(st.opening.photoUrl || '') }); delete o.photoUploading; if (!o.photoUrl) delete o.photoUrl; return o; })(),
       personal: st.personal,
       createdAt: this.createdAt
@@ -1720,13 +1840,17 @@ class Component extends DCLogic {
       this.toastTimer = setTimeout(() => { if (!this.unmounted && this.state.toast === t) this.setState({ toast: '', toastAction: null }); }, this.state.toastAction ? 10000 : 6000);
     }
     if (this.state.loaded && prevState.loaded) this.trackHistory(prevState);
+    if (this.state.loaded && prevState.loaded && prevState.eventDate !== this.state.eventDate) {
+      clearTimeout(this.dateTimer);
+      this.dateTimer = setTimeout(() => { if (!this.unmounted) this.checkDateTexts(); }, 1200);
+    }
     if (!this.state.loaded || !prevState.loaded || !this.inviteId) return;
-    const keys = ['title', 'kicker', 'eventDate', 'theme', 'music', 'pages', 'published', 'opening', 'personal'];
+    const keys = ['title', 'kicker', 'eventDate', 'names', 'theme', 'music', 'pages', 'published', 'opening', 'personal'];
     if (keys.some((k) => prevState[k] !== this.state[k])) this.scheduleSave();
   }
 
   // ---------- desfazer / refazer ----------
-  histKeys() { return ['title', 'kicker', 'eventDate', 'theme', 'music', 'pages', 'opening', 'personal']; }
+  histKeys() { return ['title', 'kicker', 'eventDate', 'names', 'theme', 'music', 'pages', 'opening', 'personal']; }
 
   snap(st) {
     const o = {};
@@ -1786,11 +1910,11 @@ class Component extends DCLogic {
     const rsvp = all.find((o) => o.b.type === 'rsvp');
     const dl = rsvp && rsvp.b.deadline;
     const go = (o) => () => {
-      this.setState({ pub: null, page: o.p.id, sel: o.b.id, panel: 'bloco', view: 'pages', sheet: this.state.narrow ? 'panel' : '' });
+      this.setState({ pub: null, guide: false, page: o.p.id, sel: o.b.id, panel: 'bloco', view: 'pages', sheet: this.state.narrow ? 'panel' : '' });
       this.focusBox(o.b.id);
     };
     const toEvent = (fid) => () => {
-      this.setState({ pub: null, panel: 'evento', sheet: this.state.narrow ? 'panel' : '' });
+      this.setState({ pub: null, guide: false, panel: 'evento', sheet: this.state.narrow ? 'panel' : '' });
       setTimeout(() => { try { const el = document.getElementById(fid); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } } catch (e) {} }, 80);
     };
     const short = (t) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > 34 ? t.slice(0, 32) + '…' : t; };
@@ -1811,7 +1935,52 @@ class Component extends DCLogic {
     const gals = all.filter((o) => o.b.type === 'galeria' && !(o.b.items || []).some((it) => it && it.url));
     if (gals.length) warns.push({ key: 'galerias', label: gals.length === 1 ? '1 galeria sem fotos' : gals.length + ' galerias sem fotos', detail: 'galerias vazias não aparecem para o convidado', fix: go(gals[0]), fixLabel: 'Adicionar' });
     if (fotos.length) warns.push({ key: 'fotos', label: fotos.length === 1 ? '1 foto sem imagem' : fotos.length + ' fotos sem imagem', detail: 'aparecem como espaço vazio no convite', fix: go(fotos[0]), fixLabel: 'Adicionar' });
-    return { items, warns, done: items.filter((i) => i.ok).length, total: items.length };
+    // opcionais do Guia: deixam o convite com a cara de quem convida
+    const opts = [];
+    const photoBlocks = all.filter((o) => o.b.type === 'foto');
+    const hasPhoto = photoBlocks.some((o) => this.mediaUrl(o.b)) || st.pages.some((p) => p.bg && p.bg.url) || !!(st.opening && st.opening.photoUrl);
+    const coverPhoto = photoBlocks.find((o) => o.p === st.pages[0]) || photoBlocks[0];
+    opts.push({ key: 'foto', label: 'Foto principal', ok: hasPhoto, detail: hasPhoto ? 'com foto' : 'deixa o convite com a sua cara',
+      fix: coverPhoto ? go(coverPhoto) : () => this.openLook('abertura'), action: hasPhoto ? 'Trocar ›' : 'Adicionar ›' });
+    const animName = ((api.design.anims || []).find((a) => a.key === (st.theme && st.theme.anim)) || {}).label;
+    opts.push({ key: 'abertura', label: 'Abertura do convite', ok: !!st.seenOpening, detail: animName ? 'animação: ' + animName : 'o que o convidado vê primeiro', fix: () => this.openLook('abertura'), action: 'Ver ›' });
+    const hasMusic = !!(st.music && st.music.kind && st.music.kind !== 'nenhuma');
+    opts.push({ key: 'musica', label: 'Música de fundo', ok: hasMusic, detail: hasMusic ? 'escolhida' : 'sem música', fix: () => this.openLook('musica'), action: hasMusic ? 'Trocar ›' : 'Escolher ›' });
+    warns.forEach((w) => opts.push({ key: w.key, label: w.label, ok: false, warn: true, detail: w.detail, fix: w.fix, action: w.fixLabel + ' ›' }));
+    return { items, warns, opts, done: items.filter((i) => i.ok).length, total: items.length };
+  }
+
+  // ---------- aviso ao mudar a data: textos que ainda mostram a data antiga ----------
+  checkDateTexts() {
+    const st = this.state;
+    const to = st.eventDate || null;
+    const from = this.dateBase || null;
+    if (!to || from === to || st.dateFix) return;
+    const sw = api.dateSwaps(from, to);
+    const items = [];
+    st.pages.forEach((p) => p.blocks.forEach((b) => {
+      if (typeof b.text !== 'string' || !b.text || b.bind) return;
+      const after = api.swapDateText(b.text, sw);
+      if (after !== b.text) items.push({ pageId: p.id, blockId: b.id, page: p.name || 'Página', before: b.text, after, on: true });
+    }));
+    if (!items.length) { this.dateBase = to; return; }
+    this.setState({ dateFix: { from, to, items } });
+  }
+
+  applyDateFix(all) {
+    const df = this.state.dateFix;
+    if (!df) return;
+    const pick = {};
+    df.items.forEach((it) => { if (all && it.on) pick[it.blockId] = it.after; });
+    const n = Object.keys(pick).length;
+    this.dateBase = df.to;
+    const swapped = n ? this.state.pages.map((p) => (p.blocks.some((b) => pick[b.id] !== undefined) ? Object.assign({}, p, { blocks: p.blocks.map((b) => (pick[b.id] !== undefined ? Object.assign({}, b, { text: pick[b.id] }) : b)) }) : p)) : this.state.pages;
+    this.setState({
+      dateFix: null,
+      // o que virou exatamente a data passa a acompanhar a data do evento
+      pages: n ? api.autoBind(swapped, { eventDate: df.to, names: this.state.names }) : swapped,
+      toast: n ? (n === 1 ? '1 texto atualizado com a data nova.' : n + ' textos atualizados com a data nova.') : ''
+    });
   }
 
   // ---------- edição de texto direto na prévia ----------
@@ -1819,6 +1988,7 @@ class Component extends DCLogic {
     const cur = this.curPage();
     const b = cur.blocks.find((x) => x.id === id);
     if (!b || ['titulo', 'texto', 'orientacoes', 'botao', 'citacao', 'programacao'].indexOf(b.type) === -1) return;
+    if (b.bind) { this.setState({ sel: id, panel: 'bloco', sheet: this.state.narrow ? 'panel' : '' }); return; }
     this.setState({ sel: id, panel: 'bloco', inline: { id, text: b.text || '' } });
     setTimeout(() => { try { const el = document.querySelector('[data-testid="inline-edit"]'); if (el) { el.focus(); el.select(); } } catch (e) {} }, 40);
   }
@@ -1851,8 +2021,8 @@ class Component extends DCLogic {
 
   openLook(sec) {
     this.previewStop();
-    const patch = { panel: 'aparencia', apSec: sec, previewing: '' };
-    if (sec === 'abertura') patch.view = 'opening';
+    const patch = { panel: 'aparencia', apSec: sec, previewing: '', guide: false };
+    if (sec === 'abertura') { patch.view = 'opening'; patch.seenOpening = true; }
     if (this.state.narrow) patch.sheet = 'panel';
     this.setState(patch);
   }
@@ -2297,6 +2467,19 @@ class Component extends DCLogic {
     this.measReq = raf(() => { this.measReq = 0; this.measure(); });
   }
 
+  // a prévia do celular cabe na altura da janela (no computador); só reduz quando falta espaço de verdade
+  fitPhone() {
+    if (this.unmounted || typeof document === 'undefined') return;
+    let z = 1;
+    const el = document.querySelector('[data-testid="phone-frame"]');
+    if (el && !this.state.narrow) {
+      const top = el.getBoundingClientRect().top + (window.scrollY || 0);
+      const r = (window.innerHeight - top - 16) / 740;
+      if (r < 0.95) z = Math.max(0.6, Math.round(r * 100) / 100);
+    }
+    if (z !== (this.state.fitZ || 1)) this.setState({ fitZ: z });
+  }
+
   measure() {
     if (this.unmounted || typeof document === 'undefined' || !this.state.loaded) return;
     const c = document.querySelector('[data-canvas]');
@@ -2630,7 +2813,7 @@ class Component extends DCLogic {
         id: b.id, style,
         aria: 'Bloco ' + M[b.type].label + ', ' + (o.i + 1) + 'º da página. Arraste ou use as setas para posicionar' + (['titulo', 'texto', 'orientacoes', 'botao'].indexOf(b.type) !== -1 ? '; Enter edita o texto.' : '.'),
         pressed: on ? 'true' : 'false',
-        hasAnim: !!(b.anim && b.anim !== 'nenhuma'), animLabel: animNames[b.anim] || '',
+        hasAnim: !!(b.anim && b.anim !== 'nenhuma'), animLabel: animNames[b.anim] || '', isBound: !!b.bind,
         hasWarn: !!wn, warn: wn ? wn[0] : '', warnColor: wn ? wn[1] : '',
         showHandles: free && on && !!b.pos,
         down: (e) => this.cvDown(e, b.id, 'move'),
@@ -2836,7 +3019,25 @@ class Component extends DCLogic {
         hasPhoto: s.type === 'foto' && !!this.mediaUrl(s),
         frame: (s.edit && s.edit.frame) || 'tema',
         editLine: api.photo.isEdited(s.edit) ? 'Foto editada. A original continua guardada.' : 'Corte, amplie, gire e aplique filtros.',
-        isTextual: ['titulo', 'texto', 'orientacoes', 'programacao', 'citacao'].indexOf(s.type) !== -1,
+        isTextual: ['titulo', 'texto', 'orientacoes', 'programacao', 'citacao'].indexOf(s.type) !== -1 && !s.bind,
+        isBound: !!s.bind,
+        boundTitle: s.bind === 'date' ? 'Data do evento' : 'Nomes',
+        boundInfo: s.bind === 'date'
+          ? 'Mostra a data dos dados do evento. Mudou a data lá, muda aqui, nos Detalhes, na contagem, na abertura e na prévia do WhatsApp.'
+          : 'Mostra os nomes dos dados do evento. Mudou os nomes lá, muda aqui, na abertura e na prévia do WhatsApp.',
+        boundFormats: (s.bind === 'date'
+          ? api.DATE_FORMATS.map((k) => ({ key: k, label: api.dateText(st.eventDate, k).replace('\n', ' · ') }))
+          : [{ key: 'normal', label: api.namesOf({ names: st.names }) || 'Como foi escrito' }, { key: 'upper', label: (api.namesOf({ names: st.names }) || 'em maiúsculas').toLocaleUpperCase('pt-BR') }]
+        ).map((f) => {
+          const on = (s.fmt || (s.bind === 'date' ? 'dots' : 'normal')) === f.key;
+          return { key: f.key, label: f.label, on, ring: on ? '2px solid #5B3FD6' : '1px solid #D6D3E0', pick: () => this.patchSel({ fmt: f.key }) };
+        }),
+        editEvent: () => this.setState({ panel: 'evento', sheet: this.state.narrow ? 'panel' : '' }),
+        unbind: () => {
+          const t = api.boundText(s, { eventDate: st.eventDate, names: st.names });
+          this.patchSel({ bind: null, fmt: null, text: t == null ? (s.text || '') : t });
+          this.setState({ toast: 'Agora é um texto comum: não acompanha mais os dados do evento.' });
+        },
         isOrient: s.type === 'orientacoes', isProgramacao: s.type === 'programacao', isCitacao: s.type === 'citacao',
         textLabel: ({ orientacoes: 'Orientações', titulo: 'Título', programacao: 'Programação', citacao: 'Frase' })[s.type] || 'Texto',
         shape: s.shape || 'tema', pframe: s.pframe || 'tema', motion: s.motion || 'nenhum', caption: !!s.caption,
@@ -3008,14 +3209,50 @@ class Component extends DCLogic {
     })();
     // ---------- prontidão, publicação e layout ----------
     const rdy = this.readiness(st);
-    const pend = rdy.total - rdy.done;
     const allOk = rdy.items.filter((i) => i.key !== 'publicado').every((i) => i.ok);
-    const rd = {
-      label: st.published && !this.needsRelease() ? (allOk ? 'No ar' : 'No ar · ' + (pend === 1 ? '1 pendência' : pend + ' pendências')) : (this.needsRelease() ? 'Pronto para liberar: ' : 'Pronto para publicar: ') + rdy.done + ' de ' + rdy.total,
-      aria: 'O que falta: ' + rdy.done + ' de ' + rdy.total + ' itens prontos. Ver lista',
-      bars: rdy.items.map((i) => ({ c: i.ok ? '#1E8A4C' : '#E7C68A' })),
-      bg: allOk ? '#E3F3EA' : '#FFF8EA', fg: allOk ? '#1E6B43' : '#6B3E00', ring: allOk ? '#A8D8BC' : '#F3D9A8',
-      open: () => this.setState({ pub: 'review', addOpen: false, layoutOpen: false })
+    // Guia de próximos passos: obrigatórios para publicar e opcionais (publicar não conta como pendência)
+    const reqItems = rdy.items.filter((i) => i.key !== 'publicado');
+    const reqLeft = reqItems.filter((i) => !i.ok).length;
+    const rowOf = (i, required) => ({
+      key: i.key, label: i.label, detail: i.detail, fix: i.fix || (() => this.setState({ guide: false })),
+      action: i.action || (i.ok ? (i.fixLabel === 'Ver' ? 'Ver ›' : 'Alterar ›') : (i.fixLabel || 'Corrigir') + ' ›'),
+      icon: i.ok ? '✓' : (i.warn ? '!' : ''),
+      iconBg: i.ok ? '#1E8A4C' : (i.warn ? '#A15C00' : 'transparent'),
+      iconRing: i.ok ? '#1E8A4C' : (i.warn ? '#A15C00' : (required ? '#A15C00' : '#B9B4CC')),
+      rowBg: !i.ok && (required || i.warn) ? '#FFF8EB' : '#FFFFFF',
+      detailColor: !i.ok && (required || i.warn) ? '#7A4800' : '#5E5A6B'
+    });
+    const dfx = st.dateFix;
+    const dfOn = dfx ? dfx.items.filter((i) => i.on).length : 0;
+    const df = {
+      open: !!dfx,
+      intro: dfx ? (dfx.from ? 'A data mudou de ' + api.fmt.day(dfx.from) + ' para ' + api.fmt.day(dfx.to) + '. Estes textos ainda mostram a data antiga:' : 'A data do evento foi definida: ' + api.fmt.day(dfx.to) + '. Estes textos ainda estão sem a data:') : '',
+      items: dfx ? dfx.items.map((it, k) => ({
+        blockId: it.blockId, before: it.before, after: it.after, on: it.on, pageLabel: String(it.page).toUpperCase(),
+        toggle: () => this.setState({ dateFix: Object.assign({}, this.state.dateFix, { items: this.state.dateFix.items.map((x, j) => (j === k ? Object.assign({}, x, { on: !x.on }) : x)) }) })
+      })) : [],
+      none: !dfOn,
+      applyLabel: dfOn === 1 ? 'Atualizar 1 texto' : 'Atualizar ' + dfOn + ' textos',
+      apply: () => this.applyDateFix(true),
+      keep: () => this.applyDateFix(false),
+      onKey: (e) => { if (e.key === 'Escape') this.applyDateFix(false); }
+    };
+    const gd = {
+      open: !!st.guide, expanded: st.guide ? 'true' : 'false',
+      toggle: () => this.setState({ guide: !this.state.guide, addOpen: false, layoutOpen: false }),
+      close: () => this.setState({ guide: false }),
+      onKey: (e) => { if (e.key === 'Escape') this.setState({ guide: false }); },
+      badge: reqLeft ? (reqLeft === 1 ? '1 pendência' : reqLeft + ' pendências') : (st.published && !this.needsRelease() ? 'no ar' : 'pronto'),
+      badgeBg: reqLeft ? '#5B3FD6' : '#1E8A4C', badgeFg: '#FFFFFF',
+      btnRing: st.guide ? '#5B3FD6' : '#D6D3E0', btnBg: st.guide ? '#EFECFB' : '#FFFFFF', btnFg: st.guide ? '#3B26A8' : '#17151F',
+      aria: 'Guia de próximos passos: ' + (reqLeft ? (reqLeft === 1 ? '1 pendência' : reqLeft + ' pendências') + ' para publicar' : 'tudo pronto para publicar'),
+      reqTitle: 'PARA PUBLICAR · ' + (reqItems.length - reqLeft) + ' DE ' + reqItems.length,
+      req: reqItems.map((i) => rowOf(i, true)),
+      opt: (rdy.opts || []).map((i) => rowOf(i, false)),
+      foot: reqLeft ? 'Cada item leva ao ponto exato do convite.' : (st.published && !this.needsRelease() ? 'Tudo certo, e o convite está no ar.' : (this.needsRelease() ? 'Tudo pronto. Use “Liberar e enviar” no topo.' : 'Tudo pronto. É só tocar em Publicar no topo.')),
+      style: st.narrow
+        ? 'position: fixed; inset: 0; z-index: 45; background: #FFFFFF; padding: 16px; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; gap: 12px'
+        : 'position: fixed; top: 0; right: 0; bottom: 0; width: 400px; max-width: 100%; z-index: 45; background: #FFFFFF; box-shadow: -12px 0 40px rgba(15, 14, 20, 0.18); padding: 18px 20px; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; gap: 12px'
     };
     const rv = rdy.items.filter((i) => i.key !== 'publicado').map((i) => ({
       label: i.label, detail: i.detail, icon: i.ok ? '✓' : '!', iconColor: i.ok ? '#1E8A4C' : '#A15C00',
@@ -3096,7 +3333,7 @@ class Component extends DCLogic {
       T,
       fs,
       pers,
-      rd, pub, lay, ap, dl,
+      gd, df, pub, lay, ap, dl, fitZ: String(st.fitZ || 1),
       closeSheet: () => this.setState({ sheet: '' }),
       undo: () => this.undo(), redo: () => this.redo(),
       cantUndo: !(this.undoStack && this.undoStack.length), cantRedo: !(this.redoStack && this.redoStack.length),
@@ -3240,6 +3477,26 @@ class Component extends DCLogic {
       previewInvite: this.needsRelease() ? Object.assign({}, ser, { previewRibbon: true }) : ser,
       kicker: st.kicker,
       onKicker: (e) => this.setState({ kicker: e.target.value }),
+      evx: (() => {
+        // dados do evento num lugar só: nomes, local e endereço (o local é o mesmo do primeiro bloco de mapa)
+        let mapRef = null;
+        st.pages.forEach((p) => p.blocks.forEach((b) => { if (!mapRef && b.type === 'mapa') mapRef = { pid: p.id, b }; }));
+        const patchMap = (patch) => {
+          if (!mapRef) return;
+          this.setState({ pages: this.state.pages.map((p) => (p.id !== mapRef.pid ? p : Object.assign({}, p, { blocks: p.blocks.map((x) => (x.id === mapRef.b.id ? Object.assign({}, x, patch) : x)) }))) });
+        };
+        const nb = st.pages.reduce((n, p) => n + p.blocks.filter((b) => b.bind).length, 0);
+        const kind = (this.setupKind || '');
+        const KN = (api.montagem.KINDS[kind] || {}).names;
+        return {
+          names: st.names || '', namesLabel: KN || 'Nomes', namesPh: (api.montagem.KINDS[kind] || {}).ph || 'Ex.: Amanda & Flávio',
+          onNames: (e) => this.setState({ names: e.target.value }),
+          hasMap: !!mapRef, place: mapRef ? mapRef.b.text || '' : '', address: mapRef ? mapRef.b.address || '' : '',
+          onPlace: (e) => patchMap({ text: e.target.value }),
+          onAddress: (e) => patchMap({ address: e.target.value }),
+          boundNote: nb ? (nb === 1 ? '1 bloco do convite usa estes dados. Ele mostra o selo “Do evento” na prévia.' : nb + ' blocos do convite usam estes dados. Eles mostram o selo “Do evento” na prévia.') : 'Nenhum bloco usa estes dados ainda. Textos com a data são atualizados quando a data muda.'
+        };
+      })(),
       ev: this.eventVals(st),
       isEventPanel: st.panel === 'evento',
       eventSelected: st.panel === 'evento' ? 'true' : 'false',
@@ -3341,7 +3598,7 @@ class Component extends DCLogic {
       op: (() => {
         const o = st.opening;
         const set = (k) => (e) => this.setState({ opening: Object.assign({}, this.state.opening, { [k]: e.target.value }) });
-        const coverT = coverBlock ? coverBlock.text : st.title;
+        const coverT = String(st.names || '').trim() || (coverBlock ? api.boundText(coverBlock, { eventDate: st.eventDate, names: st.names }) || coverBlock.text : st.title);
         const dots = st.eventDate ? api.fmt.dots(st.eventDate) : (st.date || '');
         const trig = o.trigger || 'toque';
         const words = String(o.title || coverT || '').split(' ').filter((w) => w && w !== '&' && w !== 'e');

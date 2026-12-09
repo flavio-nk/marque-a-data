@@ -134,7 +134,7 @@ export function pages(it, opts) {
 
   const capa = { id: 'capa', name: 'Capa', blocks: [
     b('c1', 'foto', Object.assign({ label: 'Foto principal', anim: 'surgir' }, photo(fotos.main))),
-    b('c2', 'titulo', { text: names || it.sample || 'Título do evento', anim: 'deslizar' }),
+    b('c2', 'titulo', Object.assign({ text: names || it.sample || 'Título do evento', anim: 'deslizar' }, names ? { bind: 'names', fmt: 'normal' } : {})),
     b('c3', 'texto', { text: String(su.phrase || '').trim() || K.phrase || (names ? 'Você está convidado!' : 'Escreva aqui a frase do convite') }),
     b('c4', 'contagem', {}),
     b('c5', 'botao', { text: 'Ver detalhes' })
@@ -146,7 +146,7 @@ export function pages(it, opts) {
   const gifts = String(su.gifts || '').trim();
   const det = [
     b('d1', 'titulo', { text: 'Quando e onde' }),
-    b('d2', 'texto', { text: when }),
+    b('d2', 'texto', Object.assign({ text: when }, it.eventDate ? { bind: 'date', fmt: 'when' } : {})),
     b('d3', 'mapa', Object.assign({ text: String(su.place || '').trim() || 'Nome do local', address: String(su.address || '').trim() },
       placeLink(su.placeUrl) ? { placeUrl: placeLink(su.placeUrl) } : {},
       fotos.venue && fotos.venue.url ? { photoUrl: fotos.venue.url, photoName: fotos.venue.name || '' } : {}))
@@ -190,9 +190,9 @@ export function pages(it, opts) {
     // posições fixas (tela de 390 px): texto no alto, deixando o casal livre na foto
     out[0] = { id: 'capa', name: 'Capa', free: true, bg: { url: (fotos.main && fotos.main.url) || '', dim: 40 }, blocks: [
       b('c1', 'titulo', { text: 'Save the Date', anim: 'surgir', fontSize: 54, pos: { x: 20, y: 44, w: 350 } }),
-      b('c2', 'texto', { text: names ? names.toUpperCase() : 'NOME & NOME', anim: 'surgir', fontSize: 24, pos: { x: 20, y: 124, w: 350 } }),
-      b('c3', 'texto', { text: '──────  ◆  ──────', fontSize: 12, pos: { x: 95, y: 164, w: 200 } }),
-      b('c4', 'texto', { text: opts.dots || 'DD . MM . AAAA', anim: 'deslizar', fontSize: 30, pos: { x: 20, y: 186, w: 350 } }),
+      b('c2', 'texto', Object.assign({ text: names ? names.toUpperCase() : 'NOME & NOME', anim: 'surgir', fontSize: 24, pos: { x: 20, y: 124, w: 350 } }, names ? { bind: 'names', fmt: 'upper' } : {})),
+      b('c3', 'ornamento', { ostyle: 'losango', pos: { x: 95, y: 160, w: 200 } }),
+      b('c4', 'texto', Object.assign({ text: opts.dots || 'DD . MM . AAAA', anim: 'deslizar', fontSize: 30, pos: { x: 20, y: 186, w: 350 } }, it.eventDate ? { bind: 'date', fmt: 'dots' } : {})),
       b('c5', 'botao', { text: 'Ver detalhes', pos: { x: 115, y: 690, w: 160 } })
     ] };
     if (!out[0].bg.url) out[0].bg = { url: '', dim: 40 };
@@ -223,7 +223,7 @@ export function fromOrder(order, theme, now, themeId) {
   return {
     title: names ? K.title(names) : 'Pedido de ' + (order.contact && order.contact.name ? order.contact.name : 'cliente'),
     kicker: String(cu.kicker || '').trim() || th.openKicker || K.kicker || th.kicker || 'Convite',
-    coverTitle: names || 'Título do evento',
+    coverTitle: names || 'Título do evento', names,
     status: 'rascunho',
     theme: th, themeBase: th, eventDate, setup,
     opening: Object.assign({ headline: String(cu.headline || '').trim() || 'Você recebeu um convite', title: '', subtitle: '', hint: '', trigger: 'toque', initials: '' }, main && main.url ? { photoUrl: main.url } : {},
@@ -243,7 +243,8 @@ export function applyTexts(list, texts, styles) {
     const k = textKey(p, b);
     if (STYLE.textTypes.indexOf(b.type) === -1) return b;
     let out = b;
-    if (texts && Object.prototype.hasOwnProperty.call(texts, k)) out = Object.assign({}, out, { text: String(texts[k]) });
+    // texto reescrito à mão deixa de acompanhar os dados do evento
+    if (texts && Object.prototype.hasOwnProperty.call(texts, k)) { out = Object.assign({}, out, { text: String(texts[k]) }); delete out.bind; delete out.fmt; }
     const st = styles && styles[k];
     if (st && st.f) out = Object.assign({}, out, { fontKey: st.f });
     if (st && st.s) out = Object.assign({}, out, { fontSize: st.s });

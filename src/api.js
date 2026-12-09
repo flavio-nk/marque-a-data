@@ -117,6 +117,118 @@ export const fmt = {
 
 export { FONTS, fontKeyOf, BODY_FONTS };
 
+// ---------- textos com a data do evento ----------
+// Trocas a fazer nos textos quando a data muda (antiga → nova), da forma mais longa para a mais curta.
+// Sem data antiga, troca os textos provisórios ("DD . MM . AAAA", "Data a definir"…).
+function dateForms(iso) {
+  const d = toDate(iso);
+  if (!d) return null;
+  const dd = pad(d.getDate()), mm = pad(d.getMonth() + 1), y = d.getFullYear();
+  return {
+    longDay: WDL[d.getDay()] + ', ' + d.getDate() + ' de ' + MOL[d.getMonth()] + ' de ' + y,
+    day: d.getDate() + ' de ' + MOL[d.getMonth()] + ' de ' + y,
+    dots: dd + ' . ' + mm + ' . ' + y,
+    mid: dd + ' · ' + mm + ' · ' + y,
+    slash: dd + '/' + mm + '/' + y,
+    hour: hour(d)
+  };
+}
+export function dateSwaps(oldIso, newIso) {
+  const b = dateForms(newIso);
+  if (!b) return { dates: [], hours: [] };
+  const a = dateForms(oldIso);
+  if (!a) {
+    const when = b.longDay + '\nÀs ' + b.hour;
+    return { dates: [['DD . MM . AAAA', b.dots], ['Data e horário do evento', when], ['Data a definir', when]], hours: [] };
+  }
+  const dates = ['longDay', 'day', 'dots', 'mid', 'slash'].filter((k) => a[k] !== b[k]).map((k) => [a[k], b[k]]);
+  const hours = a.hour !== b.hour ? [['Às ' + a.hour, 'Às ' + b.hour], ['às ' + a.hour, 'às ' + b.hour]] : [];
+  return { dates, hours, newForms: b };
+}
+// ---------- blocos ligados aos dados do evento (nomes e data) ----------
+// b.bind = 'date' | 'names'; b.fmt escolhe o formato. O texto acompanha os dados do convite.
+export const DATE_FORMATS = ['dots', 'mid', 'long', 'when', 'dayHour', 'month'];
+export function dateText(iso, fmtKey) {
+  const d = toDate(iso);
+  if (!d) return 'Data a definir';
+  const f = dateForms(iso);
+  switch (fmtKey) {
+    case 'mid': return f.mid;
+    case 'long': return f.longDay;
+    case 'when': return f.longDay + '\nÀs ' + f.hour;
+    case 'dayHour': return d.getDate() + ' de ' + MOL[d.getMonth()] + ' · ' + f.hour;
+    case 'month': return MOL[d.getMonth()].charAt(0).toUpperCase() + MOL[d.getMonth()].slice(1) + ' de ' + d.getFullYear();
+    default: return f.dots;
+  }
+}
+export function namesOf(inv) {
+  return String((inv && (inv.names || (inv.setup && inv.setup.names))) || '').trim();
+}
+export function boundText(b, inv) {
+  if (!b || !b.bind || !inv) return null;
+  if (b.bind === 'date') return dateText(inv.eventDate, b.fmt);
+  if (b.bind === 'names') {
+    const n = namesOf(inv);
+    if (!n) return null;
+    return b.fmt === 'upper' ? n.toLocaleUpperCase('pt-BR') : n;
+  }
+  return null;
+}
+// convite com o texto dos blocos ligados já preenchido (mesmo objeto quando nada é ligado)
+const boundCache = new WeakMap();
+export function resolveBound(inv) {
+  if (!inv || !Array.isArray(inv.pages)) return inv;
+  const hit = boundCache.get(inv);
+  if (hit) return hit;
+  let any = false;
+  const pages = inv.pages.map((p) => {
+    if (!p || !Array.isArray(p.blocks) || !p.blocks.some((b) => b && b.bind)) return p;
+    return Object.assign({}, p, { blocks: p.blocks.map((b) => {
+      const t = boundText(b, inv);
+      if (t === null || t === b.text) return b;
+      any = true;
+      return Object.assign({}, b, { text: t });
+    }) });
+  });
+  const out = any ? Object.assign({}, inv, { pages }) : inv;
+  boundCache.set(inv, out);
+  return out;
+}
+// convites antigos: textos que são exatamente a data ou os nomes passam a ser ligados
+export function autoBind(pages, inv) {
+  const names = namesOf(inv);
+  const has = !!toDate(inv && inv.eventDate);
+  let changed = false;
+  const out = (pages || []).map((p) => {
+    if (!p || !Array.isArray(p.blocks)) return p;
+    let pc = false;
+    const blocks = p.blocks.map((b) => {
+      if (!b || b.bind || typeof b.text !== 'string' || !b.text.trim() || ['titulo', 'texto'].indexOf(b.type) === -1) return b;
+      const t = b.text.trim();
+      if (has) {
+        const k = DATE_FORMATS.find((f) => dateText(inv.eventDate, f) === t);
+        if (k) { pc = true; return Object.assign({}, b, { bind: 'date', fmt: k }); }
+      }
+      if (names && (t === names || t === names.toLocaleUpperCase('pt-BR'))) { pc = true; return Object.assign({}, b, { bind: 'names', fmt: t === names ? 'normal' : 'upper' }); }
+      return b;
+    });
+    if (!pc) return p;
+    changed = true;
+    return Object.assign({}, p, { blocks });
+  });
+  return changed ? out : pages;
+}
+
+// aplica as trocas num texto: as horas só mudam em textos que mostram a data
+export function swapDateText(text, sw) {
+  let t = String(text || '');
+  let hit = false;
+  sw.dates.forEach(([from, to]) => { if (t.indexOf(from) !== -1) { t = t.split(from).join(to); hit = true; } });
+  const showsDate = hit || (sw.newForms && ['longDay', 'day', 'dots', 'mid', 'slash'].some((k) => t.indexOf(sw.newForms[k]) !== -1));
+  if (showsDate) sw.hours.forEach(([from, to]) => { if (t.indexOf(from) !== -1) t = t.split(from).join(to); });
+  return t;
+}
+
 // Ícones do menu de páginas do convite (desenho de linha, viewBox 24×24)
 const PAGE_ICONS = {
   home: 'M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5',
@@ -674,6 +786,14 @@ export const api = {
   fontBase,
   fontScale,
   fontRange,
+  dateSwaps,
+  swapDateText,
+  DATE_FORMATS,
+  dateText,
+  namesOf,
+  boundText,
+  resolveBound,
+  autoBind,
   fontOf,
   OPENING_TEXTS,
   OPENING_SIZE,

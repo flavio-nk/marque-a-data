@@ -1020,7 +1020,8 @@ class Component extends DCLogic {
 
   renderVals() {
     const st = this.state;
-    const inv = st.inv;
+    // blocos ligados aos dados do evento (nomes, data) mostram o dado atual
+    const inv = st.inv ? api.resolveBound(st.inv) : st.inv;
     const T = api.themeTokens(inv ? inv.theme : (st.hint || api.NEUTRAL_THEME));
     const edit = !!this.props.edit;
     const allPages = inv ? (inv.pages || []) : [];
@@ -1326,7 +1327,7 @@ class Component extends DCLogic {
           headline: this.nm(o.headline === undefined ? 'Você recebeu um convite' : o.headline),
           hint: this.nm(o.hint || ''), trigger: o.trigger || 'toque', initials: o.initials || '',
           photo: o.photoUrl && /^(https?:|blob:|\/)/i.test(o.photoUrl) ? o.photoUrl : '',
-          title: this.nm(o.title || inv.coverTitle || inv.title),
+          title: this.nm(o.title || api.namesOf(inv) || inv.coverTitle || inv.title),
           subtitle: this.nm(o.subtitle || api.fmt.dots(inv.eventDate)),
           tst: api.openingTextStyles(o.styles)
         };

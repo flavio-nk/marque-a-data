@@ -28,6 +28,16 @@ function clean(input, existing) {
   return out;
 }
 
+// foto da capa para a lista de convites: fundo da 1ª página, primeira foto dela ou a foto da abertura
+function coverPhotoOf(inv) {
+  const ok = (u) => (typeof u === 'string' && /^(https:\/\/|\/)/.test(u) ? u : '');
+  const p = (inv.pages || [])[0];
+  if (p && p.bg && ok(p.bg.url)) return ok(p.bg.url);
+  const f = p && (p.blocks || []).find((b) => b && b.type === 'foto' && ok(b.src === 'upload' ? b.fileUrl : b.url));
+  if (f) return ok(f.src === 'upload' ? f.fileUrl : f.url);
+  return ok(inv.opening && inv.opening.photoUrl);
+}
+
 function summarize(inv, owners, stats, acc, pay) {
   return {
     id: inv.id,
@@ -36,7 +46,9 @@ function summarize(inv, owners, stats, acc, pay) {
     eventDate: inv.eventDate || null,
     kicker: inv.kicker || '',
     coverTitle: inv.coverTitle || inv.title,
-    theme: inv.theme ? { bg: inv.theme.bg, fg: inv.theme.fg, accent: inv.theme.accent, font: inv.theme.fontKey } : null,
+    names: String(inv.names || (inv.setup && inv.setup.names) || '').trim(),
+    theme: inv.theme ? { bg: inv.theme.bg, fg: inv.theme.fg, accent: inv.theme.accent, font: inv.theme.fontKey, fontKey: inv.theme.fontKey, paper: inv.theme.paper, ph: inv.theme.ph, btnFg: inv.theme.btnFg, layout: inv.theme.layout, italic: !!inv.theme.italic, radiusKey: inv.theme.radiusKey, bodyKey: inv.theme.bodyKey, starter: inv.theme.starter } : null,
+    coverPhoto: coverPhotoOf(inv),
     themeName: inv.themeBase ? inv.themeBase.baseName : (inv.theme && inv.theme.baseName) || '',
     personal: !!(inv.personal && inv.personal.enabled),
     ownerId: ownerOf(inv),
@@ -108,7 +120,7 @@ async function clientRules(existing, inv, acc) {
   if (acc.encerrado) throw httpError(403, 'Este convite foi encerrado e não pode mais ser alterado. As respostas continuam disponíveis.');
   const before = existing.eventDate || null, after = inv.eventDate || null;
   const past = before && Date.parse(before) < Date.now();
-  if (past && (inv.title !== existing.title || inv.coverTitle !== existing.coverTitle)) {
+  if (past && (inv.title !== existing.title || inv.coverTitle !== existing.coverTitle || (inv.names !== undefined && existing.names !== undefined && inv.names !== existing.names))) {
     throw httpError(403, 'Depois do evento, os nomes do convite não mudam mais.');
   }
   if (before === after) return;
