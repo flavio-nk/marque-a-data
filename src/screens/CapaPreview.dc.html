@@ -13,16 +13,16 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 100%; aspect-ratio: {{aspect}}; container-type: inline-size; font-family: {{bodyFont}}; color: {{fg}}">
+<div style="width: 100%; aspect-ratio: {{aspect}}; container-type: inline-size; font-family: {{bodyFont}}; color: {{fg}}; {{ts.vars}}">
   <div style="position: relative; width: 100%; height: 100%; overflow: hidden; background: {{bg}}; box-sizing: border-box">
 
     <sc-if value="{{isCentro}}" hint-placeholder-val="{{ true }}">
       <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; padding: 9cqw; box-sizing: border-box; text-align: center">
         <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><span data-capa-foto="1" style="width: 30cqw; aspect-ratio: 1; border-radius: 50%; flex: none; border: 0.6cqw solid {{accent}}; box-sizing: border-box; background-image: {{photoBg}}; background-size: cover; background-position: center;"></span></sc-if>
-        <span style="font-size: 3.4cqw; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}">{{kicker}}</span>
-        <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
+        <span style="font-size: calc(3.4cqw * var(--ki-k, 1)); letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+        <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
         <span style="width: 12cqw; height: 0.6cqw; background: {{accent}}"></span>
-        <span style="font-size: 4.2cqw; font-weight: 500">{{data}}</span>
+        <span style="font-size: calc(4.2cqw * var(--da-k, 1)); font-weight: 500; {{ts.da}}">{{data}}</span>
         <span style="margin-top: 3cqw; padding: 2.4cqw 5.5cqw; border-radius: {{btnRadius}}; background: {{accent}}; color: {{btnFg}}; font-size: 3.6cqw; font-weight: 700">Confirmar presença</span>
       </div>
     </sc-if>
@@ -33,9 +33,9 @@ body{margin:0}
           <svg width="18%" viewBox="0 0 24 24" fill="none" stroke="{{fg}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: {{iconShow}}; opacity: 0.5"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg>
         </div>
         <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4cqw; padding: 5cqw 8cqw; text-align: center">
-          <span style="font-size: 3.4cqw; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}">{{kicker}}</span>
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
-          <span style="font-size: 4.2cqw; font-weight: 500">{{data}}</span>
+          <span style="font-size: calc(3.4cqw * var(--ki-k, 1)); letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
+          <span style="font-size: calc(4.2cqw * var(--da-k, 1)); font-weight: 500; {{ts.da}}">{{data}}</span>
           <span style="margin-top: 1.5cqw; padding: 2.2cqw 5.5cqw; border-radius: {{btnRadius}}; background: {{accent}}; color: {{btnFg}}; font-size: 3.6cqw; font-weight: 700">Confirmar presença</span>
         </div>
       </div>
@@ -47,10 +47,10 @@ body{margin:0}
           <svg width="18%" viewBox="0 0 24 24" fill="none" stroke="{{fg}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: {{iconShow}}; opacity: 0.5"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg>
         </div>
         <div style="position: absolute; left: 5cqw; right: 5cqw; bottom: 5cqw; padding: 6cqw; border-radius: 3cqw; background: {{bg}}; display: flex; flex-direction: column; gap: 2cqw; text-align: left">
-          <span style="font-size: 3.4cqw; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}">{{kicker}}</span>
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
+          <span style="font-size: calc(3.4cqw * var(--ki-k, 1)); letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
           <span style="display: flex; align-items: center; justify-content: space-between; gap: 3cqw; margin-top: 1cqw">
-            <span style="font-size: 4cqw; font-weight: 500">{{data}}</span>
+            <span style="font-size: calc(4cqw * var(--da-k, 1)); font-weight: 500; {{ts.da}}">{{data}}</span>
             <span style="padding: 2cqw 4.5cqw; border-radius: {{btnRadius}}; background: {{accent}}; color: {{btnFg}}; font-size: 3.4cqw; font-weight: 700">Confirmar</span>
           </span>
         </div>
@@ -61,9 +61,9 @@ body{margin:0}
       <div style="position: absolute; inset: 5cqw; border: 1.6cqw double {{accent}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; padding: 7cqw; box-sizing: border-box; text-align: center">
         <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><span data-capa-foto="1" style="width: 30cqw; aspect-ratio: 1; border-radius: 50%; flex: none; border: 0.6cqw solid {{accent}}; box-sizing: border-box; background-image: {{photoBg}}; background-size: cover; background-position: center;"></span></sc-if>
         <svg width="14cqw" viewBox="0 0 40 12" fill="none" stroke="{{accent}}" stroke-width="1.2" aria-hidden="true" style="width: 14cqw"><path d="M2 6h12M26 6h12M20 1l5 5-5 5-5-5z"></path></svg>
-        <span style="font-size: 3.4cqw; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}">{{kicker}}</span>
-        <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
-        <span style="font-size: 4.2cqw; font-weight: 500">{{data}}</span>
+        <span style="font-size: calc(3.4cqw * var(--ki-k, 1)); letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+        <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
+        <span style="font-size: calc(4.2cqw * var(--da-k, 1)); font-weight: 500; {{ts.da}}">{{data}}</span>
         <span style="margin-top: 2cqw; padding: 2.2cqw 5.5cqw; border-radius: {{btnRadius}}; border: 0.5cqw solid {{accent}}; color: {{fg}}; font-size: 3.6cqw; font-weight: 700">Confirmar presença</span>
       </div>
     </sc-if>
@@ -77,10 +77,10 @@ body{margin:0}
         <div style="position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, {{bg}} 70%, transparent) 0%, transparent 46%, transparent 78%, color-mix(in srgb, {{bg}} 55%, transparent) 100%)"></div>
         <div style="position: absolute; inset: 3.2cqw; border: 0.35cqw solid color-mix(in srgb, {{fg}} 82%, transparent)"></div>
         <div style="position: absolute; left: 0; right: 0; top: 9cqw; display: flex; flex-direction: column; align-items: center; gap: 2.2cqw; padding: 0 8cqw; text-align: center">
-          <span style="font-family: {{font}}; font-size: {{finaTitleSize}}; line-height: 1.05; font-weight: {{weight}}; font-style: {{fstyle}}; white-space: nowrap">{{kicker}}</span>
-          <span style="font-size: 4.6cqw; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500">{{titulo}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{finaTitleSize}} * var(--ki-k, 1)); line-height: 1.05; font-weight: {{weight}}; font-style: {{fstyle}}; white-space: nowrap; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-size: calc(4.6cqw * var(--ti-k, 1)); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; {{ts.ti}}">{{titulo}}</span>
           <svg viewBox="0 0 60 8" fill="none" stroke="{{fg}}" stroke-width="0.8" aria-hidden="true" style="width: 26cqw"><path d="M2 4h23M35 4h23"></path><path d="M30 1.2l2.8 2.8-2.8 2.8-2.8-2.8z" fill="{{fg}}"></path></svg>
-          <span style="font-size: 6cqw; letter-spacing: 0.14em; font-weight: 500">{{data}}</span>
+          <span style="font-size: calc(6cqw * var(--da-k, 1)); letter-spacing: 0.14em; font-weight: 500; {{ts.da}}">{{data}}</span>
         </div>
         <div style="position: absolute; left: 0; right: 0; bottom: 8cqw; display: flex; justify-content: center">
           <span style="padding: 2.2cqw 5.5cqw; border-radius: {{btnRadius}}; border: 0.35cqw solid {{fg}}; color: {{fg}}; font-size: 3.4cqw; font-weight: 600; letter-spacing: 0.08em">Confirmar presença</span>
@@ -91,13 +91,13 @@ body{margin:0}
     <sc-if value="{{isDividido}}" hint-placeholder-val="{{ false }}">
       <div style="position: absolute; inset: 0; display: flex">
         <div style="width: 34%; background: {{accent}}; color: {{btnFg}}; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8cqw; box-sizing: border-box">
-          <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 3.6cqw; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700">{{kicker}}</span>
+          <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: calc(3.6cqw * var(--ki-k, 1)); letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; {{ts.ki}}">{{kicker}}</span>
         </div>
         <div style="flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; padding: 7cqw; text-align: left">
           <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><span data-capa-foto="1" style="width: 30cqw; aspect-ratio: 1; border-radius: 50%; flex: none; border: 0.6cqw solid {{accent}}; box-sizing: border-box; background-image: {{photoBg}}; background-size: cover; background-position: center;"></span></sc-if>
-        <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
+        <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
           <span style="width: 10cqw; height: 0.6cqw; background: {{accent}}"></span>
-          <span style="font-size: 4.2cqw; font-weight: 500">{{data}}</span>
+          <span style="font-size: calc(4.2cqw * var(--da-k, 1)); font-weight: 500; {{ts.da}}">{{data}}</span>
           <span style="align-self: flex-start; margin-top: 2cqw; padding: 2.2cqw 4.5cqw; border-radius: {{btnRadius}}; background: {{accent}}; color: {{btnFg}}; font-size: 3.4cqw; font-weight: 700">Confirmar</span>
         </div>
       </div>
@@ -106,11 +106,11 @@ body{margin:0}
     <sc-if value="{{isEditorial}}" hint-placeholder-val="{{ false }}">
       <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 8cqw; box-sizing: border-box; text-align: left">
         <div style="display: flex; justify-content: space-between; gap: 3cqw; padding-bottom: 3cqw; border-bottom: 0.4cqw solid {{fg}}; font-size: 3.4cqw; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
-          <span>{{data}}</span><span style="color: {{accent}}">{{kicker}}</span>
+          <span style="font-size: calc(1em * var(--da-k, 1)); {{ts.da}}">{{data}}</span><span style="color: {{accent}}; font-size: calc(1em * var(--ki-k, 1)); {{ts.ki}}">{{kicker}}</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 4cqw">
           <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><span data-capa-foto="1" style="width: 30cqw; aspect-ratio: 1; border-radius: 50%; flex: none; border: 0.6cqw solid {{accent}}; box-sizing: border-box; background-image: {{photoBg}}; background-size: cover; background-position: center;"></span></sc-if>
-        <span style="font-family: {{font}}; font-size: {{bigTitleSize}}; line-height: 0.95; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
+        <span style="font-family: {{font}}; font-size: calc({{bigTitleSize}} * var(--ti-k, 1)); line-height: 0.95; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
           <span style="display: flex; align-items: center; gap: 3cqw">
             <span style="flex: 1 1 auto; height: 0.4cqw; background: {{accent}}"></span>
             <span style="padding: 2.2cqw 4.5cqw; border-radius: {{btnRadius}}; background: {{accent}}; color: {{btnFg}}; font-size: 3.4cqw; font-weight: 700">Confirmar</span>
@@ -125,9 +125,9 @@ body{margin:0}
           <svg width="26%" viewBox="0 0 24 24" fill="none" stroke="{{fg}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: {{iconShow}}; opacity: 0.5"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg>
         </div>
         <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2cqw; padding: 3cqw 8cqw">
-          <span style="font-size: 3.4cqw; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}">{{kicker}}</span>
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
-          <span style="font-size: 4.2cqw; font-weight: 500">{{data}}</span>
+          <span style="font-size: calc(3.4cqw * var(--ki-k, 1)); letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
+          <span style="font-size: calc(4.2cqw * var(--da-k, 1)); font-weight: 500; {{ts.da}}">{{data}}</span>
         </div>
       </div>
     </sc-if>
@@ -140,8 +140,8 @@ body{margin:0}
           </div>
         </div>
         <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqw; padding: 3cqw 8cqw">
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
-          <span style="font-size: 4.2cqw; font-weight: 600; color: {{accent}}">{{data}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
+          <span style="font-size: calc(4.2cqw * var(--da-k, 1)); font-weight: 600; color: {{accent}}; {{ts.da}}">{{data}}</span>
         </div>
       </div>
     </sc-if>
@@ -153,11 +153,11 @@ body{margin:0}
         <div style="position: absolute; left: 0; right: 0; top: 40%; display: flex; justify-content: center"><svg width="20%" viewBox="0 0 24 24" fill="none" stroke="{{fg}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: {{iconShow}}; opacity: 0.45"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg></div>
         <div style="position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, {{bg}} 55%, transparent) 0%, transparent 34%, transparent 56%, color-mix(in srgb, {{bg}} 88%, transparent) 100%)"></div>
         <div style="position: absolute; left: 6cqw; right: 6cqw; top: 5cqw; display: flex; flex-direction: column; gap: 1.5cqw; text-align: left">
-          <span style="display: flex; justify-content: space-between; font-size: 2.8cqw; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700"><span>{{kicker}}</span><span>Edição especial</span></span>
-          <span style="font-family: {{font}}; font-size: {{bigTitleSize}}; line-height: 0.9; font-weight: {{weight}}; font-style: {{fstyle}}; text-transform: uppercase; letter-spacing: -0.01em">{{titulo}}</span>
+          <span style="display: flex; justify-content: space-between; font-size: 2.8cqw; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700"><span style="font-size: calc(1em * var(--ki-k, 1)); {{ts.ki}}">{{kicker}}</span><span>Edição especial</span></span>
+          <span style="font-family: {{font}}; font-size: calc({{bigTitleSize}} * var(--ti-k, 1)); line-height: 0.9; font-weight: {{weight}}; font-style: {{fstyle}}; text-transform: uppercase; letter-spacing: -0.01em; {{ts.ti}}">{{titulo}}</span>
         </div>
         <div style="position: absolute; left: 6cqw; right: 6cqw; bottom: 6cqw; display: flex; align-items: flex-end; justify-content: space-between; gap: 3cqw">
-          <span style="display: flex; flex-direction: column; gap: 1cqw; text-align: left"><span style="width: 10cqw; height: 0.6cqw; background: {{accent}}"></span><span style="font-size: 4.4cqw; font-weight: 700">{{data}}</span></span>
+          <span style="display: flex; flex-direction: column; gap: 1cqw; text-align: left"><span style="width: 10cqw; height: 0.6cqw; background: {{accent}}"></span><span style="font-size: calc(4.4cqw * var(--da-k, 1)); font-weight: 700; {{ts.da}}">{{data}}</span></span>
           <span style="padding: 2cqw 4.5cqw; border-radius: {{btnRadius}}; background: {{accent}}; color: {{btnFg}}; font-size: 3.4cqw; font-weight: 700">Confirmar</span>
         </div>
       </div>
@@ -165,9 +165,9 @@ body{margin:0}
 
     <sc-if value="{{isMinimal}}" hint-placeholder-val="{{ false }}">
       <div style="position: absolute; inset: 0; padding: 9cqw 8cqw; box-sizing: border-box; display: flex; flex-direction: column; text-align: left">
-        <span style="display: flex; justify-content: space-between; padding-bottom: 2.4cqw; border-bottom: 0.3cqw solid color-mix(in srgb, {{fg}} 40%, transparent); font-size: 3cqw; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600"><span>{{kicker}}</span><span>{{data}}</span></span>
+        <span style="display: flex; justify-content: space-between; padding-bottom: 2.4cqw; border-bottom: 0.3cqw solid color-mix(in srgb, {{fg}} 40%, transparent); font-size: 3cqw; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600"><span style="font-size: calc(1em * var(--ki-k, 1)); {{ts.ki}}">{{kicker}}</span><span style="font-size: calc(1em * var(--da-k, 1)); {{ts.da}}">{{data}}</span></span>
         <span style="flex: 1 1 auto"></span>
-        <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; letter-spacing: 0.01em">{{titulo}}</span>
+        <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; letter-spacing: 0.01em; {{ts.ti}}">{{titulo}}</span>
         <span style="margin-top: 5cqw; display: flex; align-items: flex-end; justify-content: space-between; gap: 4cqw">
           <span style="width: 34cqw; aspect-ratio: 1 / 1; background: {{ph}}; background-image: {{photoBg}}; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center"><svg width="34%" viewBox="0 0 24 24" fill="none" stroke="{{fg}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: {{iconShow}}; opacity: 0.45"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg></span>
           <span style="font-size: 3.6cqw; font-weight: 700; border-bottom: 0.4cqw solid {{accent}}; padding-bottom: 0.6cqw">Confirmar presença →</span>
@@ -181,9 +181,9 @@ body{margin:0}
         <svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; right: -4cqw; bottom: -4cqw; width: 26cqw; transform: scaleX(-1); opacity: 0.8"><path d="M6 94C26 70 52 44 94 8" stroke="{{accent}}" stroke-width="1.6" fill="none"></path><g fill="{{accent}}"><path d="M24 74c-2-10 4-18 14-20-1 10-6 17-14 20Z"></path><path d="M24 74c10 2 16 10 14 20-9-3-14-10-14-20Z" opacity="0.75"></path><path d="M46 52c-2-10 4-18 14-20-1 10-6 17-14 20Z"></path><path d="M46 52c10 2 16 10 14 20-9-3-14-10-14-20Z" opacity="0.75"></path><path d="M68 30c-2-10 4-18 14-20-1 10-6 17-14 20Z"></path><path d="M68 30c10 2 16 10 14 20-9-3-14-10-14-20Z" opacity="0.75"></path></g></svg>
         <div style="width: 48%; aspect-ratio: 0.82; border-radius: 50%; background: {{ph}}; background-image: {{photoBg}}; background-size: cover; background-position: center; box-shadow: 0 0 0 1.4cqw {{bg}}, 0 0 0 1.8cqw {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="30%" viewBox="0 0 24 24" fill="none" stroke="{{fg}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: {{iconShow}}; opacity: 0.5"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg></div>
         <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqw; padding: 3cqw 10cqw">
-          <span style="font-size: 3.2cqw; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; color: {{accent}}">{{kicker}}</span>
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
-          <span style="font-size: 4cqw; font-weight: 500; letter-spacing: 0.1em">{{data}}</span>
+          <span style="font-size: calc(3.2cqw * var(--ki-k, 1)); letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
+          <span style="font-size: calc(4cqw * var(--da-k, 1)); font-weight: 500; letter-spacing: 0.1em; {{ts.da}}">{{data}}</span>
         </div>
       </div>
     </sc-if>
@@ -198,9 +198,9 @@ body{margin:0}
         <div style="position: absolute; inset: 14cqw 12cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; text-align: center">
           <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><span data-capa-foto="1" style="width: 30cqw; aspect-ratio: 1; border-radius: 50%; flex: none; border: 0.6cqw solid {{accent}}; box-sizing: border-box; background-image: {{photoBg}}; background-size: cover; background-position: center;"></span></sc-if>
         <svg viewBox="0 0 80 40" aria-hidden="true" style="display: {{iconShow}}; width: 26cqw" fill="none" stroke="{{accent}}" stroke-width="1"><path d="M40 38L6 4M40 38L18 2M40 38L30 1M40 38V0M40 38L50 1M40 38L62 2M40 38L74 4M10 38h60"></path></svg>
-          <span style="font-size: 3.2cqw; letter-spacing: 0.34em; text-transform: uppercase; font-weight: 600; color: {{accent}}">{{kicker}}</span>
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.05; font-weight: {{weight}}; font-style: {{fstyle}}; text-transform: uppercase; letter-spacing: 0.08em">{{titulo}}</span>
-          <span style="display: flex; align-items: center; gap: 2.4cqw; font-size: 4cqw; font-weight: 600; letter-spacing: 0.16em"><span style="width: 2cqw; height: 2cqw; background: {{accent}}; transform: rotate(45deg)"></span>{{data}}<span style="width: 2cqw; height: 2cqw; background: {{accent}}; transform: rotate(45deg)"></span></span>
+          <span style="font-size: calc(3.2cqw * var(--ki-k, 1)); letter-spacing: 0.34em; text-transform: uppercase; font-weight: 600; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.05; font-weight: {{weight}}; font-style: {{fstyle}}; text-transform: uppercase; letter-spacing: 0.08em; {{ts.ti}}">{{titulo}}</span>
+          <span style="display: flex; align-items: center; gap: 2.4cqw; font-size: calc(4cqw * var(--da-k, 1)); font-weight: 600; letter-spacing: 0.16em; {{ts.da}}"><span style="width: 2cqw; height: 2cqw; background: {{accent}}; transform: rotate(45deg)"></span>{{data}}<span style="width: 2cqw; height: 2cqw; background: {{accent}}; transform: rotate(45deg)"></span></span>
           <span style="margin-top: 2cqw; padding: 2cqw 5cqw; border: 0.4cqw solid {{accent}}; color: {{fg}}; font-size: 3.2cqw; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700">Confirmar</span>
         </div>
       </div>
@@ -213,9 +213,9 @@ body{margin:0}
         <div style="position: absolute; left: 5%; bottom: -25%; width: 75%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, {{accent}} 45%, {{fg}}); filter: blur(12cqw); opacity: 0.5"></div>
         <div style="position: absolute; left: 7cqw; right: 7cqw; top: 50%; transform: translateY(-50%); padding: 8cqw 6cqw; border-radius: 6cqw; background: color-mix(in srgb, {{fg}} 12%, transparent); border: 0.3cqw solid color-mix(in srgb, {{fg}} 30%, transparent); backdrop-filter: blur(3cqw); display: flex; flex-direction: column; align-items: center; gap: 2.6cqw; text-align: center; box-shadow: 0 4cqw 10cqw rgba(0, 0, 0, 0.18)">
           <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><span data-capa-foto="1" style="width: 30cqw; aspect-ratio: 1; border-radius: 50%; flex: none; border: 0.6cqw solid {{accent}}; box-sizing: border-box; background-image: {{photoBg}}; background-size: cover; background-position: center;"></span></sc-if>
-          <span style="font-size: 3.2cqw; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600">{{kicker}}</span>
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
-          <span style="font-size: 4.2cqw; font-weight: 500">{{data}}</span>
+          <span style="font-size: calc(3.2cqw * var(--ki-k, 1)); letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
+          <span style="font-size: calc(4.2cqw * var(--da-k, 1)); font-weight: 500; {{ts.da}}">{{data}}</span>
           <span style="margin-top: 1.5cqw; padding: 2.2cqw 5.5cqw; border-radius: {{btnRadius}}; background: {{fg}}; color: {{bg}}; font-size: 3.4cqw; font-weight: 700">Confirmar presença</span>
         </div>
       </div>
@@ -232,9 +232,9 @@ body{margin:0}
         <span style="position: absolute; left: 20%; top: 6cqw; width: 14cqw; height: 4cqw; background: color-mix(in srgb, {{accent}} 55%, transparent); transform: rotate(-12deg)"></span>
         <span style="position: absolute; right: 18%; top: 11cqw; width: 14cqw; height: 4cqw; background: color-mix(in srgb, {{accent}} 55%, transparent); transform: rotate(10deg)"></span>
         <div style="position: absolute; left: 0; right: 0; bottom: 9cqw; display: flex; flex-direction: column; align-items: center; gap: 2cqw; padding: 0 8cqw">
-          <span style="font-size: 3.2cqw; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: {{accent}}">{{kicker}}</span>
-          <span style="font-family: {{font}}; font-size: {{titleSize}}; line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}">{{titulo}}</span>
-          <span style="padding: 1cqw 3cqw; background: {{accent}}; color: {{btnFg}}; font-size: 4cqw; font-weight: 700; transform: rotate(-2deg)">{{data}}</span>
+          <span style="font-size: calc(3.2cqw * var(--ki-k, 1)); letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: {{accent}}; {{ts.ki}}">{{kicker}}</span>
+          <span style="font-family: {{font}}; font-size: calc({{titleSize}} * var(--ti-k, 1)); line-height: 1.02; font-weight: {{weight}}; font-style: {{fstyle}}; {{ts.ti}}">{{titulo}}</span>
+          <span style="padding: 1cqw 3cqw; background: {{accent}}; color: {{btnFg}}; font-size: calc(4cqw * var(--da-k, 1)); font-weight: 700; transform: rotate(-2deg); {{ts.da}}">{{data}}</span>
         </div>
       </div>
     </sc-if>
@@ -242,7 +242,7 @@ body{margin:0}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["centro","foto-topo","foto-fundo","moldura","fina","dividido","editorial","arco","polaroid","revista","minimal","botanico","deco","aurora","colagem"],"default":"arco"},"bg":{"editor":null},"fg":{"editor":null},"accent":{"editor":null},"ph":{"editor":null},"btnFg":{"editor":null},"font":{"editor":null},"bodyFont":{"editor":null},"weight":{"editor":null},"fstyle":{"editor":null},"kicker":{"editor":null},"titulo":{"editor":null},"data":{"editor":null},"btnRadius":{"editor":null},"titleScale":{"editor":null},"aspect":{"editor":null},"photo":{"editor":null},"$preview":{"width":300,"height":375}}'>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["centro","foto-topo","foto-fundo","moldura","fina","dividido","editorial","arco","polaroid","revista","minimal","botanico","deco","aurora","colagem"],"default":"arco"},"bg":{"editor":null},"fg":{"editor":null},"accent":{"editor":null},"ph":{"editor":null},"btnFg":{"editor":null},"font":{"editor":null},"bodyFont":{"editor":null},"weight":{"editor":null},"fstyle":{"editor":null},"kicker":{"editor":null},"titulo":{"editor":null},"data":{"editor":null},"btnRadius":{"editor":null},"titleScale":{"editor":null},"aspect":{"editor":null},"photo":{"editor":null},"tst":{"editor":null},"$preview":{"width":300,"height":375}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props;
@@ -251,6 +251,8 @@ class Component extends DCLogic {
     // foto enviada (capa do convite): ocupa o espaço de foto do layout; nos layouts só de letras, vira um retrato redondo
     const photo = /^(https?:|blob:|data:image\/|\/)/i.test(String(p.photo || '')) ? String(p.photo) : '';
     return {
+      // fonte e tamanho escolhidos para cada texto da abertura
+      ts: (() => { const t = (p.tst && typeof p.tst === 'object') ? p.tst : {}; const o = {}; ['vars', 'ti', 'ki', 'da', 'hd', 'hi', 'gr', 'in'].forEach((k) => { o[k] = typeof t[k] === 'string' ? t[k] : ''; }); return o; })(),
       hasPhoto: !!photo, photoBg: photo ? 'url("' + photo.replace(/["\\]/g, '') + '")' : 'none', iconShow: photo ? 'none' : 'block',
       isCentro: layout === 'centro',
       isFotoTopo: layout === 'foto-topo',

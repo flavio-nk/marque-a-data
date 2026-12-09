@@ -593,7 +593,7 @@ def t_dnd(pg, browser):
     fsz5 = pg.evaluate("getComputedStyle(document.querySelector('[data-canvas] [data-bid=\"c5\"] button')).fontSize")
     ok('Fonte: botão com 20 px', fsz5 == '20px', fsz5)
     pg.locator('[data-ovl="c1"]').click(); pg.wait_for_timeout(200)
-    ok('Fonte: bloco de foto não tem tamanho de fonte', count(pg, '#blk-fs') == 0)
+    ok('Fonte: bloco de foto ajusta a fonte e o tamanho da legenda', count(pg, '#blk-fs') == 1 and 'legenda' in pg.inner_text('label[for="blk-fs"]').lower() and count(pg, '#blk-font') == 1)
     pg.locator('[data-ovl="c5"]').click(); pg.wait_for_timeout(200)
     y0 = int(pg.input_value('#pos-y'))
     guides = drag(pg, '[data-ovl="c5"]', 0, 60, before_up=lambda: count(pg, '[data-testid="guide"]'))
@@ -1665,6 +1665,84 @@ def t_og(pg, browser):
     ok('Compartilhar: mostra como o link aparece no WhatsApp', count(pg, '[data-testid="share-preview"] img') == 1 and 'Casamento <script>x</script>' == pg.inner_text('[data-testid="share-preview-title"]') and count(pg, '[data-testid="share-preview-note"]') == 0, text(pg)[:300])
 
 
+def t_fontes(pg, browser):
+    """Fonte e tamanho de cada texto: blocos (editor), textos da abertura e nome do convidado."""
+    css = lambda page, sel, prop: page.evaluate("([s, p]) => { const e = document.querySelector(s); return e ? getComputedStyle(e)[p] : '' }", [sel, prop])
+    by_text = lambda page, t, prop: page.evaluate("([t, p]) => { const e = [...document.querySelectorAll('main span, span')].find(x => x.textContent.trim() === t && !x.querySelector('span')); return e ? getComputedStyle(e)[p] : '' }", [t, prop])
+    go(pg, 'Temas', 1300)
+    new_invite(pg, 'Jardim', wait=2000, day='2027-10-10')
+    wait_saved(pg)
+    fid = pg.url.split('#/Editor/')[1]
+    pg.locator('[data-ovl="c2"]').click(); pg.wait_for_timeout(200)
+    opts = pg.evaluate("[...document.querySelectorAll('#blk-font option')].map(o => o.value)")
+    ok('Fonte do bloco: escolha com fonte do tema + 16 fontes', len(opts) == 17 and opts[0] == '' and 'greatvibes' in opts, opts)
+    f0 = css(pg, '[data-canvas] [data-bid="c2"] h1', 'fontFamily')
+    pg.select_option('#blk-font', 'greatvibes'); pg.wait_for_timeout(300)
+    f1 = css(pg, '[data-canvas] [data-bid="c2"] h1', 'fontFamily')
+    ok('Fonte do bloco: título muda de fonte na prévia', 'Great Vibes' in f1 and f1 != f0, (f0, f1))
+    pg.fill('#blk-fs', '52'); pg.press('#blk-fs', 'Tab'); pg.wait_for_timeout(300)
+    ok('Fonte do bloco: tamanho continua ajustável junto', css(pg, '[data-canvas] [data-bid="c2"] h1', 'fontSize') == '52px')
+    pg.locator('[data-ovl="c3"]').click(); pg.wait_for_timeout(200)
+    ok('Fonte do bloco: outro bloco começa com a fonte do tema', pg.input_value('#blk-font') == '')
+    pg.select_option('#blk-font', 'cinzel'); pg.wait_for_timeout(300)
+    ok('Fonte do bloco: texto muda de fonte', 'Cinzel' in css(pg, '[data-canvas] [data-bid="c3"] p', 'fontFamily'))
+    pg.locator('[data-ovl="c5"]').click(); pg.wait_for_timeout(200)
+    pg.select_option('#blk-font', 'caveat'); pg.wait_for_timeout(300)
+    ok('Fonte do bloco: botão muda de fonte', 'Caveat' in css(pg, '[data-canvas] [data-bid="c5"] button', 'fontFamily'))
+    pg.locator('[data-ovl="c4"]').click(); pg.wait_for_timeout(200)
+    has_cd = count(pg, '#blk-font') == 1
+    pg.select_option('#blk-font', 'unbounded'); pg.wait_for_timeout(300)
+    nums = pg.evaluate("() => [...document.querySelectorAll('[data-canvas] [data-bid=\"c4\"] *')].filter(e => /^\\d+$/.test(e.textContent.trim()) && !e.children.length).map(e => getComputedStyle(e).fontFamily)")
+    ok('Fonte do bloco: contagem regressiva usa a fonte escolhida', has_cd and nums and all('Unbounded' in n for n in nums), nums[:2])
+    pg.select_option('#blk-font', ''); pg.wait_for_timeout(300)
+    ok('Fonte do bloco: voltar à fonte do tema', pg.input_value('#blk-font') == '')
+    # textos da abertura
+    tab(pg, 'Abertura'); pg.wait_for_timeout(300)
+    ids = ['op-headline', 'op-kicker', 'op-title', 'op-subtitle', 'op-hint']
+    ok('Abertura: cada texto tem fonte e tamanho', all(count(pg, '#%s-font' % i) == 1 and count(pg, '#%s-size' % i) == 1 for i in ids))
+    pg.fill('#op-title', 'Festa da Lu'); pg.fill('#op-subtitle', 'Sábado'); pg.fill('#op-hint', 'Abrir já'); pg.wait_for_timeout(300)
+    s0 = by_text(pg, 'Festa da Lu', 'fontSize')
+    pg.select_option('#op-title-font', 'pinyon'); pg.fill('#op-title-size', '150'); pg.press('#op-title-size', 'Tab'); pg.wait_for_timeout(400)
+    s1 = by_text(pg, 'Festa da Lu', 'fontSize'); ff1 = by_text(pg, 'Festa da Lu', 'fontFamily')
+    ok('Abertura: título com fonte própria e 150%', 'Pinyon Script' in ff1 and abs(float(s1[:-2]) - 1.5 * float(s0[:-2])) < 0.6, (s0, s1, ff1))
+    pg.select_option('#op-subtitle-font', 'syne'); pg.fill('#op-subtitle-size', '80'); pg.press('#op-subtitle-size', 'Tab'); pg.wait_for_timeout(300)
+    ok('Abertura: linha abaixo do título com fonte própria', 'Syne' in by_text(pg, 'Sábado', 'fontFamily'))
+    pg.select_option('#op-hint-font', 'cinzel'); pg.wait_for_timeout(300)
+    hb = pg.evaluate("() => { const b = [...document.querySelectorAll('main button')].find(x => x.textContent.trim() === 'Abrir já'); return b ? getComputedStyle(b).fontFamily : '' }")
+    ok('Abertura: texto do botão de abrir com fonte própria', 'Cinzel' in hb, hb)
+    # nome do convidado (personalização): fonte e tamanho próprios
+    tab(pg, 'Evento'); pg.wait_for_timeout(200)
+    pg.check('#pers-on'); pg.wait_for_timeout(200)
+    ok('Personalização: nome do convidado tem fonte e tamanho', count(pg, '#pers-greeting-font') == 1 and count(pg, '#pers-greeting-size') == 1)
+    pg.select_option('#pers-greeting-font', 'greatvibes'); pg.wait_for_timeout(200)
+    tab(pg, 'Abertura'); pg.wait_for_timeout(400)
+    gn = by_text(pg, 'Família Exemplo', 'fontFamily')
+    ok('Personalização: nome do convidado na abertura com a fonte escolhida', 'Great Vibes' in gn, gn)
+    tab(pg, 'Evento'); pg.wait_for_timeout(200)
+    pg.uncheck('#pers-on'); pg.wait_for_timeout(200)
+    tab(pg, 'Abertura'); pg.wait_for_timeout(300)
+    pg.fill('#op-title-size', '999'); pg.press('#op-title-size', 'Tab'); pg.wait_for_timeout(300)
+    ok('Abertura: tamanho limitado a 250%', pg.input_value('#op-title-size') == '250', pg.input_value('#op-title-size'))
+    pg.fill('#op-title-size', '150'); pg.press('#op-title-size', 'Tab'); pg.wait_for_timeout(300)
+    wait_saved(pg)
+    pg.reload(); pg.wait_for_timeout(2000)
+    tab(pg, 'Abertura'); pg.wait_for_timeout(300)
+    ok('Abertura: fontes e tamanhos salvos', pg.input_value('#op-title-font') == 'pinyon' and pg.input_value('#op-title-size') == '150' and pg.input_value('#op-subtitle-font') == 'syne' and pg.input_value('#op-subtitle-size') == '80' and pg.input_value('#op-hint-font') == 'cinzel')
+    inv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", fid)
+    blk = {b['id']: b for b in inv['pages'][0]['blocks']}
+    ok('Salvo: fonte de cada bloco', blk['c2'].get('fontKey') == 'greatvibes' and blk['c3'].get('fontKey') == 'cinzel' and blk['c5'].get('fontKey') == 'caveat' and not blk['c4'].get('fontKey'), [blk[k].get('fontKey') for k in ['c2', 'c3', 'c4', 'c5']])
+    ok('Salvo: estilos da abertura', inv['opening'].get('styles', {}).get('title') == {'f': 'pinyon', 's': 150}, inv['opening'].get('styles'))
+    publish(pg)
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}); g = ctx.new_page()
+    g.goto(BASE + '#/c/' + fid); g.wait_for_timeout(1800)
+    ok('Convidado: abertura com a fonte escolhida no título', 'Pinyon Script' in by_text(g, 'Festa da Lu', 'fontFamily'))
+    g.click('[aria-label="Toque para abrir o convite"]'); g.wait_for_timeout(2800)
+    gf = css(g, '[data-bid="c2"] h1', 'fontFamily'); gs = css(g, '[data-bid="c2"] h1', 'fontSize')
+    ok('Convidado: título com a fonte e o tamanho escolhidos', 'Great Vibes' in gf and gs == '52px', (gf, gs))
+    ok('Convidado: texto com a fonte escolhida', 'Cinzel' in css(g, '[data-bid="c3"] p', 'fontFamily'))
+    ctx.close()
+
+
 def t_confra(pg, browser):
     """Confraternização (tipo e temas novos), criação pela plataforma com personalizações e capa com foto em todos os layouts."""
     import json as _j
@@ -1685,10 +1763,15 @@ def t_confra(pg, browser):
     pg.click('[data-testid="pd-continuar"]'); pg.wait_for_timeout(600)
     ok('Capa: todos os 15 desenhos mostram a foto enviada', pg.evaluate("() => [...document.querySelectorAll('[data-layout]')].every(b => b.innerHTML.includes('/api/upload'))"))
     pg.click('[data-layout="deco"]'); pg.click('[data-anim="confete"]'); pg.fill('#pd-kicker', 'Confra 2027'); pg.wait_for_timeout(300)
+    pg.select_option('#pd-kicker-font', 'pinyon'); pg.fill('#pd-kicker-size', '120'); pg.press('#pd-kicker-size', 'Tab'); pg.wait_for_timeout(300)
+    kf = pg.evaluate("() => { const e = [...document.querySelectorAll('[data-layout=\"deco\"] span')].find(x => x.textContent.trim() === 'Confra 2027'); return e ? getComputedStyle(e).fontFamily : '' }")
+    ok('Criação: chamada com fonte própria na miniatura da capa', 'Pinyon Script' in kf, kf)
     pg.click('[data-testid="pd-continuar"]'); pg.wait_for_timeout(500)
     pg.click('[data-palette="Festa"]'); pg.click('[data-font="unbounded"]'); pg.wait_for_timeout(300)
     pg.click('[data-testid="pd-continuar"]'); pg.wait_for_timeout(500)
     pg.fill('#pd-tx-capa-c5', 'Bora!'); pg.wait_for_timeout(300)
+    ok('Criação: cada texto da página tem fonte e tamanho', count(pg, '#pd-tx-capa-c5-font') == 1 and count(pg, '#pd-tx-capa-c5-size') == 1)
+    pg.select_option('#pd-tx-capa-c5-font', 'caveat'); pg.fill('#pd-tx-capa-c5-size', '19'); pg.press('#pd-tx-capa-c5-size', 'Tab'); pg.wait_for_timeout(400)
     pv = pg.evaluate('window.__ciPrevia')
     pg.click('[data-testid="pd-continuar"]'); pg.wait_for_timeout(400)
     pg.click('[data-testid="pd-criar"]'); pg.wait_for_timeout(2200)
@@ -1698,6 +1781,8 @@ def t_confra(pg, browser):
     t = inv['theme']
     ok('Criação: convite nasce com as personalizações', inv['title'] == 'Fim de ano da Acme' and inv['kicker'] == 'Confra 2027' and t['baseName'] == 'Happy hour' and t['layout'] == 'deco' and t['anim'] == 'confete' and t['bg'] == '#C2361F' and t['fontKey'] == 'unbounded'
        and inv['pages'][0]['blocks'][-1]['text'] == 'Bora!' and inv['setup']['kind'] == 'confraternizacao', [inv['title'], inv['kicker'], t.get('layout'), t.get('anim'), t.get('bg')])
+    lb = inv['pages'][0]['blocks'][-1]
+    ok('Criação: fonte e tamanho escolhidos chegam ao convite', lb.get('fontKey') == 'caveat' and lb.get('fontSize') == 19 and inv['opening'].get('styles', {}).get('kicker') == {'f': 'pinyon', 's': 120}, [lb.get('fontKey'), lb.get('fontSize'), inv['opening'].get('styles')])
     ok('Criação: igual à prévia (tema, abertura, música e textos)', all(_j.dumps(inv[k], sort_keys=True) == _j.dumps(pv[k], sort_keys=True) for k in ['theme', 'kicker', 'opening', 'music', 'title', 'eventDate']) and [b['text'] for p in inv['pages'] for b in p['blocks']] == [b['text'] for p in pv['pages'] for b in p['blocks']])
     ok('Criação: rascunho da criação limpo', pg.evaluate("localStorage.getItem('ci:criar')") in (None, 'null'))
     # abertura do convidado mostra a capa com a foto
@@ -2505,7 +2590,7 @@ def main():
       for name, fn, arg in [('login', t_login, pg), ('criar', t_create, pg), ('editar', t_edit_persist, pg), ('prévia', t_preview, pg),
                             ('rascunho', t_unpublished_guest, b), ('publicar', t_publish, pg), ('convidado', t_guest, b),
                             ('respostas', t_rsvps, pg), ('painel', t_dashboard, pg), ('desfazer', t_undo, pg),
-                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
+                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('fontes', lambda: t_fontes(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
           safe(name, fn, arg)
       b.close()
 

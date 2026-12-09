@@ -501,7 +501,7 @@ export const photo = {
 // ---------- Tamanho da fonte dos blocos ----------
 // O tamanho escolhido vale para o texto principal do bloco (em px); os demais
 // textos do bloco (rótulos, legendas) acompanham na mesma proporção.
-const FONT_BASE = { texto: 15, orientacoes: 14, botao: 15, mapa: 16, contagem: 30, rsvp: 15, programacao: 16, citacao: 22 };
+const FONT_BASE = { texto: 15, orientacoes: 14, botao: 15, mapa: 16, contagem: 30, rsvp: 15, programacao: 16, citacao: 22, foto: 13, video: 14 };
 const FONT_RANGE = { titulo: [16, 96], contagem: [14, 72] };
 export function fontBase(type, T) {
   if (type === 'titulo') return parseInt((T && T.titleSize) || '40', 10) || 40;
@@ -514,6 +514,35 @@ export function fontScale(block, T) {
   return fs / base;
 }
 export const fontRange = (type) => FONT_RANGE[type] || [9, 48];
+
+// ---------- Fonte própria de cada texto ----------
+// Blocos: fontKey (vazio = fonte do tema). Abertura: opening.styles[texto] = { f: fonte, s: tamanho em % }.
+export const fontOf = (key) => (key && FONTS[key] ? { family: FONTS[key][0], weight: FONTS[key][1] } : null);
+export const OPENING_TEXTS = [
+  ['headline', 'hd', 'Texto no topo'], ['kicker', 'ki', 'Chamada'], ['title', 'ti', 'Título'], ['subtitle', 'da', 'Linha abaixo do título'],
+  ['initials', 'in', 'Iniciais no selo'], ['hint', 'hi', 'Texto do botão de abrir'], ['greeting', 'gr', 'Nome do convidado']
+];
+export const OPENING_SIZE = [50, 250];
+export function openingSize(v) {
+  const n = Math.round(Number(v));
+  return isFinite(n) && n > 0 ? Math.max(OPENING_SIZE[0], Math.min(OPENING_SIZE[1], n)) : 100;
+}
+// estilos prontos para a abertura e a capa (Abertura/CapaPreview não recebem a api)
+export function openingTextStyles(styles) {
+  const st = styles && typeof styles === 'object' ? styles : {};
+  const out = { vars: '' };
+  const vars = [];
+  OPENING_TEXTS.forEach(([key, code]) => {
+    const x = st[key] || {};
+    const f = fontOf(x.f);
+    out[code] = f ? 'font-family: ' + f.family + '; font-weight: ' + f.weight + '; font-style: normal' : '';
+    const k = openingSize(x.s) / 100;
+    if (k !== 1) vars.push('--' + code + '-k: ' + k);
+    if (code === 'in' && f) { out.inFamily = f.family; out.inWeight = f.weight; }
+  });
+  out.vars = vars.join('; ');
+  return out;
+}
 
 // ---------- Cores do tema antes de o convite carregar ----------
 // O link do convidado leva as 3 cores principais (?t=fundo.texto.destaque) e o
@@ -645,6 +674,11 @@ export const api = {
   fontBase,
   fontScale,
   fontRange,
+  fontOf,
+  OPENING_TEXTS,
+  OPENING_SIZE,
+  openingSize,
+  openingTextStyles,
   async me() {
     config = await call('GET', '/api/auth?action=me');
     return config;

@@ -88,6 +88,33 @@ function customOf(c, themes) {
     }
     if (Object.keys(texts).length) out.texts = texts;
   }
+  // fonte e tamanho escolhidos para cada texto (blocos: px; abertura: %)
+  const font = (f) => (f && Object.prototype.hasOwnProperty.call(FONTS, f) ? f : '');
+  const size = (v, lo, hi) => { const n = Math.round(Number(v)); return isFinite(n) && n >= lo && n <= hi ? n : 0; };
+  if (c.textStyles && typeof c.textStyles === 'object') {
+    const ts = {};
+    for (const k of Object.keys(c.textStyles).slice(0, 80)) {
+      const v = c.textStyles[k];
+      if (!TEXT_KEY.test(k) || !v || typeof v !== 'object') continue;
+      const o = {};
+      if (font(v.f)) o.f = v.f;
+      if (size(v.s, 8, 120)) o.s = size(v.s, 8, 120);
+      if (Object.keys(o).length) ts[k] = o;
+    }
+    if (Object.keys(ts).length) out.textStyles = ts;
+  }
+  if (c.openStyles && typeof c.openStyles === 'object') {
+    const os = {};
+    for (const k of ['kicker', 'headline']) {
+      const v = c.openStyles[k];
+      if (!v || typeof v !== 'object') continue;
+      const o = {};
+      if (font(v.f)) o.f = v.f;
+      if (size(v.s, 50, 250) && size(v.s, 50, 250) !== 100) o.s = size(v.s, 50, 250);
+      if (Object.keys(o).length) os[k] = o;
+    }
+    if (Object.keys(os).length) out.openStyles = os;
+  }
   if (c.musicFile && typeof c.musicFile === 'object' && c.musicFile.url) {
     const url = String(c.musicFile.url);
     if (!OWN_MEDIA.test(url) || url.length > 400) throw httpError(400, 'Música inválida. Envie a música pelo formulário.');

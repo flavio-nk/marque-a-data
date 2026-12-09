@@ -249,7 +249,7 @@ textarea.pd-tx{min-height:52px}
           <sc-for list="{{layoutOpts}}" as="l" hint-placeholder-count="6">
             <button type="button" class="pd-pick" onClick="{{l.pick}}" aria-pressed="{{l.on}}" data-layout="{{l.key}}" aria-label="Capa {{l.label}}" style="padding: 6px; border: 2px solid {{l.ring}}; display: flex; flex-direction: column; gap: 6px">
               <span style="display: block; width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #EFEBE5">
-                <dc-import name="CapaPreview" layout="{{l.key}}" bg="{{cv.bg}}" fg="{{cv.fg}}" accent="{{cv.accent}}" ph="{{cv.ph}}" btn-fg="{{cv.btnFg}}" font="{{cv.font}}" body-font="{{cv.bodyFont}}" weight="{{cv.weight}}" fstyle="{{cv.fstyle}}" kicker="{{cv.kicker}}" titulo="{{cv.title}}" data="{{cv.date}}" btn-radius="{{cv.radius}}" title-scale="{{cv.ts}}" photo="{{cv.photo}}" aspect="4 / 5" hint-size="100%,150px"></dc-import>
+                <dc-import name="CapaPreview" layout="{{l.key}}" bg="{{cv.bg}}" fg="{{cv.fg}}" accent="{{cv.accent}}" ph="{{cv.ph}}" btn-fg="{{cv.btnFg}}" font="{{cv.font}}" body-font="{{cv.bodyFont}}" weight="{{cv.weight}}" fstyle="{{cv.fstyle}}" kicker="{{cv.kicker}}" titulo="{{cv.title}}" data="{{cv.date}}" btn-radius="{{cv.radius}}" title-scale="{{cv.ts}}" photo="{{cv.photo}}" tst="{{cv.tst}}" aspect="4 / 5" hint-size="100%,150px"></dc-import>
               </span>
               <span style="font-size: 13px; font-weight: 700; padding: 0 2px 2px">{{l.label}}</span>
             </button>
@@ -260,6 +260,14 @@ textarea.pd-tx{min-height:52px}
         <div>
           <label class="pd-lbl" for="pd-kicker">Chamada <span class="pd-opt">(acima do nome)</span></label>
           <input class="pd-in" id="pd-kicker" value="{{cu.kicker}}" onInput="{{onKicker}}" placeholder="{{kickerPh}}" maxlength="40">
+          <div class="pd-tsrow" style="display: flex; align-items: center; gap: 8px; margin-top: 8px">
+            <select class="pd-in" id="pd-kicker-font" value="{{ost.kicker.font}}" onChange="{{ost.kicker.onFont}}" aria-label="{{ost.kicker.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 8px 10px; font-size: 14px">
+              <option value="">Fonte do visual</option>
+              <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+            </select>
+            <input class="pd-in" id="pd-kicker-size" type="number" min="50" max="250" step="5" value="{{ost.kicker.size}}" onChange="{{ost.kicker.onSize}}" aria-label="{{ost.kicker.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
+            <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">%</span>
+          </div>
           <span class="pd-help">Em branco, usamos “{{kickerPh}}”.</span>
         </div>
         <div>
@@ -287,6 +295,14 @@ textarea.pd-tx{min-height:52px}
         <div>
           <label class="pd-lbl" for="pd-headline">Frase da abertura</label>
           <input class="pd-in" id="pd-headline" value="{{cu.headline}}" onInput="{{onHeadline}}" placeholder="Você recebeu um convite" maxlength="80">
+          <div class="pd-tsrow" style="display: flex; align-items: center; gap: 8px; margin-top: 8px">
+            <select class="pd-in" id="pd-headline-font" value="{{ost.headline.font}}" onChange="{{ost.headline.onFont}}" aria-label="{{ost.headline.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 8px 10px; font-size: 14px">
+              <option value="">Fonte do visual</option>
+              <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+            </select>
+            <input class="pd-in" id="pd-headline-size" type="number" min="50" max="250" step="5" value="{{ost.headline.size}}" onChange="{{ost.headline.onSize}}" aria-label="{{ost.headline.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
+            <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">%</span>
+          </div>
           <span class="pd-help">Aparece antes de o convite abrir.</span>
         </div>
         <div>
@@ -472,6 +488,14 @@ textarea.pd-tx{min-height:52px}
                   </sc-if>
                 </div>
                 <textarea class="pd-in pd-tx" id="{{b.id}}" data-page="{{pg.id}}" value="{{b.text}}" onInput="{{b.set}}" rows="{{b.rows}}" maxlength="600"></textarea>
+                <div class="pd-tsrow" style="display: flex; align-items: center; gap: 8px; margin-top: 8px">
+                  <select class="pd-in" id="{{b.id}}-font" value="{{b.st.font}}" onChange="{{b.st.onFont}}" aria-label="{{b.st.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 8px 10px; font-size: 14px">
+                    <option value="">Fonte do visual</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="pd-in" id="{{b.id}}-size" type="number" min="{{b.st.min}}" max="{{b.st.max}}" step="1" value="{{b.st.size}}" onChange="{{b.st.onSize}}" aria-label="{{b.st.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">px</span>
+                </div>
                 <sc-if value="{{b.hasHelp}}" hint-placeholder-val="{{ false }}"><span class="pd-help">{{b.help}}</span></sc-if>
               </div>
             </sc-for>
@@ -670,7 +694,7 @@ class Component extends DCLogic {
       picks,
       palette: saved.palette || null,
       photos: Object.assign({ main: null, venue: null, gallery: [] }, saved.photos || {}),
-      custom: Object.assign({ byTheme: {}, kicker: '', headline: '', texts: {}, musicFile: null }, saved.custom || {}),
+      custom: Object.assign({ byTheme: {}, kicker: '', headline: '', texts: {}, textStyles: {}, openStyles: {}, musicFile: null }, saved.custom || {}),
       musicAsk: false, musicErr: '',
       customThemes: [],
       showAll: false, uploading: 0, upPct: 0, phError: '', error: '', busy: false, done: null, signup: false,
@@ -752,6 +776,26 @@ class Component extends DCLogic {
     const texts = {};
     Object.keys(cu.texts || {}).slice(0, 80).forEach((k) => { texts[k] = String(cu.texts[k] == null ? '' : cu.texts[k]).replace(/\r\n/g, '\n').slice(0, 600); });
     if (Object.keys(texts).length) out.texts = texts;
+    const font = (f) => (f && api.fontOf(f) ? f : '');
+    const size = (v, lo, hi) => { const n = Math.round(Number(v)); return isFinite(n) && n >= lo && n <= hi ? n : 0; };
+    const ts = {};
+    Object.keys(cu.textStyles || {}).slice(0, 80).forEach((k) => {
+      const v = cu.textStyles[k] || {};
+      const o = {};
+      if (font(v.f)) o.f = v.f;
+      if (size(v.s, 8, 120)) o.s = size(v.s, 8, 120);
+      if (Object.keys(o).length) ts[k] = o;
+    });
+    if (Object.keys(ts).length) out.textStyles = ts;
+    const os = {};
+    ['kicker', 'headline'].forEach((k) => {
+      const v = (cu.openStyles || {})[k] || {};
+      const o = {};
+      if (font(v.f)) o.f = v.f;
+      if (size(v.s, 50, 250) && size(v.s, 50, 250) !== 100) o.s = size(v.s, 50, 250);
+      if (Object.keys(o).length) os[k] = o;
+    });
+    if (Object.keys(os).length) out.openStyles = os;
     if (cu.musicFile && cu.musicFile.url) out.musicFile = { url: cu.musicFile.url, name: str(cu.musicFile.name, 120) };
     return Object.keys(out).length ? out : null;
   }
@@ -1007,6 +1051,17 @@ class Component extends DCLogic {
   textPages(inv) {
     const labels = { titulo: 'Título', texto: 'Texto', botao: 'Botão', orientacoes: 'Orientações (uma por linha)', programacao: 'Programação (um horário por linha)', mapa: 'Nome do local', frase: 'Frase' };
     const texts = this.state.custom.texts || {};
+    const styles = this.state.custom.textStyles || {};
+    const T = api.themeTokens((inv && inv.theme) || {});
+    const setSt = (k, patch, pid) => {
+      const all = Object.assign({}, this.state.custom.textStyles || {});
+      const cur = Object.assign({}, all[k] || {}, patch);
+      if (!cur.f) delete cur.f;
+      if (!cur.s) delete cur.s;
+      if (Object.keys(cur).length) all[k] = cur; else delete all[k];
+      this.setCustom({ textStyles: all });
+      this.look(pid);
+    };
     const types = api.montagem.STYLE.textTypes;
     return ((inv && inv.pages) || []).map((p) => ({
       id: p.id, name: p.name,
@@ -1017,6 +1072,18 @@ class Component extends DCLogic {
         return {
           id: 'pd-tx-' + p.id + '-' + b.id, label: labels[b.type] || 'Texto', text, rows: Math.min(6, Math.max(1, text.split('\n').length)),
           changed: Object.prototype.hasOwnProperty.call(texts, k), help, hasHelp: !!help,
+          st: ((x, base, rg) => ({
+            hasSize: !!base, font: x.f || '', size: String(x.s || base || 15), min: String(rg[0]), max: String(rg[1]),
+            fontAria: 'Fonte: ' + (labels[b.type] || 'Texto') + ' (' + p.name + ')',
+            sizeAria: 'Tamanho em px: ' + (labels[b.type] || 'Texto') + ' (' + p.name + ')',
+            onFont: (e) => setSt(k, { f: e.target.value || '' }, p.id),
+            onSize: (e) => {
+              const v = Math.round(Number(e.target.value));
+              if (!isFinite(v) || v <= 0) return;
+              const n = Math.max(rg[0], Math.min(rg[1], v));
+              setSt(k, { s: n }, p.id);
+            }
+          }))(styles[k] || {}, b.fontSize || api.fontBase(b.type, T), api.fontRange(b.type)),
           set: (e) => { const t = Object.assign({}, this.state.custom.texts || {}); t[k] = e.target.value; this.setCustom({ texts: t }); this.look(p.id); },
           restore: () => { const t = Object.assign({}, this.state.custom.texts || {}); delete t[k]; this.setCustom({ texts: t }); this.look(p.id); }
         };
@@ -1097,8 +1164,29 @@ class Component extends DCLogic {
       bg: T.bg, fg: T.fg, accent: T.accent, ph: T.ph, btnFg: T.btnFg, font: F[0], weight: F[1], fstyle: T.italic ? 'italic' : 'normal',
       bodyFont: api.BODY_FONTS[T.bodyKey] || api.BODY_FONTS.jakarta, kicker: (pvInv && pvInv.kicker) || K.kicker || 'Convite',
       title: String(f.names || '').trim() || 'Título do evento', date: dots, radius: rad[T.radiusKey] || '999px', ts: T.titleScale || 1,
-      photo: ph.main ? ph.main.url : '', fx: T.fx || 'nenhum'
+      photo: ph.main ? ph.main.url : '', fx: T.fx || 'nenhum',
+      tst: api.openingTextStyles(cu.openStyles)
     };
+    // fonte e tamanho (%) da chamada e da frase da abertura
+    const ost = {};
+    [['kicker', 'Chamada'], ['headline', 'Frase da abertura']].forEach(([k, label]) => {
+      const x = (cu.openStyles || {})[k] || {};
+      const setO = (patch) => {
+        const all = Object.assign({}, this.state.custom.openStyles || {});
+        const c = Object.assign({}, all[k] || {}, patch);
+        if (!c.f) delete c.f;
+        if (!c.s || c.s === 100) delete c.s;
+        if (Object.keys(c).length) all[k] = c; else delete all[k];
+        this.setCustom({ openStyles: all });
+        if (k === 'kicker') this.look('capa');
+      };
+      ost[k] = {
+        font: x.f || '', size: String(api.openingSize(x.s)),
+        fontAria: 'Fonte: ' + label, sizeAria: 'Tamanho, em porcentagem: ' + label,
+        onFont: (e) => setO({ f: e.target.value || '' }),
+        onSize: (e) => { const v = Number(e.target.value); if (!isFinite(v) || v <= 0) return; setO({ s: api.openingSize(v) }); }
+      };
+    });
     const ring = (sel) => (sel ? '#5B3FD6' : '#E7E2DA');
     const layoutOpts = api.design.layouts.map((l) => ({ key: l.key, label: l.label, on: T.layout === l.key ? 'true' : 'false', ring: ring(T.layout === l.key), pick: () => { this.setStyle({ layout: l.key === baseTheme.layout ? null : l.key }); this.look('capa'); if (T.anim && T.anim !== 'nenhuma') replay(); } }));
     const animOpts = api.design.anims.map((a) => ({ key: a.key, label: a.label, desc: a.desc, icon: a.icon, on: T.anim === a.key ? 'true' : 'false', ring: ring(T.anim === a.key), pick: () => { this.setStyle({ anim: a.key === baseTheme.anim ? null : a.key }); if (a.key !== 'nenhuma') replay(); } }));
@@ -1182,7 +1270,8 @@ class Component extends DCLogic {
       canToggleAll: !!tl.cat, toggleAllLabel: st.showAll ? 'Ver só os de ' + (K.label || '').toLowerCase() : 'Ver todos os visuais',
       toggleAll: () => this.setState({ showAll: !st.showAll }),
       showVersionPick: (step === 4 || step === 5) && editVersions.length > 1, editVersions,
-      cv, layoutOpts, animOpts, fxOpts: api.design.fx,
+      cv, ost, layoutOpts, animOpts, fxOpts: api.design.fx,
+      textFontOptions: api.design.fonts.map((x) => ({ key: x.key, label: x.label })),
       layoutHelp: 'É a capa que aparece na abertura, antes das páginas. ' + (cv.photo ? 'Cada desenho já mostra a sua foto principal.' : 'Envie a foto principal na etapa 3 para vê-la na capa.'),
       onKicker: (e) => { this.setCustom({ kicker: e.target.value }); this.look('capa'); },
       kickerPh: (this.themeObj(curTid || tid) || {}).openKicker || K.kicker || 'Convite',

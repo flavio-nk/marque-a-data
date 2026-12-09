@@ -141,7 +141,7 @@ body{margin:0}
                       <span aria-hidden="true" style="position: absolute; right: 10%; top: -8px; width: 58px; height: 20px; background: color-mix(in srgb, {{T.accent}} 45%, rgba(255, 255, 255, 0.55)); transform: rotate(7deg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12)"></span>
                     </sc-if>
                     <sc-if value="{{b.capOnFrame}}" hint-placeholder-val="{{ false }}">
-                      <span style="position: absolute; left: 10px; right: 10px; bottom: 8px; height: 30px; display: flex; align-items: center; justify-content: center; font-family: 'Caveat', cursive; font-size: calc(24px * var(--k, 1)); font-weight: 700; color: #2A2622; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.label}}</span>
+                      <span style="position: absolute; left: 10px; right: 10px; bottom: 8px; height: 30px; display: flex; align-items: center; justify-content: center; font-family: var(--ff, 'Caveat', cursive); font-size: calc(24px * var(--k, 1)); font-weight: 700; color: #2A2622; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.label}}</span>
                     </sc-if>
                   </div>
                   <sc-if value="{{b.capBelow}}" hint-placeholder-val="{{ false }}">
@@ -191,7 +191,7 @@ body{margin:0}
                   <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; text-align: left">
                     <sc-for list="{{b.prog}}" as="pr" hint-placeholder-count="3">
                       <li style="display: grid; grid-template-columns: 70px 22px minmax(0, 1fr); column-gap: 6px; min-height: 58px">
-                        <span style="padding-top: 1px; text-align: right; font-family: {{T.font}}; font-size: calc(19px * var(--k, 1)); font-weight: {{T.weight}}; color: {{T.accent}}; line-height: 1.2">{{pr.time}}</span>
+                        <span style="padding-top: 1px; text-align: right; font-family: var(--ff, {{T.font}}); font-size: calc(19px * var(--k, 1)); font-weight: var(--fw, {{T.weight}}); color: {{T.accent}}; line-height: 1.2">{{pr.time}}</span>
                         <span aria-hidden="true" style="position: relative; display: block">
                           <span style="position: absolute; left: 50%; top: 7px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: {{T.bg}}; border: 2px solid {{T.accent}}; box-sizing: border-box; z-index: 1"></span>
                           <span style="position: absolute; left: 50%; top: 18px; bottom: {{pr.lineBottom}}; width: 1.5px; margin-left: -0.75px; background: {{T.line}}"></span>
@@ -207,8 +207,8 @@ body{margin:0}
 
                 <sc-if value="{{b.isCitacao}}" hint-placeholder-val="{{ false }}">
                   <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-                    <span aria-hidden="true" style="font-family: {{T.font}}; font-size: calc(72px * var(--k, 1)); line-height: 0.6; height: calc(34px * var(--k, 1)); color: {{T.accent}}">“</span>
-                    <blockquote style="margin: 0; font-family: {{T.font}}; font-size: calc(22px * var(--k, 1)); line-height: 1.35; font-style: italic; font-weight: {{T.weight}}; white-space: pre-line">{{b.text}}</blockquote>
+                    <span aria-hidden="true" style="font-family: var(--ff, {{T.font}}); font-size: calc(72px * var(--k, 1)); line-height: 0.6; height: calc(34px * var(--k, 1)); color: {{T.accent}}">“</span>
+                    <blockquote style="margin: 0; font-family: var(--ff, {{T.font}}); font-size: calc(22px * var(--k, 1)); line-height: 1.35; font-style: italic; font-weight: var(--fw, {{T.weight}}); white-space: pre-line">{{b.text}}</blockquote>
                     <sc-if value="{{b.hasAuthor}}" hint-placeholder-val="{{ false }}">
                       <figcaption style="display: flex; align-items: center; gap: 10px; font-size: calc(12px * var(--k, 1)); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; opacity: 0.85"><span style="width: 18px; height: 1.5px; background: {{T.accent}}"></span>{{b.label}}<span style="width: 18px; height: 1.5px; background: {{T.accent}}"></span></figcaption>
                     </sc-if>
@@ -231,7 +231,7 @@ body{margin:0}
                 </sc-if>
 
                 <sc-if value="{{b.isTitulo}}" hint-placeholder-val="{{ false }}">
-                  <h1 style="margin: 0; font-family: {{T.font}}; font-size: calc({{T.titleSize}} * var(--k, 1)); line-height: 1.05; font-weight: {{T.weight}}; font-style: {{T.fstyle}}; text-transform: {{T.titleCase}}; letter-spacing: {{T.titleTrack}}">{{b.text}}</h1>
+                  <h1 style="margin: 0; font-family: var(--ff, {{T.font}}); font-size: calc({{T.titleSize}} * var(--k, 1)); line-height: 1.05; font-weight: var(--fw, {{T.weight}}); font-style: var(--fst, {{T.fstyle}}); text-transform: {{T.titleCase}}; letter-spacing: {{T.titleTrack}}">{{b.text}}</h1>
                 </sc-if>
                 <sc-if value="{{b.isTexto}}" hint-placeholder-val="{{ false }}">
                   <p style="margin: 0; font-size: calc(15px * var(--k, 1)); line-height: 1.55; opacity: 0.9; white-space: pre-line">{{b.text}}</p>
@@ -257,7 +257,7 @@ body{margin:0}
                     </div>
                   </sc-if>
                   <sc-if value="{{b.cdDone}}" hint-placeholder-val="{{ false }}">
-                    <p style="margin: 0; font-family: {{T.font}}; font-size: calc(28px * var(--k, 1)); font-weight: {{T.weight}}">{{b.endText}}</p>
+                    <p style="margin: 0; font-family: var(--ff, {{T.font}}); font-size: calc(28px * var(--k, 1)); font-weight: var(--fw, {{T.weight}})">{{b.endText}}</p>
                   </sc-if>
                 </sc-if>
 
@@ -322,7 +322,7 @@ body{margin:0}
                         <span style="width: 56px; height: 56px; border-radius: 50%; background: {{T.accent}}; color: {{T.btnFg}}; display: flex; align-items: center; justify-content: center">
                           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
                         </span>
-                        <strong style="font-family: {{T.font}}; font-size: calc(26px * var(--k, 1)); font-weight: {{T.weight}}">{{b.r.doneTitle}}</strong>
+                        <strong style="font-family: var(--ff, {{T.font}}); font-size: calc(26px * var(--k, 1)); font-weight: var(--fw, {{T.weight}})">{{b.r.doneTitle}}</strong>
                         <span style="font-size: calc(14px * var(--k, 1)); opacity: 0.9">{{b.r.doneText}}</span>
                         <sc-if value="{{b.r.canCalendar}}" hint-placeholder-val="{{ false }}">
                           <button onClick="{{addToCalendar}}" style="min-height: 44px; padding: 0 20px; border-radius: {{T.radius}}; border: 0; background: {{T.accent}}; color: {{T.btnFg}}; font-weight: 700; font-size: calc(14px * var(--k, 1)); font-family: inherit; cursor: pointer">Adicionar à agenda</button>
@@ -359,7 +359,7 @@ body{margin:0}
                             <sc-for list="{{b.r.rows}}" as="pr" hint-placeholder-count="2">
                               <div data-person="{{pr.idx}}" role="group" aria-label="{{pr.aria}}" style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid {{T.line}}; background: {{T.surface}}">
                                 <sc-if value="{{pr.fixed}}" hint-placeholder-val="{{ true }}">
-                                  <span style="font-family: {{T.font}}; font-size: calc(20px * var(--k, 1)); font-weight: {{T.weight}}; font-style: {{T.fstyle}}; line-height: 1.15">{{pr.name}}</span>
+                                  <span style="font-family: var(--ff, {{T.font}}); font-size: calc(20px * var(--k, 1)); font-weight: var(--fw, {{T.weight}}); font-style: var(--fst, {{T.fstyle}}); line-height: 1.15">{{pr.name}}</span>
                                 </sc-if>
                                 <sc-if value="{{pr.editable}}" hint-placeholder-val="{{ false }}">
                                   <label for="{{pr.id}}" style="display: block; font-size: calc(12px * var(--k, 1)); opacity: 0.85">Nome e sobrenome</label>
@@ -393,7 +393,7 @@ body{margin:0}
                             <span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: calc(15px * var(--k, 1))">Acompanhantes</strong><span style="font-size: calc(12px * var(--k, 1)); opacity: 0.8">{{b.r.maxLabel}}</span></span>
                             <span style="display: flex; align-items: center; gap: 10px">
                               <button type="button" onClick="{{b.r.dec}}" aria-label="Menos um acompanhante" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid {{T.accent}}; background: transparent; color: {{T.fg}}; font-size: calc(20px * var(--k, 1)); cursor: pointer">−</button>
-                              <span aria-live="polite" style="min-width: 20px; text-align: center; font-family: {{T.font}}; font-size: calc(26px * var(--k, 1)); font-weight: 600">{{b.r.guests}}</span>
+                              <span aria-live="polite" style="min-width: 20px; text-align: center; font-family: var(--ff, {{T.font}}); font-size: calc(26px * var(--k, 1)); font-weight: 600">{{b.r.guests}}</span>
                               <button type="button" onClick="{{b.r.inc}}" aria-label="Mais um acompanhante" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{T.accent}}; color: {{T.btnFg}}; font-size: calc(20px * var(--k, 1)); cursor: pointer">+</button>
                             </span>
                           </div>
@@ -488,7 +488,7 @@ body{margin:0}
 
   <sc-if value="{{isClosed}}" hint-placeholder-val="{{ true }}">
     <div key="abertura" style="position: absolute; inset: 0; z-index: 5">
-      <dc-import name="Abertura" reveal="{{ true }}" photo="{{opening.photo}}" recipient="{{opening.recipient}}" headline="{{opening.headline}}" hint="{{opening.hint}}" trigger="{{opening.trigger}}" initials="{{opening.initials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{kicker}}" titulo="{{opening.title}}" data="{{opening.subtitle}}" btn-radius="{{T.radius}}" show-link="{{ false }}" music="{{noMusic}}" sound-choice="{{soundChoice}}" on-open="{{onOpen}}" on-opened="{{onOpened}}" hint-size="390px,844px"></dc-import>
+      <dc-import name="Abertura" reveal="{{ true }}" tst="{{opening.tst}}" photo="{{opening.photo}}" recipient="{{opening.recipient}}" headline="{{opening.headline}}" hint="{{opening.hint}}" trigger="{{opening.trigger}}" initials="{{opening.initials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{kicker}}" titulo="{{opening.title}}" data="{{opening.subtitle}}" btn-radius="{{T.radius}}" show-link="{{ false }}" music="{{noMusic}}" sound-choice="{{soundChoice}}" on-open="{{onOpen}}" on-opened="{{onOpened}}" hint-size="390px,844px"></dc-import>
     </div>
   </sc-if>
   <sc-if value="{{ribbon}}" hint-placeholder-val="{{ false }}">
@@ -957,14 +957,14 @@ class Component extends DCLogic {
     const k = (px) => 'calc(' + px + 'px * var(--k, 1))';
     const parts = [[cd.d, 'dias'], [cd.h, 'horas'], [cd.m, 'min'], [cd.s, 'seg']];
     const S = {
-      cartoes: { wrap: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center', box: 'padding: 10px 0 8px; border-radius: 12px; border: 1px solid ' + T.line + '; background: ' + T.surface + '; display: flex; flex-direction: column; gap: 2px', num: 'font-family: ' + T.font + '; font-size: ' + k(30) + '; line-height: 1; font-weight: 600', lab: 'font-size: ' + k(11) + '; opacity: 0.8' },
-      minimal: { wrap: 'display: flex; align-items: flex-start; justify-content: center; gap: 2px; text-align: center', box: 'display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 58px', num: 'font-family: ' + T.font + '; font-size: ' + k(42) + '; line-height: 1; font-weight: ' + T.weight, lab: 'font-size: ' + k(10) + '; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; opacity: 0.75' },
-      circulos: { wrap: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center', box: 'aspect-ratio: 1; border-radius: 50%; border: 1.5px solid ' + T.accent + '; box-shadow: inset 0 0 0 4px color-mix(in srgb, ' + T.accent + ' 14%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px', num: 'font-family: ' + T.font + '; font-size: ' + k(26) + '; line-height: 1; font-weight: 600', lab: 'font-size: ' + k(10) + '; opacity: 0.8' },
-      flip: { wrap: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center', box: 'position: relative; padding: 12px 0 8px; border-radius: 10px; background: ' + T.fg + '; color: ' + T.bg + '; background-image: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.08) 49%, rgba(0,0,0,0.28) 49.5%, rgba(0,0,0,0) 51%, rgba(0,0,0,0.06) 100%); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px', num: 'font-family: ' + T.font + '; font-size: ' + k(32) + '; line-height: 1; font-weight: 700', lab: 'font-size: ' + k(10) + '; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7' }
+      cartoes: { wrap: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center', box: 'padding: 10px 0 8px; border-radius: 12px; border: 1px solid ' + T.line + '; background: ' + T.surface + '; display: flex; flex-direction: column; gap: 2px', num: 'font-family: var(--ff, ' + T.font + '); font-size: ' + k(30) + '; line-height: 1; font-weight: 600', lab: 'font-size: ' + k(11) + '; opacity: 0.8' },
+      minimal: { wrap: 'display: flex; align-items: flex-start; justify-content: center; gap: 2px; text-align: center', box: 'display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 58px', num: 'font-family: var(--ff, ' + T.font + '); font-size: ' + k(42) + '; line-height: 1; font-weight: ' + T.weight, lab: 'font-size: ' + k(10) + '; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; opacity: 0.75' },
+      circulos: { wrap: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center', box: 'aspect-ratio: 1; border-radius: 50%; border: 1.5px solid ' + T.accent + '; box-shadow: inset 0 0 0 4px color-mix(in srgb, ' + T.accent + ' 14%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px', num: 'font-family: var(--ff, ' + T.font + '); font-size: ' + k(26) + '; line-height: 1; font-weight: 600', lab: 'font-size: ' + k(10) + '; opacity: 0.8' },
+      flip: { wrap: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center', box: 'position: relative; padding: 12px 0 8px; border-radius: 10px; background: ' + T.fg + '; color: ' + T.bg + '; background-image: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.08) 49%, rgba(0,0,0,0.28) 49.5%, rgba(0,0,0,0) 51%, rgba(0,0,0,0.06) 100%); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px', num: 'font-family: var(--ff, ' + T.font + '); font-size: ' + k(32) + '; line-height: 1; font-weight: 700', lab: 'font-size: ' + k(10) + '; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7' }
     }[style];
     const items = [];
     parts.forEach((p, i) => {
-      if (i && style === 'minimal') items.push({ isSep: true, isNum: false, sep: 'font-family: ' + T.font + '; font-size: ' + k(36) + '; line-height: 1.05; color: ' + T.accent + '; opacity: 0.7; padding: 0 2px' });
+      if (i && style === 'minimal') items.push({ isSep: true, isNum: false, sep: 'font-family: var(--ff, ' + T.font + '); font-size: ' + k(36) + '; line-height: 1.05; color: ' + T.accent + '; opacity: 0.7; padding: 0 2px' });
       items.push({ isNum: true, isSep: false, v: p[0], l: p[1], box: S.box, num: S.num, lab: S.lab });
     });
     return { cdStyle: style, cdWrap: S.wrap, cdItems: items };
@@ -1052,7 +1052,9 @@ class Component extends DCLogic {
         id: x.id,
         animClass: !edit && x.anim && x.anim !== 'nenhuma' ? 'a-' + x.anim : '',
         wrap: (free && x.pos ? 'position: absolute; left: ' + Math.round(x.pos.x) + 'px; top: ' + Math.round(x.pos.y) + 'px; width: ' + Math.max(40, Math.round(x.pos.w)) + 'px; ' : '') +
-          '--k: ' + api.fontScale(x, T) + '; animation-delay: ' + (i * 0.08).toFixed(2) + 's',
+          '--k: ' + api.fontScale(x, T) + '; animation-delay: ' + (i * 0.08).toFixed(2) + 's' +
+          // fonte própria do bloco (vazio = fonte do tema)
+          ((f) => (f ? '; font-family: ' + f.family + '; --ff: ' + f.family + '; --fw: ' + f.weight + '; --fst: normal' : ''))(api.fontOf(x.fontKey)),
         text: this.nm(x.text), label: this.nm(x.label), url: x.url || '', address: x.address || '',
         mediaUrl: url, hasMedia: !!url, noMedia: !url,
         ratio: x.type === 'foto' ? String(api.photo.ratio(x.edit, T.layout, x.shape)) : '',
@@ -1325,7 +1327,8 @@ class Component extends DCLogic {
           hint: this.nm(o.hint || ''), trigger: o.trigger || 'toque', initials: o.initials || '',
           photo: o.photoUrl && /^(https?:|blob:|\/)/i.test(o.photoUrl) ? o.photoUrl : '',
           title: this.nm(o.title || inv.coverTitle || inv.title),
-          subtitle: this.nm(o.subtitle || api.fmt.dots(inv.eventDate))
+          subtitle: this.nm(o.subtitle || api.fmt.dots(inv.eventDate)),
+          tst: api.openingTextStyles(o.styles)
         };
       })(),
       blocks, nav, hasNav,

@@ -204,7 +204,7 @@ const MUSIC = ['valsa', 'caixinha', 'festa'];
 
 // Convite completo a partir de um pedido (já validado) e de um tema (formato salvo).
 // themeId: o visual (as personalizações de capa, cores, letras e abertura são por visual).
-// order.custom: { byTheme: { <visual>: { layout, fontKey, bodyKey, italic, anim, fx, colors } }, kicker, headline, texts, musicFile }
+// order.custom: { byTheme: { <visual>: { layout, fontKey, bodyKey, italic, anim, fx, colors } }, kicker, headline, texts, textStyles, openStyles, musicFile }
 export function fromOrder(order, theme, now, themeId) {
   const kind = KINDS[order.kind] ? order.kind : 'outro';
   const K = KINDS[kind];
@@ -226,19 +226,27 @@ export function fromOrder(order, theme, now, themeId) {
     coverTitle: names || 'Título do evento',
     status: 'rascunho',
     theme: th, themeBase: th, eventDate, setup,
-    opening: Object.assign({ headline: String(cu.headline || '').trim() || 'Você recebeu um convite', title: '', subtitle: '', hint: '', trigger: 'toque', initials: '' }, main && main.url ? { photoUrl: main.url } : {}),
+    opening: Object.assign({ headline: String(cu.headline || '').trim() || 'Você recebeu um convite', title: '', subtitle: '', hint: '', trigger: 'toque', initials: '' }, main && main.url ? { photoUrl: main.url } : {},
+      cu.openStyles && Object.keys(cu.openStyles).length ? { styles: cu.openStyles } : {}),
     music: cu.musicFile && cu.musicFile.url
       ? { kind: 'arquivo', preset: 'valsa', fileUrl: cu.musicFile.url, fileName: cu.musicFile.name || '', link: '', volume: 70, loop: true }
       : { kind: MUSIC.includes(order.music) ? 'biblioteca' : 'nenhuma', preset: MUSIC.includes(order.music) ? order.music : 'valsa', fileUrl: '', fileName: '', link: '', volume: 70, loop: true },
-    pages: applyTexts(pages({ setup, sample: names, starter: th.starter, eventDate }, { when: whenText(order.day, order.time), deadline: setup.rsvp ? deadlineOf(order.day, now) : null, dots: dotsOf(order.day) }), cu.texts)
+    pages: applyTexts(pages({ setup, sample: names, starter: th.starter, eventDate }, { when: whenText(order.day, order.time), deadline: setup.rsvp ? deadlineOf(order.day, now) : null, dots: dotsOf(order.day) }), cu.texts, cu.textStyles)
   };
 }
 
 // Textos reescritos na criação (chave página/bloco:tipo); os outros continuam automáticos
-export function applyTexts(list, texts) {
-  if (!texts) return list;
+// styles: fonte (f) e tamanho em px (s) escolhidos para cada texto, na mesma chave
+export function applyTexts(list, texts, styles) {
+  if (!texts && !styles) return list;
   return list.map((p) => Object.assign({}, p, { blocks: p.blocks.map((b) => {
     const k = textKey(p, b);
-    return Object.prototype.hasOwnProperty.call(texts, k) && STYLE.textTypes.indexOf(b.type) !== -1 ? Object.assign({}, b, { text: String(texts[k]) }) : b;
+    if (STYLE.textTypes.indexOf(b.type) === -1) return b;
+    let out = b;
+    if (texts && Object.prototype.hasOwnProperty.call(texts, k)) out = Object.assign({}, out, { text: String(texts[k]) });
+    const st = styles && styles[k];
+    if (st && st.f) out = Object.assign({}, out, { fontKey: st.f });
+    if (st && st.s) out = Object.assign({}, out, { fontSize: st.s });
+    return out;
   }) }));
 }

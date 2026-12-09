@@ -231,7 +231,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <sc-if value="{{isOpeningView}}" hint-placeholder-val="{{ false }}">
           <div style="width: 340px; height: 720px; overflow: hidden">
             <div style="width: 390px; height: 844px; transform: scale(0.8718); transform-origin: top left">
-              <dc-import name="Abertura" key="{{openingKey}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" initials="{{op.initials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
+              <dc-import name="Abertura" key="{{openingKey}}" tst="{{op.tst}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" initials="{{op.initials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
             </div>
           </div>
         </sc-if>
@@ -599,6 +599,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
               <sc-if value="{{fs.show}}" hint-placeholder-val="{{ true }}">
                 <div>
+                  <label class="lbl" for="blk-font">{{fs.fontLabel}}</label>
+                  <select class="fld" id="blk-font" value="{{fs.font}}" onChange="{{fs.onFont}}">
+                    <option value="">{{fs.themeFontLabel}}</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                </div>
+              </sc-if>
+              <sc-if value="{{fs.show}}" hint-placeholder-val="{{ true }}">
+                <div>
                   <label class="lbl" for="blk-fs">{{fs.label}} (px)</label>
                   <div style="display: flex; align-items: center; gap: 10px">
                     <input id="blk-fs-range" type="range" min="{{fs.min}}" max="{{fs.max}}" step="1" value="{{fs.value}}" onInput="{{fs.onInput}}" aria-label="{{fs.label}}" style="flex: 1 1 auto; min-width: 0; min-height: 36px; accent-color: #5B3FD6">
@@ -876,30 +885,96 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <div>
                 <label class="lbl" for="op-headline">Texto no topo</label>
                 <input class="fld" id="op-headline" value="{{op.headline}}" onChange="{{op.onHeadline}}" placeholder="Deixe vazio para não mostrar">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="op-headline-font" value="{{op.ts.headline.font}}" onChange="{{op.ts.headline.onFont}}" aria-label="{{op.ts.headline.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="op-headline-size" type="number" min="50" max="250" step="5" value="{{op.ts.headline.size}}" onChange="{{op.ts.headline.onSize}}" aria-label="{{op.ts.headline.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.headline.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.headline.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
               </div>
               <div>
                 <label class="lbl" for="op-kicker">Chamada (acima do título)</label>
                 <input class="fld" id="op-kicker" value="{{kicker}}" onChange="{{onKicker}}" placeholder="Ex.: Casamento">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="op-kicker-font" value="{{op.ts.kicker.font}}" onChange="{{op.ts.kicker.onFont}}" aria-label="{{op.ts.kicker.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="op-kicker-size" type="number" min="50" max="250" step="5" value="{{op.ts.kicker.size}}" onChange="{{op.ts.kicker.onSize}}" aria-label="{{op.ts.kicker.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.kicker.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.kicker.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
               </div>
               <div>
                 <label class="lbl" for="op-title">Título</label>
                 <input class="fld" id="op-title" value="{{op.title}}" onChange="{{op.onTitle}}" placeholder="{{op.titlePlaceholder}}">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="op-title-font" value="{{op.ts.title.font}}" onChange="{{op.ts.title.onFont}}" aria-label="{{op.ts.title.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="op-title-size" type="number" min="50" max="250" step="5" value="{{op.ts.title.size}}" onChange="{{op.ts.title.onSize}}" aria-label="{{op.ts.title.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.title.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.title.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
                 <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Vazio: usa o título da página Capa.</span>
               </div>
               <div>
                 <label class="lbl" for="op-subtitle">Linha abaixo do título</label>
                 <input class="fld" id="op-subtitle" value="{{op.subtitle}}" onChange="{{op.onSubtitle}}" placeholder="{{op.subtitlePlaceholder}}">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="op-subtitle-font" value="{{op.ts.subtitle.font}}" onChange="{{op.ts.subtitle.onFont}}" aria-label="{{op.ts.subtitle.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="op-subtitle-size" type="number" min="50" max="250" step="5" value="{{op.ts.subtitle.size}}" onChange="{{op.ts.subtitle.onSize}}" aria-label="{{op.ts.subtitle.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.subtitle.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.subtitle.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
                 <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Vazio: usa a data do evento (aba Evento).</span>
               </div>
               <sc-if value="{{op.usesInitials}}" hint-placeholder-val="{{ true }}">
                 <div>
                   <label class="lbl" for="op-initials">Iniciais no selo</label>
                   <input class="fld" id="op-initials" maxlength="5" value="{{op.initials}}" onChange="{{op.onInitials}}" placeholder="{{op.initialsPlaceholder}}">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="op-initials-font" value="{{op.ts.initials.font}}" onChange="{{op.ts.initials.onFont}}" aria-label="{{op.ts.initials.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="op-initials-size" type="number" min="50" max="250" step="5" value="{{op.ts.initials.size}}" onChange="{{op.ts.initials.onSize}}" aria-label="{{op.ts.initials.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.initials.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.initials.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
                 </div>
               </sc-if>
               <div>
                 <label class="lbl" for="op-hint">Texto do botão de abrir</label>
                 <input class="fld" id="op-hint" value="{{op.hint}}" onChange="{{op.onHint}}" placeholder="{{op.hintPlaceholder}}">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="op-hint-font" value="{{op.ts.hint.font}}" onChange="{{op.ts.hint.onFont}}" aria-label="{{op.ts.hint.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="op-hint-size" type="number" min="50" max="250" step="5" value="{{op.ts.hint.size}}" onChange="{{op.ts.hint.onSize}}" aria-label="{{op.ts.hint.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.hint.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.hint.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
               </div>
             </div>
           </sc-if>
@@ -1035,6 +1110,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <div>
                   <label class="lbl" for="pers-greeting">Nome do convidado na abertura</label>
                   <input class="fld" id="pers-greeting" value="{{pers.greeting}}" onChange="{{pers.onGreeting}}" placeholder="Convite para {nome}">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="pers-greeting-font" value="{{op.ts.greeting.font}}" onChange="{{op.ts.greeting.onFont}}" aria-label="{{op.ts.greeting.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="pers-greeting-size" type="number" min="50" max="250" step="5" value="{{op.ts.greeting.size}}" onChange="{{op.ts.greeting.onSize}}" aria-label="{{op.ts.greeting.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.greeting.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.greeting.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
                   <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Aparece no próprio convite fechado (no envelope, na cortina, na capa…), na fonte e nas cores do tema. {nome} vira o nome do convite; o texto antes dele aparece como um rótulo pequeno. Veja na aba Abertura.</span>
                 </div>
                 <p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #EFECFB; color: #2F1F8F; font-size: 13px">Dica: em qualquer texto do convite, escreva <strong>{nome}</strong> para mostrar o nome do convidado. Ex.: “Querida {nome}, contamos com você!”</p>
@@ -2888,7 +2974,11 @@ class Component extends DCLogic {
       const composite = ['botao', 'mapa', 'contagem', 'rsvp', 'orientacoes'].indexOf(s.type) !== -1;
       return {
         show: true, base: String(base), value: String(val), min: String(rg[0]), max: String(rg[1]),
-        label: s.type === 'contagem' ? 'Tamanho dos números' : 'Tamanho da fonte',
+        label: s.type === 'contagem' ? 'Tamanho dos números' : (s.type === 'foto' || s.type === 'video' ? 'Tamanho da legenda' : 'Tamanho da fonte'),
+        fontLabel: s.type === 'foto' || s.type === 'video' ? 'Fonte da legenda' : 'Fonte',
+        font: s.fontKey && api.fontOf(s.fontKey) ? s.fontKey : '',
+        themeFontLabel: 'Fonte do tema',
+        onFont: (e) => this.patchSel({ fontKey: e.target.value || null }),
         custom: !!s.fontSize && Math.round(s.fontSize) !== base,
         hint: composite ? 'Os outros textos do bloco acompanham na mesma proporção.' : 'Padrão do tema: ' + base + ' px.',
         onInput: (e) => {
@@ -3259,7 +3349,33 @@ class Component extends DCLogic {
         const pr = st.personal || {};
         const tpl = pr.greeting == null || pr.greeting === '' ? 'Para {nome}' : String(pr.greeting);
         const ti = tpl.search(/\{nome\}/i);
+        // fonte e tamanho de cada texto da abertura (vazio/100% = padrão do tema)
+        const stl = o.styles || {};
+        const setStyle = (k, patch) => {
+          const all = Object.assign({}, this.state.opening.styles || {});
+          const cur = Object.assign({}, all[k] || {}, patch);
+          if (!cur.f) delete cur.f;
+          if (!cur.s || cur.s === 100) delete cur.s;
+          if (Object.keys(cur).length) all[k] = cur; else delete all[k];
+          this.setState({ opening: Object.assign({}, this.state.opening, { styles: all }) });
+        };
+        const ts = {};
+        api.OPENING_TEXTS.forEach(([k, , label]) => {
+          const x = stl[k] || {};
+          ts[k] = {
+            font: x.f || '', size: String(api.openingSize(x.s)), custom: !!(x.f || (x.s && x.s !== 100)),
+            fontAria: 'Fonte: ' + label, sizeAria: 'Tamanho, em porcentagem: ' + label,
+            onFont: (e) => setStyle(k, { f: e.target.value || '' }),
+            onSize: (e) => {
+              const v = Number(e.target.value);
+              if (!isFinite(v) || v <= 0) return;
+              setStyle(k, { s: api.openingSize(v) });
+            },
+            reset: () => setStyle(k, { f: '', s: 100 })
+          };
+        });
         return {
+          ts, tst: api.openingTextStyles(stl),
           // com a personalização ligada, a prévia mostra um convidado de exemplo
           recipient: pr.enabled ? (ti === -1 ? { pre: tpl, name: 'Família Exemplo', post: '' } : { pre: tpl.slice(0, ti).trim(), name: 'Família Exemplo', post: tpl.slice(ti + 6).trim() }) : null,
           trigger: trig, headline: o.headline || '', headlineValue: o.headline || '',
@@ -3299,6 +3415,7 @@ class Component extends DCLogic {
       onFx: (e) => this.patchTheme({ fx: e.target.value }),
       onPageFx: (e) => this.patchTheme({ pageFx: e.target.value }),
       photoShapes: api.photo.shapes, photoFrames: api.photo.frames, photoMotions: api.photo.motions, photoFills: api.photo.fills,
+      textFontOptions: api.design.fonts.map((f) => ({ key: f.key, label: f.label })),
       blockAnims: api.design.blockAnims, fontOptions: api.design.fonts.map((f) => ({ key: f.key, label: f.label + ' (' + f.desc + ')' })),
       layoutOptions: api.design.layouts, fxOptions: api.design.fx, pageFxOptions: api.design.pageFx,
       animOptions: api.design.anims.map((a) => ({ key: a.key, label: a.key === 'nenhuma' ? 'Sem abertura (já abre o convite)' : a.label })),
