@@ -159,7 +159,7 @@ function App() {
 
   useEffect(() => {
     const t = route.name === 'Convite' ? 'Convite' : screenTitle(route.name);
-    document.title = t + ' · Convite Interativo';
+    document.title = t + ' · Marque a data';
   }, [route.name]);
 
   if (route.name === 'Convite') {

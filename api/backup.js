@@ -10,6 +10,8 @@ import { handler, query, readBody, send, httpError } from './_lib/http.js';
 import { requireAdmin } from './_lib/auth.js';
 import { hget, hset, hgetall, del, storageMode } from './_lib/store.js';
 import { uploadsMode, blobAuth } from './upload.js';
+// cópias feitas antes da troca de nome (Convite Interativo → Marque a data) continuam válidas
+const BACKUP_APPS = ['marque-a-data', 'convite-interativo'];
 
 const KEEP = 30;
 const PREFIX = 'backups/';
@@ -36,7 +38,7 @@ async function snapshot() {
   }
   const count = (k) => Object.keys(data[k] || {}).length;
   return {
-    app: 'convite-interativo', version: 1, createdAt: new Date().toISOString(),
+    app: 'marque-a-data', version: 1, createdAt: new Date().toISOString(),
     summary: {
       users: count('users'), invites: count('invites'), themes: count('themes'), pedidos: count('pedidos'),
       guests: Object.keys(data).filter((k) => k.startsWith('guests:')).reduce((s, k) => s + count(k), 0),
@@ -47,7 +49,7 @@ async function snapshot() {
 }
 
 function validBackup(b) {
-  if (!b || b.app !== 'convite-interativo' || !b.data || typeof b.data !== 'object') throw httpError(400, 'Este arquivo não é uma cópia de segurança dos convites.');
+  if (!b || !BACKUP_APPS.includes(b.app) || !b.data || typeof b.data !== 'object') throw httpError(400, 'Este arquivo não é uma cópia de segurança dos convites.');
   for (const k of Object.keys(b.data)) {
     if (!FIXED.includes(k) && !/^(rsvps|guests):[A-Za-z0-9_-]{1,64}$/.test(k)) throw httpError(400, 'Cópia de segurança com conteúdo inesperado.');
     if (!b.data[k] || typeof b.data[k] !== 'object' || Array.isArray(b.data[k])) throw httpError(400, 'Cópia de segurança corrompida.');

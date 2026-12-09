@@ -1,4 +1,4 @@
-# Convite Interativo
+# Marque a data
 
 Plataforma para criar, editar, publicar e excluir convites digitais interativos, com temas, abertura animada, música, mapa, contagem regressiva e confirmação de presença.
 
@@ -7,7 +7,7 @@ Plataforma para criar, editar, publicar e excluir convites digitais interativos,
 O site precisa de três coisas no painel do Vercel. Sem elas, ele abre, mas mostra um aviso pedindo a configuração.
 
 1. **Banco de dados** (guarda convites, temas e respostas)
-   Projeto › **Storage** › **Create Database** › **Upstash › Redis** (plano gratuito) › conecte ao projeto `convite-interativo`.
+   Projeto › **Storage** › **Create Database** › **Upstash › Redis** (plano gratuito) › conecte ao projeto `marque-a-data`.
    As variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` são criadas automaticamente.
 2. **Armazenamento de arquivos** (fotos, vídeos e músicas enviados)
    Projeto › **Storage** › **Create** › **Blob** › conecte ao projeto.
@@ -22,7 +22,7 @@ Depois, em **Deployments**, faça **Redeploy** do último deploy para as variáv
 O cliente cria a conta em `/criar`, monta o convite e vê a prévia de graça. Link, convites individuais e respostas só funcionam depois que o convite é **liberado** (pagamento confirmado pelo provedor ou liberação manual no painel **Vendas**).
 
 - **Abrir o cadastro e definir o preço:** painel **Vendas** (só administradores). Começa fechado.
-- **E-mails** (código de confirmação, recibo, nova senha): variáveis `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `Convite Interativo <nao-responda@seudominio.com.br>`). Sem elas, o cadastro funciona, mas o e-mail não é confirmado e a recuperação de senha volta a ser pelo link do administrador.
+- **E-mails** (código de confirmação, recibo, nova senha): variáveis `RESEND_API_KEY` e `EMAIL_FROM` (ex.: `Marque a data <nao-responda@seudominio.com.br>`). Sem elas, o cadastro funciona, mas o e-mail não é confirmado e a recuperação de senha volta a ser pelo link do administrador.
 - **Pagamento:** Mercado Pago, ainda não configurado. Enquanto isso, a tela de liberação avisa que o pagamento online não está disponível e o administrador libera em **Vendas**. Localmente há um provedor **simulado** para testes.
 - **Termos:** a página `#/Termos` é um rascunho com campos entre colchetes a preencher antes de abrir as vendas.
 

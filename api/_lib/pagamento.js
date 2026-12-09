@@ -40,7 +40,7 @@ const simulado = {
     const providerId = 'sim_' + crypto.randomBytes(8).toString('hex');
     await hset(SIM, providerId, { status: 'pending', amount: ch.amount, ref: ch.id, createdAt: new Date().toISOString() });
     // "copia e cola" de mentira, no formato de um Pix (o QR code é desenhado a partir dele)
-    const copiaCola = '00020126580014br.gov.bcb.pix0136' + providerId + '5204000053039865406' + (ch.amount / 100).toFixed(2) + '5802BR5925CONVITE INTERATIVO SIMUL6009SAO PAULO62070503***6304ABCD';
+    const copiaCola = '00020126580014br.gov.bcb.pix0136' + providerId + '5204000053039865406' + (ch.amount / 100).toFixed(2) + '5802BR5913MARQUE A DATA6009SAO PAULO62070503***6304ABCD';
     return { providerId, pix: { copiaCola } };
   },
   async status(providerId) {

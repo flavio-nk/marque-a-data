@@ -1,5 +1,5 @@
 // Envio de e-mails (código de confirmação, recuperação de senha, recibo).
-// Produção: serviço Resend, com as variáveis RESEND_API_KEY e EMAIL_FROM (ex.: "Convite Interativo <nao-responda@seudominio.com.br>").
+// Produção: serviço Resend, com as variáveis RESEND_API_KEY e EMAIL_FROM (ex.: "Marque a data <nao-responda@seudominio.com.br>").
 // Local (fora do Vercel) e sem as variáveis: o e-mail vai para .data/outbox.json e para o terminal.
 import fs from 'node:fs';
 import path from 'node:path';

@@ -34,7 +34,7 @@ async function sendCode(u) {
   await sendEmail({
     to: u.email,
     subject: 'Seu código de confirmação: ' + code,
-    text: 'Olá' + (u.name ? ', ' + String(u.name).split(/\s+/)[0] : '') + '!\n\nSeu código para confirmar o e-mail no Convite Interativo é:\n\n' + code +
+    text: 'Olá' + (u.name ? ', ' + String(u.name).split(/\s+/)[0] : '') + '!\n\nSeu código para confirmar o e-mail no Marque a data é:\n\n' + code +
       '\n\nEle vale por ' + CODE_MIN + ' minutos. Se você não criou uma conta, ignore este e-mail.'
   });
   return next;
@@ -194,7 +194,7 @@ export default handler(async (req, res) => {
       await sendEmail({
         to: u.email,
         subject: 'Criar uma senha nova',
-        text: 'Olá' + (u.name ? ', ' + String(u.name).split(/\s+/)[0] : '') + '!\n\nPara criar uma senha nova no Convite Interativo, abra o link abaixo:\n\n' + link +
+        text: 'Olá' + (u.name ? ', ' + String(u.name).split(/\s+/)[0] : '') + '!\n\nPara criar uma senha nova no Marque a data, abra o link abaixo:\n\n' + link +
           '\n\nO link vale por 2 horas e pode ser usado uma vez. Se você não pediu, ignore este e-mail: sua senha continua a mesma.'
       }).catch((e) => console.error(e));
     }

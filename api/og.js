@@ -19,7 +19,7 @@ import { blobAuth } from './upload.js';
 const W = 1200, H = 630;
 // muda quando o desenho da imagem muda (as imagens já guardadas pelos aplicativos são trocadas)
 const DESENHO = 'b1';
-const SITE = 'Convite Interativo';
+const SITE = 'Marque a data';
 const GENERIC_DESC = 'Toque para abrir o convite. É rápido e não precisa instalar nada.';
 const FONT_DIR = path.join(process.cwd(), 'api', '_lib', 'og-fonts');
 // fonte do título no convite → arquivo e peso (subconjunto latino)

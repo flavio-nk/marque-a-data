@@ -1166,7 +1166,7 @@ def t_backup(pg, browser):
     with pg.expect_download() as dl:
         pg.click('li[data-backup] a:has-text("Baixar")')
     data = _json.load(open(dl.value.path(), encoding='utf-8'))
-    ok('Backup: arquivo baixado com os dados', data.get('app') == 'convite-interativo' and len(data['data']['invites']) == before and data['summary']['users'] >= 1, data.get('summary'))
+    ok('Backup: arquivo baixado com os dados', data.get('app') == 'marque-a-data' and len(data['data']['invites']) == before and data['summary']['users'] >= 1, data.get('summary'))
     # muda os dados e restaura a cópia
     pg.evaluate(J, ['POST', '/api/invites', '{"title":"Criado depois da cópia"}'])
     pg.click('li[data-backup="%s"] button:has-text("Restaurar")' % name); pg.wait_for_timeout(200)
@@ -1655,11 +1655,11 @@ def t_og(pg, browser):
     rid = pg.evaluate("(b) => fetch('/api/invites', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(b)}).then(r => r.json()).then(d => d.id)", {'title': 'Segredo da Festa', 'coverTitle': 'Segredo', 'pages': pages, 'theme': {'bg': '#000000'}})
     _, _, html4 = pg.evaluate(J, ['/c/' + rid])
     m4 = pg.evaluate("(id) => fetch('/api/og?meta=' + id).then(r => r.json())", rid)
-    ok('Prévia do link: rascunho mostra só a prévia genérica', 'og:title" content="Convite Interativo"' in html4 and 'Segredo' not in html4 and m4['public'] is False, m4)
+    ok('Prévia do link: rascunho mostra só a prévia genérica', 'og:title" content="Marque a data"' in html4 and 'Segredo' not in html4 and m4['public'] is False, m4)
     gi = pg.evaluate("(u) => fetch(u).then(r => [r.status, r.headers.get('content-type')])", m4['image'])
     ok('Prévia do link: imagem genérica para o rascunho', gi == [200, 'image/jpeg'], gi)
     _, _, html5 = pg.evaluate(J, ['/c/nao-existe-xyz'])
-    ok('Prévia do link: link inexistente abre o site com a prévia genérica', 'og:title" content="Convite Interativo"' in html5 and '<div id="app"' in html5)
+    ok('Prévia do link: link inexistente abre o site com a prévia genérica', 'og:title" content="Marque a data"' in html5 and '<div id="app"' in html5)
     # aba Compartilhar mostra a prévia
     go(pg, 'Respostas/' + inv['id'] + '?aba=compartilhar', 1800)
     ok('Compartilhar: mostra como o link aparece no WhatsApp', count(pg, '[data-testid="share-preview"] img') == 1 and 'Casamento <script>x</script>' == pg.inner_text('[data-testid="share-preview-title"]') and count(pg, '[data-testid="share-preview-note"]') == 0, text(pg)[:300])

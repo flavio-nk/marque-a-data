@@ -327,7 +327,7 @@ class Component extends DCLogic {
           f.text().then((t) => {
             let b;
             try { b = JSON.parse(t); } catch (err) { this.say('Este arquivo não é uma cópia de segurança válida.'); return; }
-            if (!b || b.app !== 'convite-interativo') { this.say('Este arquivo não é uma cópia de segurança dos convites.'); return; }
+            if (!b || (b.app !== 'marque-a-data' && b.app !== 'convite-interativo')) { this.say('Este arquivo não é uma cópia de segurança dos convites.'); return; }
             this.setState({ restore: { backup: b, when: when(b.createdAt), summary: sum(b.summary), busy: false, error: '' } });
           });
         }

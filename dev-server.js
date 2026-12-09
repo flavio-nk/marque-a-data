@@ -31,4 +31,4 @@ http.createServer(async (req, res) => {
   if (!p.startsWith(DIST) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) p = path.join(DIST, 'index.html');
   res.setHeader('Content-Type', TYPES[path.extname(p)] || 'application/octet-stream');
   fs.createReadStream(p).pipe(res);
-}).listen(PORT, () => console.log('Convite Interativo em http://localhost:' + PORT + ' (senha local: convite)'));
+}).listen(PORT, () => console.log('Marque a data em http://localhost:' + PORT + ' (senha local: convite)'));
