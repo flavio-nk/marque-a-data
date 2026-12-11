@@ -129,13 +129,36 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   <div style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: stretch">
 
-    <aside aria-label="Páginas" data-testid="pages-panel" style="{{lay.leftStyle}}">
+    <sc-if value="{{rail.on}}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Convite inteiro" data-testid="rail" style="flex: none; width: 72px; background: #FFFFFF; border-right: 1px solid #E3E1EA; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 12px; box-sizing: border-box">
+        <sc-for list="{{rail.items}}" as="ri" hint-placeholder-count="3">
+          <button type="button" data-testid="{{ri.tid}}" onClick="{{ri.run}}" aria-pressed="{{ri.on}}" title="{{ri.title}}" style="position: relative; width: 64px; padding: 8px 0 7px; border: 0; border-radius: 12px; background: {{ri.bg}}; color: {{ri.fg}}; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.2; cursor: pointer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ri.icon}}"></path></svg>
+            {{ri.label}}
+            <span aria-hidden="true" style="{{ri.dot}}"></span>
+          </button>
+        </sc-for>
+      </nav>
+    </sc-if>
+    <aside aria-label="{{side.aria}}" data-testid="pages-panel" style="{{lay.leftStyle}}">
       <sc-if value="{{lay.narrow}}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
-          <strong style="font-size: 16px">Páginas do convite</strong>
+          <strong style="font-size: 16px">{{side.sheetTitle}}</strong>
           <button onClick="{{closeSheet}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: #17151F; color: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer">Pronto</button>
         </div>
       </sc-if>
+      <sc-if value="{{side.head}}" hint-placeholder-val="{{ false }}">
+        <div data-testid="side-head" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+          <div>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17151F">{{side.title}}</h2>
+            <p style="margin: 2px 0 0; font-size: 12px; color: #5E5A6B; line-height: 1.4">{{side.sub}}</p>
+          </div>
+          <button type="button" data-testid="side-close" onClick="{{side.close}}" aria-label="Fechar e voltar às páginas" title="Voltar às páginas" style="flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #3D3A4A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{side.pages}}" hint-placeholder-val="{{ true }}">
       <section>
         <h2 class="sec" style="margin-bottom: 10px">Páginas</h2>
         <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
@@ -170,9 +193,206 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </button>
         <p style="margin: 8px 0 0; font-size: 12px; color: #5E5A6B">Arraste uma página pela alça ⋮⋮ para mudar a ordem.</p>
       </section>
+      </sc-if>
+      <sc-if value="{{isLookPanel}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="border: 1px solid #E3E1EA; border-radius: 14px; overflow: hidden">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="display: flex; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; border: 1px solid #E3E1EA; flex: none">
+              <span style="flex: 2; background: {{T.bg}}"></span><span style="flex: 1; background: {{T.accent}}"></span>
+            </span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3">
+              <span style="font-size: 12px; color: #5E5A6B; font-weight: 600">Tema</span>
+              <strong style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{T.baseName}}</strong>
+            </span>
+            <sc-if value="{{T.modified}}" hint-placeholder-val="{{ false }}">
+              <span style="padding: 2px 10px; border-radius: 999px; background: #EFECFB; color: #3B26A8; font-size: 12px; font-weight: 700">Personalizado</span>
+            </sc-if>
+            <span style="margin-left: auto; display: inline-flex; gap: 6px; flex: none">
+              <button onClick="{{changeTheme}}" title="Trocar o tema base deste convite" style="min-height: 32px; padding: 0 10px; border: 1px solid #DCD9E6; border-radius: 999px; background: #FFFFFF; color: #17151F; font-size: 12px; font-weight: 600; cursor: pointer">Trocar tema base</button>
+            </span>
+          </div>
+
+          <section style="display: flex; flex-direction: column; gap: 10px">
+            <h2 class="sec">Paletas</h2>
+            <div role="group" aria-label="Paletas de cores" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{paletteSwatches}}" as="pl" hint-placeholder-count="24">
+                <button onClick="{{pl.apply}}" aria-label="Paleta {{pl.label}}" title="{{pl.label}}" style="height: 40px; padding: 0; border-radius: 8px; border: 2px solid {{pl.ring}}; overflow: hidden; cursor: pointer; display: flex; background: {{pl.bg}}">
+                  <span aria-hidden="true" style="flex: 2; background: {{pl.bg}}"></span><span aria-hidden="true" style="flex: 1; background: {{pl.accent}}"></span>
+                </button>
+              </sc-for>
+            </div>
+            <span style="font-size: 12px; color: #5E5A6B">{{paletteHint}}</span>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 10px">
+            <button type="button" data-testid="ap-cores" onClick="{{apCores.toggle}}" aria-expanded="{{apCores.attr}}" style="width: 100%; min-height: 40px; padding: 0; border: 0; background: transparent; color: #17151F; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+              <h2 class="sec" style="margin: 0">Ajustar cores</h2>
+              <span style="display: inline-flex; align-items: center; gap: 4px">
+                <sc-for list="{{colorFields}}" as="cd" hint-placeholder-count="6"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: {{cd.value}}; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15)"></span></sc-for>
+                <span aria-hidden="true" style="margin-left: 4px">{{apCores.arrow}}</span>
+              </span>
+            </button>
+            <sc-if value="{{apCores.open}}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{colorFields}}" as="c" hint-placeholder-count="6">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #E3E1EA; border-radius: 10px; min-width: 0">
+                  <input type="color" id="{{c.id}}" value="{{c.value}}" onChange="{{c.change}}" style="width: 36px; height: 36px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none">
+                  <label for="{{c.id}}" style="font-size: 13px; font-weight: 600; line-height: 1.25; cursor: pointer; min-width: 0">{{c.label}}</label>
+                </div>
+              </sc-for>
+            </div>
+            </sc-if>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 12px">
+            <h2 class="sec">Letras e estilo</h2>
+            <div>
+              <label class="lbl" for="th-font">Fonte dos títulos</label>
+              <select class="fld" id="th-font" value="{{T.fontKey}}" onChange="{{onFont}}">
+                <sc-for list="{{fontOptions}}" as="fo" hint-placeholder-count="16"><option value="{{fo.key}}">{{fo.label}}</option></sc-for>
+              </select>
+            </div>
+            <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input type="checkbox" checked="{{T.italic}}" onChange="{{toggleItalic}}" style="width: 18px; height: 18px; accent-color: #5B3FD6"> Títulos em itálico</label>
+            <div>
+              <label class="lbl" for="th-layout">Layout das páginas</label>
+              <select class="fld" id="th-layout" value="{{T.layout}}" onChange="{{onLayout}}">
+                <sc-for list="{{layoutOptions}}" as="lo" hint-placeholder-count="15"><option value="{{lo.key}}">{{lo.label}}</option></sc-for>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="th-radius">Formato dos botões</label>
+              <select class="fld" id="th-radius" value="{{T.radiusKey}}" onChange="{{onRadius}}">
+                <option value="pilula">Pílula</option>
+                <option value="arredondado">Arredondado</option>
+                <option value="reto">Reto</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="th-fx">Efeito animado de fundo</label>
+              <select class="fld" id="th-fx" value="{{T.fx}}" onChange="{{onFx}}">
+                <sc-for list="{{fxOptions}}" as="fx" hint-placeholder-count="8"><option value="{{fx.key}}">{{fx.label}}</option></sc-for>
+              </select>
+              <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Partículas leves passando atrás do conteúdo, em todas as páginas.</span>
+            </div>
+            <div>
+              <label class="lbl" for="th-pagefx">Transição entre páginas</label>
+              <select class="fld" id="th-pagefx" value="{{T.pageFx}}" onChange="{{onPageFx}}">
+                <sc-for list="{{pageFxOptions}}" as="px" hint-placeholder-count="5"><option value="{{px.key}}">{{px.label}}</option></sc-for>
+              </select>
+            </div>
+          </section>
+
+          
+
+          <section style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEECF3; padding-top: 16px">
+<sc-if value="{{canSaveTheme}}" hint-placeholder-val="{{ true }}">            <button onClick="{{saveAsTheme}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Salvar como novo tema</button></sc-if>
+            <button onClick="{{resetTheme}}" disabled="{{T.unmodified}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Restaurar tema {{T.baseName}}</button>
+          </section>
+        </div></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isEventPanel}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <label class="lbl" for="ev-names">{{evx.namesLabel}}</label>
+            <input class="fld" id="ev-names" value="{{evx.names}}" onChange="{{evx.onNames}}" placeholder="{{evx.namesPh}}">
+            <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Aparece primeiro, na abertura.</span>
+          </div>
+          <div>
+            <label class="lbl" for="ev-kicker">Chamada (ex.: Casamento, Aniversário)</label>
+            <input class="fld" id="ev-kicker" value="{{kicker}}" onChange="{{onKicker}}">
+          </div>
+          <fieldset style="margin: 0; padding: 14px; border: 1px solid #E3E1EA; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+            <legend style="padding: 0 6px; font-size: 14px; font-weight: 700">Quando é o evento?</legend>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
+              <div>
+                <label class="lbl" for="ev-day">Data</label>
+                <input class="fld" id="ev-day" type="date" value="{{ev.day}}" onInput="{{ev.onDay}}" onChange="{{ev.onDay}}">
+              </div>
+              <div>
+                <label class="lbl" for="ev-time">Horário</label>
+                <input class="fld" id="ev-time" type="time" step="300" value="{{ev.time}}" onInput="{{ev.onTime}}" onChange="{{ev.onTime}}">
+              </div>
+            </div>
+            <div>
+              <span id="ev-quick-l" style="display: block; font-size: 12px; font-weight: 600; color: #5E5A6B; margin-bottom: 6px">Horários comuns</span>
+              <div role="group" aria-labelledby="ev-quick-l" data-testid="ev-quick" style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{ev.quick}}" as="q" hint-placeholder-count="7">
+                  <button type="button" onClick="{{q.pick}}" aria-pressed="{{q.pressed}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{q.ring}}; background: {{q.bg}}; color: {{q.fg}}; font-weight: 600; font-size: 13px; cursor: pointer">{{q.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div role="status" data-testid="ev-summary" style="padding: 10px 12px; border-radius: 10px; background: {{ev.sumBg}}; color: {{ev.sumFg}}; font-size: 14px; line-height: 1.45">
+              <strong style="display: block">{{ev.sumTitle}}</strong>
+              <span style="font-size: 13px">{{ev.sumNote}}</span>
+            </div>
+            <sc-if value="{{ev.has}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{ev.clear}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #3D3A4A; font-weight: 600; font-size: 13px; cursor: pointer">Remover data</button>
+            </sc-if>
+          </fieldset>
+          <sc-if value="{{dl.has}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #E3E1EA; border-radius: 12px">
+              <label class="lbl" for="ev-deadline" style="margin: 0; font-size: 14px; font-weight: 700; color: #17151F">Prazo para responder</label>
+              <input class="fld" id="ev-deadline" type="date" value="{{dl.value}}" onChange="{{dl.onChange}}">
+              <span style="font-size: 12px; color: #5E5A6B">{{dl.note}}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{evx.hasMap}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #E3E1EA; border-radius: 12px">
+              <div>
+                <label class="lbl" for="ev-place">Local</label>
+                <input class="fld" id="ev-place" value="{{evx.place}}" onChange="{{evx.onPlace}}" placeholder="Nome do espaço, igreja, salão…">
+              </div>
+              <div>
+                <label class="lbl" for="ev-address">Endereço</label>
+                <input class="fld" id="ev-address" value="{{evx.address}}" onChange="{{evx.onAddress}}" placeholder="Rua, número, cidade">
+                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Mesmo local do bloco de mapa (com o botão de rota).</span>
+              </div>
+            </div>
+          </sc-if>
+          <p data-testid="ev-bound" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F5F4F8; font-size: 13px; color: #3D3A4A">{{evx.boundNote}}</p>
+
+          <section aria-labelledby="pers-title" style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #EEECF3; padding-top: 16px">
+            <h2 id="pers-title" class="sec" style="margin: 0">Por convidado</h2>
+            <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer">
+              <input id="pers-on" type="checkbox" checked="{{pers.enabled}}" onChange="{{pers.toggle}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #5B3FD6; flex: none">
+              <span><strong>Personalizar o convite para cada convidado</strong><br><span style="color: #5E5A6B; font-size: 13px">Cada convidado recebe um link com o nome dele e confirma até o número de pessoas que você definir.</span></span>
+            </label>
+            <sc-if value="{{pers.enabled}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <button onClick="{{pers.manage}}" style="min-height: 44px; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">{{pers.manageLabel}}</button>
+                <div>
+                  <label class="lbl" for="pers-greeting">Nome do convidado na abertura</label>
+                  <input class="fld" id="pers-greeting" value="{{pers.greeting}}" onChange="{{pers.onGreeting}}" placeholder="Convite para {nome}">
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+                  <select class="fld" id="pers-greeting-font" value="{{op.ts.greeting.font}}" onChange="{{op.ts.greeting.onFont}}" aria-label="{{op.ts.greeting.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
+                    <option value="">Fonte do tema</option>
+                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                  </select>
+                  <input class="fld" id="pers-greeting-size" type="number" min="50" max="250" step="5" value="{{op.ts.greeting.size}}" onChange="{{op.ts.greeting.onSize}}" aria-label="{{op.ts.greeting.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
+                  <sc-if value="{{op.ts.greeting.custom}}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{op.ts.greeting.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
+                  </sc-if>
+                </div>
+                  <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Aparece no convite fechado. {nome} vira o nome do convidado; o texto antes dele vira um rótulo pequeno.</span>
+                </div>
+                <p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #EFECFB; color: #2F1F8F; font-size: 13px">Dica: em qualquer texto do convite, escreva <strong>{nome}</strong> para mostrar o nome do convidado. Ex.: “Querida {nome}, contamos com você!”</p>
+                <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer">
+                  <input id="pers-generic" type="checkbox" checked="{{pers.generic}}" onChange="{{pers.toggleGeneric}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #5B3FD6; flex: none">
+                  <span>Aceitar respostas também pelo link geral<br><span style="color: #5E5A6B; font-size: 13px">Desmarcado, só quem tem um link individual consegue confirmar presença.</span></span>
+                </label>
+              </div>
+            </sc-if>
+          </section>
+        </div></sc-if>
     </aside>
 
-    <main data-main="1" style="position: relative; flex: 999 1 420px; min-width: 0; padding: {{lay.mainPad}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px">
+    <main data-main="1" style="position: relative; flex: 999 1 400px; min-width: 0; padding: {{lay.mainPad}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px">
       <sc-if value="{{isOpeningView}}" hint-placeholder-val="{{ false }}">
         <div role="status" style="width: 360px; max-width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #EFECFB; color: #2F1F8F; font-size: 13px; box-sizing: border-box">
           <span style="flex: 1">{{openingNote}}</span>
@@ -567,14 +787,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <button onClick="{{closeSheet}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: #17151F; color: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer">Pronto</button>
         </div>
       </sc-if>
-      <div role="tablist" aria-label="Painel" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #F1EFF6">
-        <button role="tab" onClick="{{panelBlock}}" aria-selected="{{blockSelected}}" style="min-height: 40px; border-radius: 9px; border: 0; background: {{blockTabBg}}; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Conteúdo</button>
-        <button role="tab" onClick="{{panelLook}}" aria-selected="{{lookSelected}}" style="min-height: 40px; border-radius: 9px; border: 0; background: {{lookTabBg}}; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px">
-          Aparência
-          <sc-if value="{{T.modified}}" hint-placeholder-val="{{ false }}"><span aria-label="personalizado" style="width: 8px; height: 8px; border-radius: 50%; background: #5B3FD6"></span></sc-if>
-        </button>
-        <button role="tab" onClick="{{panelEvent}}" aria-selected="{{eventSelected}}" style="min-height: 40px; border-radius: 9px; border: 0; background: {{eventTabBg}}; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Evento</button>
-      </div>
 
       <sc-if value="{{isBlockPanel}}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; flex-direction: column; gap: 20px">
@@ -1270,206 +1482,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </div>
       </sc-if>
 
-      <sc-if value="{{isLookPanel}}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; flex-direction: column; gap: 10px">
-          <div style="border: 1px solid #E3E1EA; border-radius: 14px; overflow: hidden">
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; align-items: center; gap: 12px">
-            <span aria-hidden="true" style="display: flex; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; border: 1px solid #E3E1EA; flex: none">
-              <span style="flex: 2; background: {{T.bg}}"></span><span style="flex: 1; background: {{T.accent}}"></span>
-            </span>
-            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3">
-              <span style="font-size: 12px; color: #5E5A6B; font-weight: 600">Tema</span>
-              <strong style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{T.baseName}}</strong>
-            </span>
-            <sc-if value="{{T.modified}}" hint-placeholder-val="{{ false }}">
-              <span style="padding: 2px 10px; border-radius: 999px; background: #EFECFB; color: #3B26A8; font-size: 12px; font-weight: 700">Personalizado</span>
-            </sc-if>
-            <span style="margin-left: auto; display: inline-flex; gap: 6px; flex: none">
-              <button onClick="{{changeTheme}}" title="Trocar o tema base deste convite" style="min-height: 32px; padding: 0 10px; border: 1px solid #DCD9E6; border-radius: 999px; background: #FFFFFF; color: #17151F; font-size: 12px; font-weight: 600; cursor: pointer">Trocar tema base</button>
-            </span>
-          </div>
-
-          <section style="display: flex; flex-direction: column; gap: 10px">
-            <h2 class="sec">Paletas</h2>
-            <div role="group" aria-label="Paletas de cores" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
-              <sc-for list="{{paletteSwatches}}" as="pl" hint-placeholder-count="24">
-                <button onClick="{{pl.apply}}" aria-label="Paleta {{pl.label}}" title="{{pl.label}}" style="height: 40px; padding: 0; border-radius: 8px; border: 2px solid {{pl.ring}}; overflow: hidden; cursor: pointer; display: flex; background: {{pl.bg}}">
-                  <span aria-hidden="true" style="flex: 2; background: {{pl.bg}}"></span><span aria-hidden="true" style="flex: 1; background: {{pl.accent}}"></span>
-                </button>
-              </sc-for>
-            </div>
-            <span style="font-size: 12px; color: #5E5A6B">{{paletteHint}}</span>
-          </section>
-
-          <section style="display: flex; flex-direction: column; gap: 10px">
-            <button type="button" data-testid="ap-cores" onClick="{{apCores.toggle}}" aria-expanded="{{apCores.attr}}" style="width: 100%; min-height: 40px; padding: 0; border: 0; background: transparent; color: #17151F; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
-              <h2 class="sec" style="margin: 0">Ajustar cores</h2>
-              <span style="display: inline-flex; align-items: center; gap: 4px">
-                <sc-for list="{{colorFields}}" as="cd" hint-placeholder-count="6"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: {{cd.value}}; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15)"></span></sc-for>
-                <span aria-hidden="true" style="margin-left: 4px">{{apCores.arrow}}</span>
-              </span>
-            </button>
-            <sc-if value="{{apCores.open}}" hint-placeholder-val="{{ false }}">
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-              <sc-for list="{{colorFields}}" as="c" hint-placeholder-count="6">
-                <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #E3E1EA; border-radius: 10px; min-width: 0">
-                  <input type="color" id="{{c.id}}" value="{{c.value}}" onChange="{{c.change}}" style="width: 36px; height: 36px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none">
-                  <label for="{{c.id}}" style="font-size: 13px; font-weight: 600; line-height: 1.25; cursor: pointer; min-width: 0">{{c.label}}</label>
-                </div>
-              </sc-for>
-            </div>
-            </sc-if>
-          </section>
-
-          <section style="display: flex; flex-direction: column; gap: 12px">
-            <h2 class="sec">Letras e estilo</h2>
-            <div>
-              <label class="lbl" for="th-font">Fonte dos títulos</label>
-              <select class="fld" id="th-font" value="{{T.fontKey}}" onChange="{{onFont}}">
-                <sc-for list="{{fontOptions}}" as="fo" hint-placeholder-count="16"><option value="{{fo.key}}">{{fo.label}}</option></sc-for>
-              </select>
-            </div>
-            <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input type="checkbox" checked="{{T.italic}}" onChange="{{toggleItalic}}" style="width: 18px; height: 18px; accent-color: #5B3FD6"> Títulos em itálico</label>
-            <div>
-              <label class="lbl" for="th-layout">Layout das páginas</label>
-              <select class="fld" id="th-layout" value="{{T.layout}}" onChange="{{onLayout}}">
-                <sc-for list="{{layoutOptions}}" as="lo" hint-placeholder-count="15"><option value="{{lo.key}}">{{lo.label}}</option></sc-for>
-              </select>
-            </div>
-            <div>
-              <label class="lbl" for="th-radius">Formato dos botões</label>
-              <select class="fld" id="th-radius" value="{{T.radiusKey}}" onChange="{{onRadius}}">
-                <option value="pilula">Pílula</option>
-                <option value="arredondado">Arredondado</option>
-                <option value="reto">Reto</option>
-              </select>
-            </div>
-            <div>
-              <label class="lbl" for="th-fx">Efeito animado de fundo</label>
-              <select class="fld" id="th-fx" value="{{T.fx}}" onChange="{{onFx}}">
-                <sc-for list="{{fxOptions}}" as="fx" hint-placeholder-count="8"><option value="{{fx.key}}">{{fx.label}}</option></sc-for>
-              </select>
-              <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Partículas leves passando atrás do conteúdo, em todas as páginas.</span>
-            </div>
-            <div>
-              <label class="lbl" for="th-pagefx">Transição entre páginas</label>
-              <select class="fld" id="th-pagefx" value="{{T.pageFx}}" onChange="{{onPageFx}}">
-                <sc-for list="{{pageFxOptions}}" as="px" hint-placeholder-count="5"><option value="{{px.key}}">{{px.label}}</option></sc-for>
-              </select>
-            </div>
-          </section>
-
-          
-
-          <section style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEECF3; padding-top: 16px">
-<sc-if value="{{canSaveTheme}}" hint-placeholder-val="{{ true }}">            <button onClick="{{saveAsTheme}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Salvar como novo tema</button></sc-if>
-            <button onClick="{{resetTheme}}" disabled="{{T.unmodified}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Restaurar tema {{T.baseName}}</button>
-          </section>
-        </div></div>
-          </div>
-        </div>
-      </sc-if>
-
-      <sc-if value="{{isEventPanel}}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; flex-direction: column; gap: 14px">
-          <div>
-            <h2 style="margin: 0; font-size: 17px; font-weight: 700">Dados do evento</h2>
-            <p style="margin: 4px 0 0; font-size: 13px; color: #5E5A6B">Abertura, capa, contagem, agenda e prévia do WhatsApp usam estes dados.</p>
-          </div>
-          <div>
-            <label class="lbl" for="ev-names">{{evx.namesLabel}}</label>
-            <input class="fld" id="ev-names" value="{{evx.names}}" onChange="{{evx.onNames}}" placeholder="{{evx.namesPh}}">
-            <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Aparece primeiro, na abertura.</span>
-          </div>
-          <div>
-            <label class="lbl" for="ev-kicker">Chamada (ex.: Casamento, Aniversário)</label>
-            <input class="fld" id="ev-kicker" value="{{kicker}}" onChange="{{onKicker}}">
-          </div>
-          <fieldset style="margin: 0; padding: 14px; border: 1px solid #E3E1EA; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
-            <legend style="padding: 0 6px; font-size: 14px; font-weight: 700">Quando é o evento?</legend>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
-              <div>
-                <label class="lbl" for="ev-day">Data</label>
-                <input class="fld" id="ev-day" type="date" value="{{ev.day}}" onInput="{{ev.onDay}}" onChange="{{ev.onDay}}">
-              </div>
-              <div>
-                <label class="lbl" for="ev-time">Horário</label>
-                <input class="fld" id="ev-time" type="time" step="300" value="{{ev.time}}" onInput="{{ev.onTime}}" onChange="{{ev.onTime}}">
-              </div>
-            </div>
-            <div>
-              <span id="ev-quick-l" style="display: block; font-size: 12px; font-weight: 600; color: #5E5A6B; margin-bottom: 6px">Horários comuns</span>
-              <div role="group" aria-labelledby="ev-quick-l" data-testid="ev-quick" style="display: flex; flex-wrap: wrap; gap: 6px">
-                <sc-for list="{{ev.quick}}" as="q" hint-placeholder-count="7">
-                  <button type="button" onClick="{{q.pick}}" aria-pressed="{{q.pressed}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{q.ring}}; background: {{q.bg}}; color: {{q.fg}}; font-weight: 600; font-size: 13px; cursor: pointer">{{q.label}}</button>
-                </sc-for>
-              </div>
-            </div>
-            <div role="status" data-testid="ev-summary" style="padding: 10px 12px; border-radius: 10px; background: {{ev.sumBg}}; color: {{ev.sumFg}}; font-size: 14px; line-height: 1.45">
-              <strong style="display: block">{{ev.sumTitle}}</strong>
-              <span style="font-size: 13px">{{ev.sumNote}}</span>
-            </div>
-            <sc-if value="{{ev.has}}" hint-placeholder-val="{{ false }}">
-              <button type="button" onClick="{{ev.clear}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #3D3A4A; font-weight: 600; font-size: 13px; cursor: pointer">Remover data</button>
-            </sc-if>
-          </fieldset>
-          <sc-if value="{{dl.has}}" hint-placeholder-val="{{ true }}">
-            <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #E3E1EA; border-radius: 12px">
-              <label class="lbl" for="ev-deadline" style="margin: 0; font-size: 14px; font-weight: 700; color: #17151F">Prazo para responder</label>
-              <input class="fld" id="ev-deadline" type="date" value="{{dl.value}}" onChange="{{dl.onChange}}">
-              <span style="font-size: 12px; color: #5E5A6B">{{dl.note}}</span>
-            </div>
-          </sc-if>
-          <sc-if value="{{evx.hasMap}}" hint-placeholder-val="{{ true }}">
-            <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #E3E1EA; border-radius: 12px">
-              <div>
-                <label class="lbl" for="ev-place">Local</label>
-                <input class="fld" id="ev-place" value="{{evx.place}}" onChange="{{evx.onPlace}}" placeholder="Nome do espaço, igreja, salão…">
-              </div>
-              <div>
-                <label class="lbl" for="ev-address">Endereço</label>
-                <input class="fld" id="ev-address" value="{{evx.address}}" onChange="{{evx.onAddress}}" placeholder="Rua, número, cidade">
-                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Mesmo local do bloco de mapa (com o botão de rota).</span>
-              </div>
-            </div>
-          </sc-if>
-          <p data-testid="ev-bound" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F5F4F8; font-size: 13px; color: #3D3A4A">{{evx.boundNote}}</p>
-
-          <section aria-labelledby="pers-title" style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #EEECF3; padding-top: 16px">
-            <h2 id="pers-title" class="sec" style="margin: 0">Por convidado</h2>
-            <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer">
-              <input id="pers-on" type="checkbox" checked="{{pers.enabled}}" onChange="{{pers.toggle}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #5B3FD6; flex: none">
-              <span><strong>Personalizar o convite para cada convidado</strong><br><span style="color: #5E5A6B; font-size: 13px">Cada convidado recebe um link com o nome dele e confirma até o número de pessoas que você definir.</span></span>
-            </label>
-            <sc-if value="{{pers.enabled}}" hint-placeholder-val="{{ false }}">
-              <div style="display: flex; flex-direction: column; gap: 12px">
-                <button onClick="{{pers.manage}}" style="min-height: 44px; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">{{pers.manageLabel}}</button>
-                <div>
-                  <label class="lbl" for="pers-greeting">Nome do convidado na abertura</label>
-                  <input class="fld" id="pers-greeting" value="{{pers.greeting}}" onChange="{{pers.onGreeting}}" placeholder="Convite para {nome}">
-                <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
-                  <select class="fld" id="pers-greeting-font" value="{{op.ts.greeting.font}}" onChange="{{op.ts.greeting.onFont}}" aria-label="{{op.ts.greeting.fontAria}}" style="flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px">
-                    <option value="">Fonte do tema</option>
-                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
-                  </select>
-                  <input class="fld" id="pers-greeting-size" type="number" min="50" max="250" step="5" value="{{op.ts.greeting.size}}" onChange="{{op.ts.greeting.onSize}}" aria-label="{{op.ts.greeting.sizeAria}}" style="width: 72px; flex: none; min-height: 40px; padding: 8px 8px; font-size: 13px">
-                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5E5A6B">%</span>
-                  <sc-if value="{{op.ts.greeting.custom}}" hint-placeholder-val="{{ false }}">
-                    <button onClick="{{op.ts.greeting.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" style="flex: none; min-width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: #4A32C4; cursor: pointer; font-size: 18px; line-height: 1">↺</button>
-                  </sc-if>
-                </div>
-                  <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Aparece no convite fechado. {nome} vira o nome do convidado; o texto antes dele vira um rótulo pequeno.</span>
-                </div>
-                <p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #EFECFB; color: #2F1F8F; font-size: 13px">Dica: em qualquer texto do convite, escreva <strong>{nome}</strong> para mostrar o nome do convidado. Ex.: “Querida {nome}, contamos com você!”</p>
-                <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer">
-                  <input id="pers-generic" type="checkbox" checked="{{pers.generic}}" onChange="{{pers.toggleGeneric}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #5B3FD6; flex: none">
-                  <span>Aceitar respostas também pelo link geral<br><span style="color: #5E5A6B; font-size: 13px">Desmarcado, só quem tem um link individual consegue confirmar presença.</span></span>
-                </label>
-              </div>
-            </sc-if>
-          </section>
-        </div></sc-if>
     </aside>
   </div>
 
@@ -1788,7 +1800,7 @@ class Component extends DCLogic {
       page: 'capa',
       sel: 'c1',
       next: 100,
-      panel: 'bloco',
+      panel: 'bloco', side: '',
       view: 'pages',
       toast: '',
       theme: this.baseTheme(),
@@ -2116,7 +2128,7 @@ class Component extends DCLogic {
       chipBg: has ? '#FFFFFF' : '#EEEAFB', chipFg: has ? '#17151F' : '#43299F',
       chipRing: has ? '#D6D3E0' : '#B9ABF0', chipBorder: has ? 'solid' : 'dashed',
       openPanel: () => {
-        this.setState({ panel: 'evento', sheet: this.state.narrow ? 'panel' : '' });
+        this.setState({ side: 'evento', sheet: this.state.narrow ? 'pages' : '' });
         setTimeout(() => { try { const el = document.getElementById('ev-day'); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus(); } } catch (e) {} }, 60);
       }
     };
@@ -2259,7 +2271,7 @@ class Component extends DCLogic {
       this.focusBox(o.b.id);
     };
     const toEvent = (fid) => () => {
-      this.setState({ pub: null, guide: false, panel: 'evento', sheet: this.state.narrow ? 'panel' : '' });
+      this.setState({ pub: null, guide: false, side: 'evento', sheet: this.state.narrow ? 'pages' : '' });
       setTimeout(() => { try { const el = document.getElementById(fid); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } } catch (e) {} }, 80);
     };
     const short = (t) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > 34 ? t.slice(0, 32) + '…' : t; };
@@ -2367,8 +2379,8 @@ class Component extends DCLogic {
   openLook(sec) {
     if (sec === 'abertura' || sec === 'musica') { this.openOpening(sec === 'musica'); return; }
     this.previewStop();
-    const patch = { panel: 'aparencia', apSec: sec, previewing: '', guide: false };
-    if (this.state.narrow) patch.sheet = 'panel';
+    const patch = { side: 'aparencia', apSec: sec, previewing: '', guide: false };
+    if (this.state.narrow) patch.sheet = 'pages';
     this.setState(patch);
   }
 
@@ -3496,7 +3508,7 @@ class Component extends DCLogic {
           const on = (s.fmt || (s.bind === 'date' ? 'dots' : 'normal')) === f.key;
           return { key: f.key, label: f.label, on, ring: on ? '2px solid #5B3FD6' : '1px solid #D6D3E0', pick: () => this.patchSel({ fmt: f.key }) };
         }),
-        editEvent: () => this.setState({ panel: 'evento', sheet: this.state.narrow ? 'panel' : '' }),
+        editEvent: () => this.setState({ side: 'evento', sheet: this.state.narrow ? 'pages' : '' }),
         unbind: () => {
           const t = api.boundText(s, { eventDate: st.eventDate, names: st.names });
           this.patchSel({ bind: null, fmt: null, text: t == null ? (s.text || '') : t });
@@ -3543,8 +3555,9 @@ class Component extends DCLogic {
 
     const idx = st.pages.findIndex((p) => p.id === cur.id);
     const isPages = st.view === 'pages';
-    const isBlockPanel = st.panel === 'bloco' && isPages;
-    const isOpeningPanel = st.panel === 'bloco' && !isPages;
+    // painel da direita: só o conteúdo (bloco escolhido ou abertura); Aparência e Evento ficam na gaveta da esquerda
+    const isBlockPanel = isPages;
+    const isOpeningPanel = !isPages;
     const isThemePanel = st.panel === 'tema';
     const isMusicPanel = st.panel === 'musica';
     const tabBg = (on) => (on ? '#FFFFFF' : 'transparent');
@@ -3756,7 +3769,10 @@ class Component extends DCLogic {
             const r = e.currentTarget.getBoundingClientRect();
             const cv = document.querySelector('[data-canvas]');
             const c = cv ? cv.getBoundingClientRect() : null;
-            x = Math.round(c ? Math.min(c.right + 20, window.innerWidth - 288) : r.right - 280); y = Math.round(r.bottom + 6);
+            // sem cobrir o painel do conteúdo, à direita
+            const pn = document.querySelector('[data-testid="props-panel"]');
+            const lim = (pn ? pn.getBoundingClientRect().left : window.innerWidth) - 288;
+            x = Math.round(c ? Math.min(c.right + 20, lim) : Math.min(r.right - 280, lim)); y = Math.round(r.bottom + 6);
           } catch (er) {}
           this.setState({ advOpen: true, tbPop: '', advAt: { x, y } });
         },
@@ -3908,6 +3924,31 @@ class Component extends DCLogic {
     const narrow = !!st.narrow;
     const sheetStyle = 'position: fixed; left: 0; right: 0; bottom: 64px; max-height: ' + (st.sheet === 'panel' ? 'calc(50vh - 32px)' : '62vh') + '; overflow-y: auto; z-index: 40; background: #FFFFFF; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(23, 21, 31, 0.18); padding: 14px 16px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px';
     const tool = (key, label, icon, on, run) => ({ label, icon, on: on ? 'true' : 'false', fg: on ? '#5B3FD6' : '#3D3A4A', run });
+    // trilho da esquerda (computador): Páginas, Aparência e Evento; a gaveta ao lado mostra o escolhido
+    const sideKey = st.side === 'aparencia' || st.side === 'evento' ? st.side : '';
+    const sideInfo = { '': ['Páginas do convite', ''], aparencia: ['Aparência', 'Vale para o convite inteiro.'], evento: ['Dados do evento', 'Abertura, capa, contagem, agenda e prévia do WhatsApp usam estes dados.'] };
+    const side = {
+      pages: !sideKey, head: !!sideKey && !narrow, title: sideInfo[sideKey][0], sub: sideInfo[sideKey][1],
+      sheetTitle: sideInfo[sideKey][0], aria: sideKey ? sideInfo[sideKey][0] : 'Páginas',
+      close: () => this.setState({ side: '' })
+    };
+    const railItem = (key, label, icon, dot) => {
+      const on = sideKey === key;
+      return {
+        tid: 'rail-' + (key || 'paginas'), label, icon, title: label, on: on ? 'true' : 'false',
+        bg: on ? '#EFECFB' : 'transparent', fg: on ? '#3B26A8' : '#3D3A4A',
+        dot: dot ? 'position: absolute; top: 6px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: #5B3FD6' : 'display: none',
+        run: () => { this.previewStop(); this.setState({ side: key, guide: false }); }
+      };
+    };
+    const rail = {
+      on: !narrow,
+      items: [
+        railItem('', 'Páginas', 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4', false),
+        railItem('aparencia', 'Aparência', 'M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.9-.7-1.4-.7-2.2 0-.8.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01', !!(T && T.modified)),
+        railItem('evento', 'Evento', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', false)
+      ]
+    };
     const lay = {
       narrow,
       hdRow: narrow ? 'padding: 6px 8px; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px' : 'padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px',
@@ -3915,14 +3956,14 @@ class Component extends DCLogic {
       guidePad: narrow ? 'padding: 0 8px; gap: 6px' : '',
       pubPad: narrow ? '0 12px' : '0 18px',
       toastBottom: narrow ? 'calc(130px + env(safe-area-inset-bottom, 0px))' : '28px',
-      leftStyle: narrow ? (st.sheet === 'pages' ? sheetStyle : 'display: none') : 'flex: 1 1 220px; max-width: 290px; background: #FFFFFF; border-right: 1px solid #E3E1EA; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px',
+      leftStyle: narrow ? (st.sheet === 'pages' ? sheetStyle : 'display: none') : (st.side ? 'flex: 0 0 330px;' : 'flex: 1 1 220px; max-width: 290px;') + ' background: #FFFFFF; border-right: 1px solid #E3E1EA; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px',
       rightStyle: narrow ? (st.sheet === 'panel' ? sheetStyle : 'display: none') : 'flex: 1 1 320px; max-width: 420px; background: #FFFFFF; border-left: 1px solid #E3E1EA; padding: 16px 18px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px',
       mainPad: narrow ? '10px 6px 96px' : '18px 16px 40px',
       tools: [
-        tool('pages', 'Páginas', 'M4 4h16v16H4zM8 9h8M8 13h8', st.sheet === 'pages', () => this.setState({ sheet: st.sheet === 'pages' ? '' : 'pages', addOpen: false })),
+        tool('pages', 'Páginas', 'M4 4h16v16H4zM8 9h8M8 13h8', st.sheet === 'pages' && !st.side, () => this.setState({ sheet: st.sheet === 'pages' && !st.side ? '' : 'pages', side: '', addOpen: false })),
         tool('add', 'Adicionar', 'M12 5v14M5 12h14', st.addOpen, () => (st.addOpen ? this.setState({ addOpen: false }) : this.openAdd(st.sel && st.view === 'pages' ? st.sel : null))),
-        tool('look', 'Aparência', 'M12 3a9 9 0 1 0 0 18c1 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4 9 9 0 0 0-9-8ZM7.5 11h.01M10.5 7.5h.01M15 7.5h.01', st.sheet === 'panel' && st.panel === 'aparencia', () => this.setState({ sheet: st.sheet === 'panel' && st.panel === 'aparencia' ? '' : 'panel', panel: 'aparencia', addOpen: false })),
-        tool('event', 'Evento', 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', st.sheet === 'panel' && st.panel === 'evento', () => this.setState({ sheet: st.sheet === 'panel' && st.panel === 'evento' ? '' : 'panel', panel: 'evento', addOpen: false })),
+        tool('look', 'Aparência', 'M12 3a9 9 0 1 0 0 18c1 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4 9 9 0 0 0-9-8ZM7.5 11h.01M10.5 7.5h.01M15 7.5h.01', st.sheet === 'pages' && st.side === 'aparencia', () => this.setState({ sheet: st.sheet === 'pages' && st.side === 'aparencia' ? '' : 'pages', side: 'aparencia', addOpen: false })),
+        tool('event', 'Evento', 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', st.sheet === 'pages' && st.side === 'evento', () => this.setState({ sheet: st.sheet === 'pages' && st.side === 'evento' ? '' : 'pages', side: 'evento', addOpen: false })),
         tool('view', 'Ver', 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6', false, () => { this.previewStop(); this.setState({ fullPreview: true, previewing: '', sheet: '' }); })
       ]
     };
@@ -3951,7 +3992,7 @@ class Component extends DCLogic {
 
     return {
       T,
-      fs, tb, otb, tbHint, opItem,
+      fs, tb, otb, tbHint, opItem, side, rail,
       pers,
       gd, df, pub, lay, ap, dl, fitZ: String(st.fitZ || 1),
       closeSheet: () => this.setState({ sheet: '' }),
@@ -3988,10 +4029,7 @@ class Component extends DCLogic {
       pageSecOpen: !!st.pageSecOpen, pageSecAttr: st.pageSecOpen ? 'true' : 'false', pageSecArrow: st.pageSecOpen ? '▴' : '▾',
       togglePageSec: () => this.setState({ pageSecOpen: !st.pageSecOpen }),
       dupBlock: () => this.dupBlock(),
-      isLookPanel: st.panel === 'aparencia',
-      lookSelected: st.panel === 'aparencia' ? 'true' : 'false',
-      lookTabBg: st.panel === 'aparencia' ? '#FFFFFF' : 'transparent',
-      panelLook: () => this.setState({ panel: 'aparencia', apSec: st.apSec === 'musica' || st.apSec === 'abertura' ? 'tema' : st.apSec }),
+      isLookPanel: st.side === 'aparencia',
       cv: this.cvVals(T, cur),
       canvasInvite,
       pos,
@@ -4134,10 +4172,7 @@ class Component extends DCLogic {
         };
       })(),
       ev: this.eventVals(st),
-      isEventPanel: st.panel === 'evento',
-      eventSelected: st.panel === 'evento' ? 'true' : 'false',
-      eventTabBg: st.panel === 'evento' ? '#FFFFFF' : 'transparent',
-      panelEvent: () => this.setState({ panel: 'evento' }),
+      isEventPanel: st.side === 'evento',
       // (data do evento: ver eventVals)
       pageOptions: st.pages.map((p) => ({ id: p.id, name: p.name })),
       f: {

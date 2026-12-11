@@ -50,18 +50,30 @@ def wait_saved(pg, timeout=8000):
 
 
 # ---------- atalhos para a interface nova ----------
-TAB_MAP = {'Bloco': ('Conteúdo', None), 'Tema': ('Aparência', None), 'Música': ('Aparência', 'musica'), 'Abertura': ('Aparência', 'abertura'), 'Evento': ('Evento', None)}
+def side(pg, key):
+    """Trilho da esquerda (computador): '' = Páginas, 'aparencia', 'evento'. No celular, a barra de baixo."""
+    rail = pg.locator('[data-testid="rail"]')
+    if rail.count() and rail.is_visible():
+        btn = pg.locator('[data-testid="rail-' + (key or 'paginas') + '"]')
+        if btn.get_attribute('aria-pressed') != 'true':
+            btn.click(); pg.wait_for_timeout(150)
+        return
+    label = {'': 'Páginas', 'aparencia': 'Aparência', 'evento': 'Evento'}[key]
+    b = pg.locator('nav button:has-text("' + label + '")').last
+    if b.get_attribute('aria-pressed') != 'true':
+        b.click(); pg.wait_for_timeout(200)
 
 
 def tab(pg, old):
-    """Abre a aba do painel do editor (nomes antigos: Bloco, Tema, Música, Abertura, Evento).
-    Abertura e Música ficam na "página" Abertura, primeiro item da lista de páginas."""
+    """Abre a parte do editor pelo nome antigo (Bloco, Tema, Música, Abertura, Evento).
+    Tema e Evento ficam na gaveta da esquerda (trilho); Abertura e Música, na "página" Abertura."""
     if old in ('Abertura', 'Música'):
-        if pg.locator('[data-testid="pg-abertura"]').get_attribute('aria-current') != 'true':
-            if not pg.locator('[data-testid="pg-abertura"]').is_visible():
+        if pg.locator('[data-testid="rail"]').count() and pg.locator('[data-testid="pg-abertura"]').count() == 0:
+            side(pg, '')
+        if pg.locator('[data-testid="pg-abertura"]').count() == 0 or pg.locator('[data-testid="pg-abertura"]').get_attribute('aria-current') != 'true':
+            if pg.locator('[data-testid="pg-abertura"]').count() == 0 or not pg.locator('[data-testid="pg-abertura"]').is_visible():
                 pg.locator('nav button:has-text("Páginas")').last.click(); pg.wait_for_timeout(200)
             pg.click('[data-testid="pg-abertura"]'); pg.wait_for_timeout(300)
-        pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("Conteúdo")'); pg.wait_for_timeout(120)
         if old == 'Abertura':
             op_open(pg)
         if old == 'Música':
@@ -69,12 +81,11 @@ def tab(pg, old):
             if btn.get_attribute('aria-expanded') != 'true':
                 btn.click(); pg.wait_for_timeout(150)
         return
-    label, sec = TAB_MAP.get(old, (old, None))
-    pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("' + label + '")'); pg.wait_for_timeout(120)
-    if sec:
-        btn = pg.locator('[data-testid="ap-' + sec + '"]')
-        if btn.get_attribute('aria-expanded') != 'true':
-            btn.click(); pg.wait_for_timeout(150)
+    if old == 'Bloco':
+        if pg.locator('[data-testid="rail"]').count():
+            side(pg, '')
+        return
+    side(pg, {'Tema': 'aparencia', 'Evento': 'evento'}[old])
 
 
 def expand(pg, sel, attr='aria-expanded'):
@@ -2375,7 +2386,11 @@ def t_ux(pg, browser):
     pg.fill('[data-testid="inline-edit"]', 'outro'); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     ok('UX: Esc cancela a edição na prévia', count(pg, '[data-canvas] [data-bid="c1"] >> text=Vamos casar!') == 1)
     # abas e seções da aparência
-    ok('UX: painel com três abas', [t.strip() for t in pg.locator('aside[aria-label="Propriedades"] [role=tab]').all_inner_texts()] == ['Conteúdo', 'Aparência', 'Evento'])
+    ok('UX: trilho à esquerda com Páginas, Aparência e Evento; painel da direita sem abas', [t.strip() for t in pg.locator('[data-testid="rail"] button').all_inner_texts()] == ['Páginas', 'Aparência', 'Evento'] and count(pg, 'aside[aria-label="Propriedades"] [role=tab]') == 0)
+    side(pg, 'evento')
+    ok('Trilho: Evento abre na gaveta da esquerda, com o conteúdo à direita', count(pg, 'aside[data-testid="pages-panel"] #ev-names') == 1 and count(pg, '[data-testid="pg-abertura"]') == 0 and count(pg, 'aside[aria-label="Propriedades"] #ev-names') == 0)
+    pg.click('[data-testid="side-close"]'); pg.wait_for_timeout(150)
+    ok('Trilho: fechar a gaveta volta às páginas', count(pg, '[data-testid="pg-abertura"]') == 1 and pg.get_attribute('[data-testid="rail-paginas"]', 'aria-pressed') == 'true')
     tab(pg, 'Abertura')
     ok('UX: abrir a seção Abertura mostra o convite fechado na prévia', count(pg, 'main [aria-label="Toque para abrir o convite"]') == 1 and 'Voltar às páginas' in text(pg))
     pg.click('button:has-text("Voltar às páginas")'); pg.wait_for_timeout(200)
@@ -2419,7 +2434,8 @@ def t_ux(pg, browser):
     ok('Celular: editor com barra de ferramentas embaixo (com Ver)', count(mp, 'nav[aria-label="Ferramentas do editor"] button') == 5 and not mp.locator('aside[aria-label="Propriedades"]').is_visible())
     mp.click('nav[aria-label="Ferramentas do editor"] button:has-text("Evento")'); mp.wait_for_timeout(300)
     ok('Celular: Evento abre o painel por baixo', mp.locator('#ev-day').is_visible())
-    mp.click('aside[aria-label="Propriedades"] button:has-text("Pronto")'); mp.wait_for_timeout(200)
+    ok('Celular: o painel de Evento mostra o título', mp.locator('aside[data-testid="pages-panel"] strong:has-text("Dados do evento")').is_visible())
+    mp.click('aside[data-testid="pages-panel"] button:has-text("Pronto")'); mp.wait_for_timeout(200)
     mp.click('nav[aria-label="Ferramentas do editor"] button:has-text("Páginas")'); mp.wait_for_timeout(300)
     ok('Celular: Páginas abre a lista de páginas', mp.locator('aside[aria-label="Páginas"]').is_visible())
     sw = mp.evaluate('document.documentElement.scrollWidth')
@@ -2690,9 +2706,10 @@ def t_fase3(pg, browser):
     ok('Abertura: primeiro item da lista de páginas', count(pg, '[data-testid="pg-abertura"]') == 1 and pg.evaluate("() => { const o = document.querySelector('[data-testid=\"pg-abertura\"]'); const p = document.querySelector('aside [data-page] button.pg'); return !!(o && p && (o.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING)); }"))
     pg.click('[data-testid="pg-abertura"]'); pg.wait_for_timeout(700)
     ok('Abertura: prévia fechada e painel próprio (animação, selo, textos e música)', pg.get_attribute('[data-testid="pg-abertura"]', 'aria-current') == 'true' and count(pg, '[data-testid="opening-panel"]') == 1 and count(pg, '#op-anim') == 1 and count(pg, '[data-testid="ap-musica"]') == 1 and count(pg, '[data-testid="ot-toolbar-idle"]') == 1)
-    pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("Aparência")'); pg.wait_for_timeout(200)
-    ok('Aparência: a abertura e a música saíram daqui', count(pg, '[data-testid="ap-abertura"]') == 0 and count(pg, '[data-testid="ap-musica"]') == 0)
-    pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("Conteúdo")'); pg.wait_for_timeout(200)
+    side(pg, 'aparencia')
+    ok('Aparência: a abertura e a música não estão na gaveta', count(pg, 'aside[data-testid="pages-panel"] [data-testid="ap-abertura"]') == 0 and count(pg, 'aside[data-testid="pages-panel"] [data-testid="ap-musica"]') == 0 and count(pg, 'aside[data-testid="pages-panel"] #th-font') == 1)
+    ok('Aparência aberta não tira a abertura do painel da direita', count(pg, '[data-testid="opening-panel"]') == 1)
+    side(pg, '')
     pg.select_option('#op-anim', 'neblina'); pg.wait_for_timeout(800)
     tb_ = pg.locator('main [data-ot="ti"]').first.bounding_box()
     pg.mouse.click(tb_['x'] + tb_['width'] / 2, tb_['y'] + tb_['height'] / 2); pg.wait_for_timeout(300)
