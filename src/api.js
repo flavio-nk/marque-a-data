@@ -2,6 +2,7 @@ import qrcode from 'qrcode-generator';
 import { FONTS, fontKeyOf, BODY_FONTS } from './fontes.js';
 import * as catalogo from './catalogo.js';
 import * as montagem from './montagem.js';
+import * as secoes from './secoes.js';
 // Acesso aos dados salvos (funções em /api). Disponível para as telas como `api`.
 
 let config = null;
@@ -917,6 +918,7 @@ export const api = {
   fontKeyOf,
   catalogo,
   montagem,
+  secoes,
   pageIcon,
   BODY_FONTS,
   themeHint,

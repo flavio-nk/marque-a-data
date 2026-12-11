@@ -88,7 +88,8 @@ def adv(pg):
 
 
 def add_block(pg, label):
-    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(120)
+    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(150)
+    pg.click('[data-testid="add-tab-blocos"]'); pg.wait_for_timeout(100)
     pg.click('button.addb[aria-label="' + label + '"]'); pg.wait_for_timeout(200)
 
 
@@ -2300,6 +2301,7 @@ def t_ux(pg, browser):
     ok('UX: título do convite com o evento', pg.input_value('#inv-title') == 'Casamento Amanda & Flávio')
     # adicionar bloco com descrição
     pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(200)
+    pg.click('[data-testid="add-tab-blocos"]'); pg.wait_for_timeout(150)
     ok('UX: adicionar bloco mostra os tipos com descrição', count(pg, 'button.addb') == 13 and 'Formulário de presença' in text(pg) and 'Galeria de fotos' in text(pg))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
     n0 = len(ovl(pg))
@@ -2676,6 +2678,61 @@ def t_fase3(pg, browser):
     d.context.close()
 
 
+def t_fase4(pg, browser):
+    """Fase 4: "+" entre os blocos e seções prontas por tipo de evento."""
+    go(pg, 'Temas', 1200)
+    pg.click('[aria-label="Tema Jardim"]'); pg.click('button:has-text("Usar este tema")'); pg.wait_for_timeout(900)
+    wizard(pg, 'Casamento', 'Bia & Dan', day='2027-11-06', time='16:00')
+    wait_saved(pg)
+    fid = pg.url.split('#/Editor/')[1].split('?')[0]
+    pg.click('button.pg:has-text("Detalhes")'); pg.wait_for_timeout(600)
+    ids0 = [pg.locator('[data-canvas] [data-ovl]').nth(i).get_attribute('data-ovl') for i in range(count(pg, '[data-canvas] [data-ovl]'))]
+    first = ids0[0]
+    ok('"+": o último bloco da página sempre mostra o "+"', pg.get_attribute('[data-gap="%s"]' % ids0[-1], 'data-last') == '1')
+    pg.locator('[data-ovl="%s"]' % first).click(); pg.wait_for_timeout(300)
+    ok('"+": aparece logo abaixo do bloco escolhido', pg.locator('[data-gap="%s"]' % first).is_visible() and pg.evaluate("(g) => getComputedStyle(document.querySelector('[data-gap=\"' + g + '\"]')).opacity", first) == '1')
+    r_next0 = pg.locator('[data-ovl="%s"]' % ids0[1]).bounding_box()
+    pg.click('[data-gap="%s"]' % first); pg.wait_for_timeout(400)
+    ok('Adicionar: janela com Seções prontas e Blocos, dizendo onde o conteúdo entra', count(pg, '[data-testid="add-panel"]') == 1 and pg.get_attribute('[data-testid="add-tab-secoes"]', 'aria-selected') == 'true' and 'depois do bloco' in pg.inner_text('[data-testid="add-where"]'))
+    sug = [pg.locator('[data-testid="add-panel"] [data-secao]').nth(i).get_attribute('data-secao') for i in range(count(pg, '[data-testid="add-panel"] [data-secao]'))]
+    ok('Seções: sugeridas para casamento (Programação, Traje, Presentes, Hospedagem, Galeria e Perguntas)', sug[:6] == ['programacao', 'traje', 'presentes', 'hospedagem', 'galeria', 'faq'] and 'sugeridas para casamento' in pg.inner_text('[data-testid="add-panel"]').lower(), sug)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    ok('Adicionar: Esc fecha a janela', count(pg, '[data-testid="add-panel"]') == 0)
+    pg.click('[data-gap="%s"]' % first); pg.wait_for_timeout(300)
+    pg.click('[data-secao="programacao"]'); pg.wait_for_timeout(1800)
+    ids1 = [pg.locator('[data-canvas] [data-ovl]').nth(i).get_attribute('data-ovl') for i in range(count(pg, '[data-canvas] [data-ovl]'))]
+    ok('Seção: entra logo depois do bloco escolhido (título e programação)', len(ids1) == len(ids0) + 2 and ids1[0] == first and ids1[3:] == ids0[1:], ids1)
+    r_next1 = pg.locator('[data-ovl="%s"]' % ids0[1]).bounding_box()
+    ok('Seção: os blocos de baixo descem para dar lugar', r_next1['y'] > r_next0['y'] + 100, [r_next0['y'], r_next1['y']])
+    ok('Seção: sem blocos sobrepostos depois de entrar', count(pg, '[data-testid="check"]') == 0)
+    ok('Seção: avisa e já escolhe o título da seção', 'Programação' in text(pg) and 'adicionada' in text(pg) and pg.get_attribute('[data-ovl="%s"]' % ids1[1], 'aria-pressed') == 'true')
+    wait_saved(pg)
+    inv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", fid)
+    det = [p for p in inv['pages'] if p['name'] == 'Detalhes'][0]['blocks']
+    ok('Salvo: seção com texto de casamento', det[1]['type'] == 'titulo' and det[1]['text'] == 'Programação' and det[2]['type'] == 'programacao' and '16h Cerimônia' in det[2]['text'], [det[1].get('text'), det[2].get('text')])
+    pg.click('button:has-text("Desfazer"), button[aria-label="Desfazer"]'); pg.wait_for_timeout(500)
+    ok('Desfazer tira a seção inteira', count(pg, '[data-canvas] [data-ovl]') == len(ids0), count(pg, '[data-canvas] [data-ovl]'))
+    # no fim da página, pelo botão do topo; aba Blocos
+    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(300)
+    ok('Adicionar (topo): conteúdo entra no fim da página', 'fim da página' in pg.inner_text('[data-testid="add-where"]'))
+    pg.click('[data-testid="add-tab-blocos"]'); pg.wait_for_timeout(150)
+    ok('Aba Blocos: os 13 blocos soltos', count(pg, '[data-testid="add-panel"] button.addb') == 13)
+    pg.click('[data-testid="add-tab-secoes"]'); pg.wait_for_timeout(150)
+    pg.click('[data-secao="hospedagem"]'); pg.wait_for_timeout(1500)
+    ids2 = [pg.locator('[data-canvas] [data-ovl]').nth(i).get_attribute('data-ovl') for i in range(count(pg, '[data-canvas] [data-ovl]'))]
+    ok('Seção Hospedagem no fim: título, texto e botão', len(ids2) == len(ids0) + 3 and ids2[:len(ids0)] == ids0)
+    # outro tipo de evento: sugestões mudam
+    go(pg, 'Temas', 1200)
+    pg.click('[aria-label="Tema Jardim"]'); pg.click('button:has-text("Usar este tema")'); pg.wait_for_timeout(900)
+    wizard(pg, 'Festa infantil', 'Lara faz 6', day='2027-08-10', time='15:00')
+    wait_saved(pg)
+    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(300)
+    sug2 = [pg.locator('[data-testid="add-panel"] [data-secao]').nth(i).get_attribute('data-secao') for i in range(count(pg, '[data-testid="add-panel"] [data-secao]'))]
+    ok('Seções: festa infantil sugere outra ordem e deixa Traje e Hospedagem em "Outras"', sug2 == ['programacao', 'presentes', 'galeria', 'faq', 'traje', 'hospedagem'] and 'outras seções' in pg.inner_text('[data-testid="add-panel"]').lower() and 'Chegada e brincadeiras' in pg.inner_text('[data-testid="add-panel"]'), sug2)
+    pg.click('[data-testid="add-backdrop"]', position={'x': 10, 'y': 10}); pg.wait_for_timeout(200)
+    ok('Adicionar: clicar fora fecha', count(pg, '[data-testid="add-panel"]') == 0)
+
+
 def t_login_extras(browser):
     ctx = browser.new_context(viewport={'width': 1280, 'height': 900}); lp = ctx.new_page()
     lp.goto(BASE + '#/Main'); lp.wait_for_timeout(900)
@@ -2909,7 +2966,7 @@ def main():
       for name, fn, arg in [('login', t_login, pg), ('criar', t_create, pg), ('editar', t_edit_persist, pg), ('prévia', t_preview, pg),
                             ('rascunho', t_unpublished_guest, b), ('publicar', t_publish, pg), ('convidado', t_guest, b),
                             ('respostas', t_rsvps, pg), ('painel', t_dashboard, pg), ('desfazer', t_undo, pg),
-                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('fontes', lambda: t_fontes(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('dados ligados', lambda: t_vinculo(pg, b), None), ('selo de cera', lambda: t_selo(pg, b), None), ('fase 3', lambda: t_fase3(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
+                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('fontes', lambda: t_fontes(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('dados ligados', lambda: t_vinculo(pg, b), None), ('selo de cera', lambda: t_selo(pg, b), None), ('fase 3', lambda: t_fase3(pg, b), None), ('fase 4', lambda: t_fase4(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
           safe(name, fn, arg)
       b.close()
 
