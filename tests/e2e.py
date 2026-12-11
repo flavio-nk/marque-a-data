@@ -50,7 +50,7 @@ def wait_saved(pg, timeout=8000):
 
 
 # ---------- atalhos para a interface nova ----------
-TAB_MAP = {'Bloco': ('Conteúdo', None), 'Tema': ('Aparência', 'tema'), 'Música': ('Aparência', 'musica'), 'Abertura': ('Aparência', 'abertura'), 'Evento': ('Evento', None)}
+TAB_MAP = {'Bloco': ('Conteúdo', None), 'Tema': ('Aparência', None), 'Música': ('Aparência', 'musica'), 'Abertura': ('Aparência', 'abertura'), 'Evento': ('Evento', None)}
 
 
 def tab(pg, old):
@@ -62,6 +62,8 @@ def tab(pg, old):
                 pg.locator('nav button:has-text("Páginas")').last.click(); pg.wait_for_timeout(200)
             pg.click('[data-testid="pg-abertura"]'); pg.wait_for_timeout(300)
         pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("Conteúdo")'); pg.wait_for_timeout(120)
+        if old == 'Abertura':
+            op_open(pg)
         if old == 'Música':
             btn = pg.locator('[data-testid="ap-musica"]')
             if btn.get_attribute('aria-expanded') != 'true':
@@ -75,6 +77,42 @@ def tab(pg, old):
             btn.click(); pg.wait_for_timeout(150)
 
 
+def expand(pg, sel, attr='aria-expanded'):
+    btn = pg.locator(sel)
+    if btn.count() and btn.first.get_attribute(attr) != 'true':
+        btn.first.click(); pg.wait_for_timeout(150)
+
+
+def op_open(pg):
+    # painel da abertura: textos, fonte/tamanho por texto e paletas do selo começam recolhidos
+    expand(pg, '[data-testid="op-texts-toggle"]')
+    expand(pg, '[data-testid="op-style-toggle"]', 'aria-pressed')
+    expand(pg, '[data-testid="op-wax-more"]')
+    expand(pg, '[data-testid="op-ink-more"]')
+
+
+TB = '[data-testid="blk-toolbar"] '
+
+
+def pick(pg, kind, key):
+    # escolhe um item numa lista da barra (fonte, animação, forma, moldura, fundo)
+    if pg.locator('[data-testid="tb-pop"][data-pop="' + kind + '"]').count() == 0:
+        pg.click(TB + '[data-tb="' + kind + '"]'); pg.wait_for_timeout(150)
+    pg.click('[data-testid="tb-pop"] [data-opt="' + (key or 'tema') + '"]'); pg.wait_for_timeout(200)
+
+
+def tbval(pg, kind):
+    v = pg.get_attribute(TB + '[data-tb="' + kind + '"]', 'data-value')
+    return '' if v == 'tema' and kind in ('font', 'fill') else v
+
+
+def tbopts(pg, kind):
+    pg.click(TB + '[data-tb="' + kind + '"]'); pg.wait_for_timeout(150)
+    out = pg.evaluate("[...document.querySelectorAll('[data-testid=\"tb-pop\"] [data-opt]')].map(o => o.getAttribute('data-opt'))")
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+    return ['' if (o == 'tema' and kind in ('font', 'fill')) else o for o in out]
+
+
 def page_sec(pg):
     btn = pg.locator('[data-testid="page-toggle"]')
     if btn.get_attribute('aria-expanded') != 'true':
@@ -82,9 +120,20 @@ def page_sec(pg):
 
 
 def adv(pg):
+    # "⋯" da barra abre a janelinha de posição exata e camadas
     btn = pg.locator('[data-testid="adv-toggle"]')
-    if btn.count() and btn.get_attribute('aria-expanded') != 'true':
-        btn.click(); pg.wait_for_timeout(150)
+    if btn.count() and btn.first.get_attribute('aria-expanded') != 'true':
+        btn.first.click(); pg.wait_for_timeout(150)
+
+
+def posv(pg, sel):
+    adv(pg)
+    return pg.input_value(sel)
+
+
+def adv_close(pg):
+    if pg.locator('[data-testid="adv-pop"]').count():
+        pg.click('[data-testid="adv-pop"] button[aria-label="Fechar"]'); pg.wait_for_timeout(120)
 
 
 def add_block(pg, label):
@@ -261,7 +310,7 @@ def t_edit_persist(pg):
     ok('Recarregar: foto vem do armazenamento (não é temporária)', src and not src.startswith('blob:'), src)
     tab(pg, 'Música')
     ok('Recarregar: música salva', 'tom.wav' in pg.inner_text('[data-testid="ap-musica"]'))
-    tab(pg, 'Tema'); pg.wait_for_timeout(150)
+    tab(pg, 'Tema'); pg.wait_for_timeout(150); expand(pg, '[data-testid="ap-cores"]')
     ok('Recarregar: paleta salva', pg.input_value('#tc-bg').lower() == '#0b3c5d', pg.input_value('#tc-bg'))
     tab(pg, 'Evento'); pg.wait_for_timeout(150)
     ok('Recarregar: data do evento salva', pg.input_value('#ev-day') == '2027-05-20' and pg.input_value('#ev-time') == '17:30', [pg.input_value('#ev-day'), pg.input_value('#ev-time')])
@@ -608,7 +657,7 @@ def t_dnd(pg, browser):
     pg.locator('[data-ovl="c2"]').click(); pg.wait_for_timeout(200)
     ok('Posição exata fica recolhida (avançado)', count(pg, '#pos-x') == 0 and count(pg, '[data-testid="adv-toggle"]') == 1)
     adv(pg)
-    ok('Posição livre é o padrão: blocos já têm posição', pg.input_value('#pos-x') != '' and count(pg, '[data-testid="check"]') == 0)
+    ok('Posição livre é o padrão: blocos já têm posição', posv(pg, '#pos-x') != '' and count(pg, '[data-testid="check"]') == 0)
     ok('Modo automático não existe mais', count(pg, 'button[role=radio]:has-text("Automático")') == 0)
     # tamanho da fonte
     pg.fill('#blk-fs', '60'); pg.press('#blk-fs', 'Tab'); pg.wait_for_timeout(400)
@@ -625,17 +674,17 @@ def t_dnd(pg, browser):
     pg.locator('[data-ovl="c1"]').click(); pg.wait_for_timeout(200)
     ok('Fonte: foto sem legenda visível não mostra a fonte da legenda', count(pg, '#blk-fs') == 0)
     pg.click('#foto-caption'); pg.wait_for_timeout(200)
-    ok('Fonte: bloco de foto ajusta a fonte e o tamanho da legenda', count(pg, '#blk-fs') == 1 and 'legenda' in (pg.get_attribute('#blk-fs', 'aria-label') or '').lower() and count(pg, '#blk-font') == 1)
+    ok('Fonte: bloco de foto ajusta a fonte e o tamanho da legenda', count(pg, '#blk-fs') == 1 and 'legenda' in (pg.get_attribute('#blk-fs', 'aria-label') or '').lower() and count(pg, '[data-tb="font"]') == 1)
     pg.click('#foto-caption'); pg.wait_for_timeout(200)
     pg.locator('[data-ovl="c5"]').click(); pg.wait_for_timeout(200)
-    y0 = int(pg.input_value('#pos-y'))
+    y0 = int(posv(pg, '#pos-y'))
     guides = drag(pg, '[data-ovl="c5"]', 0, 60, before_up=lambda: count(pg, '[data-testid="guide"]'))
-    y1 = int(pg.input_value('#pos-y'))
+    y1 = int(posv(pg, '#pos-y'))
     ok('Posição livre: arrastar move o bloco', y1 > y0 + 40, (y0, y1))
     ok('Posição livre: guia de centro aparece ao arrastar', guides >= 1, guides)
-    ok('Posição livre: continua centralizado (encaixe)', pg.input_value('#pos-x') == str(round(195 - int(pg.input_value('#pos-w')) / 2)), pg.input_value('#pos-x'))
+    ok('Posição livre: continua centralizado (encaixe)', posv(pg, '#pos-x') == str(round(195 - int(posv(pg, '#pos-w')) / 2)), posv(pg, '#pos-x'))
     pg.locator('[data-ovl="c5"]').focus(); pg.keyboard.press('ArrowRight'); pg.keyboard.press('Shift+ArrowDown'); pg.wait_for_timeout(300)
-    ok('Posição livre: setas ajustam 1 px e Shift 10 px', int(pg.input_value('#pos-y')) == y1 + 10)
+    ok('Posição livre: setas ajustam 1 px e Shift 10 px', int(posv(pg, '#pos-y')) == y1 + 10)
     # sobreposição
     c4 = pg.locator('[data-ovl="c4"]').bounding_box(); c1 = pg.locator('[data-ovl="c1"]').bounding_box()
     drag(pg, '[data-ovl="c4"]', 0, c1['y'] + 30 - c4['y'])
@@ -645,24 +694,24 @@ def t_dnd(pg, browser):
     pg.click('[data-testid="check"] button >> nth=0'); pg.wait_for_timeout(200)
     ok('Verificação: tocar no aviso seleciona o bloco', pg.get_attribute('[data-ovl="c5"]', 'aria-pressed') == 'false')
     pg.locator('[data-ovl="c4"]').focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
-    pg.fill('#pos-y', '560'); pg.press('#pos-y', 'Tab'); pg.wait_for_timeout(300)
+    adv(pg); pg.fill('#pos-y', '560'); pg.press('#pos-y', 'Tab'); pg.wait_for_timeout(300)
     # largura pelas alças e alinhamento
     pg.click('[aria-label="Ocupar a largura entre as margens"]'); pg.wait_for_timeout(200)
-    ok('Alinhar: largura entre as margens', pg.input_value('#pos-x') == '20' and pg.input_value('#pos-w') == '350')
+    ok('Alinhar: largura entre as margens', posv(pg, '#pos-x') == '20' and posv(pg, '#pos-w') == '350')
     pg.locator('[data-handles="c4"] [data-handle="r"]').scroll_into_view_if_needed(); pg.wait_for_timeout(200)
     h = pg.locator('[data-handles="c4"] [data-handle="r"]').bounding_box()
     pg.mouse.move(h['x'] + 5, h['y'] + 10); pg.mouse.down(); pg.mouse.move(h['x'] - 80, h['y'] + 10, steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
-    ok('Alça: estreita o bloco', int(pg.input_value('#pos-w')) < 300, pg.input_value('#pos-w'))
-    pg.click('[aria-label="Centralizar na largura da tela"]'); pg.wait_for_timeout(200)
-    wv = int(pg.input_value('#pos-w'))
-    ok('Alinhar: centralizar', pg.input_value('#pos-x') == str(int(__import__('math').floor(195 - wv / 2 + 0.5))))
+    ok('Alça: estreita o bloco', int(posv(pg, '#pos-w')) < 300, posv(pg, '#pos-w'))
+    adv(pg); pg.click('[aria-label="Centralizar na largura da tela"]'); pg.wait_for_timeout(200)
+    wv = int(posv(pg, '#pos-w'))
+    ok('Alinhar: centralizar', posv(pg, '#pos-x') == str(int(__import__('math').floor(195 - wv / 2 + 0.5))))
     xs = {b: pg.locator('[data-ovl="%s"]' % b).bounding_box() for b in ['c4']}
     wait_saved(pg)
     pg.reload(); pg.wait_for_timeout(2000)
     # o botão (c5) ficou por cima da contagem: escolher a contagem pelo próprio elemento
     pg.locator('[data-ovl="c4"]').dispatch_event('pointerdown', {'button': 0, 'pointerId': 1, 'isPrimary': True}); pg.locator('[data-overlay]').dispatch_event('pointerup', {'button': 0, 'pointerId': 1}); pg.wait_for_timeout(250)
     adv(pg)
-    ok('Recarregar: posições salvas', pg.input_value('#pos-y') == '560' and int(pg.input_value('#pos-w')) == wv, (pg.input_value('#pos-y'), pg.input_value('#pos-w')))
+    ok('Recarregar: posições salvas', posv(pg, '#pos-y') == '560' and int(posv(pg, '#pos-w')) == wv, (posv(pg, '#pos-y'), posv(pg, '#pos-w')))
     # convidado vê as mesmas posições
     publish(pg)
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}); g = ctx.new_page()
@@ -1712,28 +1761,28 @@ def t_fontes(pg, browser):
     wait_saved(pg)
     fid = pg.url.split('#/Editor/')[1]
     pg.locator('[data-ovl="c2"]').click(); pg.wait_for_timeout(200)
-    opts = pg.evaluate("[...document.querySelectorAll('#blk-font option')].map(o => o.value)")
+    opts = tbopts(pg, 'font')
     ok('Fonte do bloco: escolha com fonte do tema + 16 fontes', len(opts) == 17 and opts[0] == '' and 'greatvibes' in opts, opts)
     f0 = css(pg, '[data-canvas] [data-bid="c2"] h1', 'fontFamily')
-    pg.select_option('#blk-font', 'greatvibes'); pg.wait_for_timeout(300)
+    pick(pg, 'font', 'greatvibes'); pg.wait_for_timeout(300)
     f1 = css(pg, '[data-canvas] [data-bid="c2"] h1', 'fontFamily')
     ok('Fonte do bloco: título muda de fonte na prévia', 'Great Vibes' in f1 and f1 != f0, (f0, f1))
     pg.fill('#blk-fs', '52'); pg.press('#blk-fs', 'Tab'); pg.wait_for_timeout(300)
     ok('Fonte do bloco: tamanho continua ajustável junto', css(pg, '[data-canvas] [data-bid="c2"] h1', 'fontSize') == '52px')
     pg.locator('[data-ovl="c3"]').click(); pg.wait_for_timeout(200)
-    ok('Fonte do bloco: outro bloco começa com a fonte do tema', pg.input_value('#blk-font') == '')
-    pg.select_option('#blk-font', 'cinzel'); pg.wait_for_timeout(300)
+    ok('Fonte do bloco: outro bloco começa com a fonte do tema', tbval(pg, 'font') == '')
+    pick(pg, 'font', 'cinzel'); pg.wait_for_timeout(300)
     ok('Fonte do bloco: texto muda de fonte', 'Cinzel' in css(pg, '[data-canvas] [data-bid="c3"] p', 'fontFamily'))
     pg.locator('[data-ovl="c5"]').click(); pg.wait_for_timeout(200)
-    pg.select_option('#blk-font', 'caveat'); pg.wait_for_timeout(300)
+    pick(pg, 'font', 'caveat'); pg.wait_for_timeout(300)
     ok('Fonte do bloco: botão muda de fonte', 'Caveat' in css(pg, '[data-canvas] [data-bid="c5"] button', 'fontFamily'))
     pg.locator('[data-ovl="c4"]').click(); pg.wait_for_timeout(200)
-    has_cd = count(pg, '#blk-font') == 1
-    pg.select_option('#blk-font', 'unbounded'); pg.wait_for_timeout(300)
+    has_cd = count(pg, '[data-tb="font"]') == 1
+    pick(pg, 'font', 'unbounded'); pg.wait_for_timeout(300)
     nums = pg.evaluate("() => [...document.querySelectorAll('[data-canvas] [data-bid=\"c4\"] *')].filter(e => /^\\d+$/.test(e.textContent.trim()) && !e.children.length).map(e => getComputedStyle(e).fontFamily)")
     ok('Fonte do bloco: contagem regressiva usa a fonte escolhida', has_cd and nums and all('Unbounded' in n for n in nums), nums[:2])
-    pg.select_option('#blk-font', ''); pg.wait_for_timeout(300)
-    ok('Fonte do bloco: voltar à fonte do tema', pg.input_value('#blk-font') == '')
+    pick(pg, 'font', ''); pg.wait_for_timeout(300)
+    ok('Fonte do bloco: voltar à fonte do tema', tbval(pg, 'font') == '')
     # textos da abertura
     tab(pg, 'Abertura'); pg.wait_for_timeout(300)
     ids = ['op-headline', 'op-kicker', 'op-title', 'op-subtitle', 'op-hint']
@@ -1805,7 +1854,7 @@ def t_confra(pg, browser):
     ok('Criação: convite nasce com o visual, a foto e os nomes', inv['title'] == 'Fim de ano da Acme' and inv['theme']['baseName'] == 'Happy hour' and inv['setup']['kind'] == 'confraternizacao' and inv.get('names') == 'Fim de ano da Acme' and (inv['opening'].get('photoUrl') or '').startswith('/api/upload'), [inv['title'], inv['theme'].get('baseName'), inv.get('names')])
     ok('Criação: rascunho da criação limpo', pg.evaluate("localStorage.getItem('ci:criar')") in (None, 'null'))
     tab(pg, 'Abertura'); pg.wait_for_timeout(600)
-    ok('Selo: aviso do duplo clique e iniciais automáticas no campo', 'Duplo clique no selo troca as iniciais' in text(pg) and pg.get_attribute('#op-initials', 'placeholder') == 'Fi' and 'Vazio: Fi' in text(pg))
+    ok('Selo: aviso do duplo clique e iniciais automáticas no campo', 'Duplo clique no selo também edita' in text(pg) and pg.get_attribute('#op-initials', 'placeholder') == 'Fi' and 'Vazio: Fi' in text(pg))
     pg.evaluate("() => document.querySelector('main [data-ini]').scrollIntoView({block: 'center'})"); pg.wait_for_timeout(300)
     sb = pg.locator('main [data-ini]').first.bounding_box()
     pg.mouse.click(sb['x'] + sb['width'] / 2, sb['y'] + sb['height'] / 2); pg.wait_for_timeout(300)
@@ -2131,7 +2180,7 @@ def t_nav(pg, browser):
     go(pg, 'Editor/' + inv['id'], 2000)
     ok('Menu: prévia do editor também com ícones', count(pg, 'main nav[aria-label="Páginas do convite"] button svg') == 5)
     pg.click('aside button.pg:has-text("Galeria")'); pg.wait_for_timeout(300)
-    pg.click('button:has-text("Esta página")'); pg.wait_for_timeout(200)
+    pg.click('[data-testid="page-toggle"]'); pg.wait_for_timeout(200)
     ok('Menu: nome curto sem aviso', count(pg, '[data-testid="pg-name-longo"]') == 0)
     pg.fill('#pg-name', 'Lista de presentes dos noivos'); pg.press('#pg-name', 'Tab'); pg.wait_for_timeout(400)
     ok('Menu: editor avisa quando o nome não cabe no menu', count(pg, '[data-testid="pg-name-longo"]') == 1 and '5 páginas' in pg.inner_text('[data-testid="pg-name-longo"]'))
@@ -2173,7 +2222,7 @@ def t_design(pg, browser):
     # foto: forma, moldura, legenda e movimento
     pg.click('[data-ovl="c1"]'); pg.wait_for_timeout(200)
     pg.set_input_files('#media-file', FIX + 'foto.png'); pg.wait_for_timeout(1500)
-    pg.select_option('#foto-shape', 'coracao'); pg.select_option('#foto-frame', 'polaroid'); pg.select_option('#foto-motion', 'kenburns')
+    pick(pg, 'shape', 'coracao'); pick(pg, 'frame', 'polaroid'); pg.select_option('#foto-motion', 'kenburns')
     pg.check('#foto-caption'); pg.wait_for_timeout(300)
     fr = pg.locator('[data-canvas] [data-photo-frame]').first
     ok('Foto: forma e moldura na prévia', fr.get_attribute('data-photo-shape') == 'coracao' and fr.get_attribute('data-photo-frame') == 'polaroid')
@@ -2182,14 +2231,14 @@ def t_design(pg, browser):
     # fundo atrás da foto (aparece quando a foto não preenche o espaço)
     bgOf = "() => getComputedStyle(document.querySelector('[data-canvas] [data-photo-frame]').children[0]).backgroundColor"
     ok('Foto: fundo automático com moldura polaroid é o papel branco', pg.evaluate(bgOf) == 'rgb(255, 255, 255)', pg.evaluate(bgOf))
-    pg.select_option('#foto-frame', 'nenhuma'); pg.wait_for_timeout(200)
+    pick(pg, 'frame', 'nenhuma'); pg.wait_for_timeout(200)
     ok('Foto: sem moldura, o fundo automático é o do convite (transparente)', pg.evaluate(bgOf) == 'rgba(0, 0, 0, 0)', pg.evaluate(bgOf))
-    pg.select_option('#foto-fill', 'cor'); pg.wait_for_timeout(200)
+    pick(pg, 'fill', 'cor'); pg.wait_for_timeout(200)
     pg.evaluate("() => { const i = document.querySelector('#foto-fill-cor'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, '#123456'); i.dispatchEvent(new Event('input', {bubbles: true})); }"); pg.wait_for_timeout(200)
     ok('Foto: outra cor escolhida atrás da foto', pg.evaluate(bgOf) == 'rgb(18, 52, 86)', pg.evaluate(bgOf))
-    pg.select_option('#foto-fill', 'branco'); pg.wait_for_timeout(200)
+    pick(pg, 'fill', 'branco'); pg.wait_for_timeout(200)
     ok('Foto: fundo branco', pg.evaluate(bgOf) == 'rgb(255, 255, 255)' and count(pg, '#foto-fill-cor') == 0)
-    pg.select_option('#foto-frame', 'polaroid'); pg.select_option('#foto-fill', ''); pg.wait_for_timeout(200)
+    pick(pg, 'frame', 'polaroid'); pick(pg, 'fill', ''); pg.wait_for_timeout(200)
     # contagem: estilo
     pg.click('[data-ovl="c3"]'); pg.wait_for_timeout(200)
     pg.select_option('#cd-style', 'flip'); pg.wait_for_timeout(200)
@@ -2528,6 +2577,10 @@ def t_selo(pg, browser):
     ok('Selo: escolha só aparece nas aberturas com lacre', count(pg, '[data-testid="op-seal"]') == 0)
     pg.select_option('#op-anim', 'envelope'); pg.wait_for_timeout(400)
     ok('Selo: três estilos, clássico marcado', [pg.locator('[data-seal]').nth(i).get_attribute('data-seal') for i in range(count(pg, '[data-seal]'))] == ['classico', 'ramo', 'cera'] and pg.get_attribute('[data-seal="classico"]', 'aria-pressed') == 'true')
+    op_open(pg)
+    pg.click('[data-testid="op-wax-more"]'); pg.wait_for_timeout(150)
+    ok('Selo: paletas de cor recolhem num botão (painel curto)', count(pg, '[data-wax]') == 0 and count(pg, '[data-ink]') == 10)
+    op_open(pg)
     ok('Selo: 20 cores de selo e 10 cores de texto, com cor livre', count(pg, '[data-wax]') == 20 and count(pg, '[data-ink]') == 10 and count(pg, '#op-wax') == 1 and count(pg, '#op-ink') == 1 and 'Cor do selo' in text(pg) and 'Cor do texto (iniciais)' in text(pg))
     pg.click('[data-wax="#22355E"]'); pg.click('[data-ink="#D8B46A"]'); pg.wait_for_timeout(300)
     cc = pg.evaluate("() => { const c = getComputedStyle(document.querySelector('main [data-ini]').parentElement); return [c.backgroundColor, c.color] }")
@@ -2599,8 +2652,14 @@ def t_fase3(pg, browser):
     bid = bt.get_attribute('data-ovl')
     bt.click(); pg.wait_for_timeout(300)
     bar = '[data-testid="blk-toolbar"]'
-    ok('Barra: aparece acima da prévia com fonte, tamanho, cor, alinhamento, animação, duplicar, excluir e mais', count(pg, bar) == 1 and all(count(pg, bar + ' ' + x) == 1 for x in ['#blk-font', '#blk-fs', '[data-tb="color"]', '[data-tb="align"]', '#blk-anim', '[data-tb="dup"]', '[data-tb="del"]', '[data-tb="more"]']))
-    ok('Painel: fonte, tamanho e animação saem do painel (só na barra)', count(pg, 'aside[aria-label="Propriedades"] #blk-font') == 0 and count(pg, 'aside[aria-label="Propriedades"] #blk-anim') == 0 and count(pg, '[data-testid="tb-hint"]') == 1)
+    ok('Barra: aparece acima da prévia com fonte, tamanho, cor, alinhamento, animação, duplicar, excluir e mais', count(pg, bar) == 1 and all(count(pg, bar + ' ' + x) == 1 for x in ['[data-tb="font"]', '#blk-fs', '[data-tb="color"]', '[data-tb="align"]', '[data-tb="anim"]', '[data-tb="dup"]', '[data-tb="del"]', '[data-tb="more"]']))
+    ok('Painel enxuto: sem fonte, animação, duplicar/excluir e posição (estão na barra)', count(pg, 'aside[aria-label="Propriedades"] [data-tb]') == 0 and count(pg, 'aside[aria-label="Propriedades"] button[aria-label="Duplicar bloco"]') == 0 and count(pg, 'aside[aria-label="Propriedades"] #pos-x') == 0 and count(pg, '[data-testid="blk-head"]') == 1)
+    pick(pg, 'anim', 'zoom')
+    ok('Barra: animação escolhida numa lista curta', tbval(pg, 'anim') == 'zoom' and count(pg, '[data-testid="tb-pop"]') == 0)
+    pg.click(TB + '[data-tb="font"]'); pg.wait_for_timeout(150)
+    ok('Barra: lista de fontes mostra cada fonte com a própria letra', count(pg, '[data-testid="tb-pop"] [data-opt]') == 17 and 'Great Vibes' in pg.get_attribute('[data-testid="tb-pop"] [data-opt="greatvibes"]', 'style'))
+    pg.mouse.click(5, 880); pg.wait_for_timeout(150)
+    ok('Barra: clicar fora fecha a lista', count(pg, '[data-testid="tb-pop"]') == 0)
     ok('Prévia: sem selos de animação sobre os blocos', 'Surgir' not in pg.inner_text('[data-overlay]'))
     v0 = int(pg.input_value('#blk-fs'))
     pg.click('[data-tb="size-inc"]'); pg.wait_for_timeout(200)
@@ -2622,9 +2681,11 @@ def t_fase3(pg, browser):
     ok('Salvo: cor, alinhamento e tamanho do bloco', b.get('tcolor') == '#7A2633' and b.get('talign') == 'left' and b.get('fontSize') == v0 + 2, [b.get('tcolor'), b.get('talign'), b.get('fontSize')])
     fo = [i for i in range(count(pg, '[data-canvas] [data-ovl]')) if (pg.locator('[data-canvas] [data-ovl]').nth(i).get_attribute('aria-label') or '').startswith('Bloco Foto')]
     pg.locator('[data-canvas] [data-ovl]').nth(fo[0]).click(); pg.wait_for_timeout(300)
-    ok('Barra da foto: trocar, forma e moldura; fonte da legenda só com legenda', all(count(pg, bar + ' ' + x) == 1 for x in ['#tb-file', '#foto-shape', '#foto-frame']) and count(pg, bar + ' #blk-font') == 0)
+    ok('Barra da foto: trocar, forma e moldura; fonte da legenda só com legenda', all(count(pg, bar + ' ' + x) == 1 for x in ['#tb-file', '[data-tb="shape"]', '[data-tb="frame"]']) and count(pg, bar + ' [data-tb="font"]') == 0)
     pg.click('[data-tb="more"]'); pg.wait_for_timeout(300)
-    ok('Barra: "mais" abre a posição exata e as camadas no painel', pg.get_attribute('[data-testid="adv-toggle"]', 'aria-expanded') == 'true')
+    ok('Barra: "mais" abre a posição exata e as camadas numa janelinha', pg.get_attribute('[data-testid="adv-toggle"]', 'aria-expanded') == 'true' and count(pg, '[data-testid="adv-pop"] #pos-x') == 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+    ok('Barra: Esc fecha a posição exata', count(pg, '[data-testid="adv-pop"]') == 0)
     # abertura como primeira página
     ok('Abertura: primeiro item da lista de páginas', count(pg, '[data-testid="pg-abertura"]') == 1 and pg.evaluate("() => { const o = document.querySelector('[data-testid=\"pg-abertura\"]'); const p = document.querySelector('aside [data-page] button.pg'); return !!(o && p && (o.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING)); }"))
     pg.click('[data-testid="pg-abertura"]'); pg.wait_for_timeout(700)
