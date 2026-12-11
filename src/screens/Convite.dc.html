@@ -1055,7 +1055,10 @@ class Component extends DCLogic {
         wrap: (free && x.pos ? 'position: absolute; left: ' + Math.round(x.pos.x) + 'px; top: ' + Math.round(x.pos.y) + 'px; width: ' + Math.max(40, Math.round(x.pos.w)) + 'px; ' : '') +
           '--k: ' + api.fontScale(x, T) + '; animation-delay: ' + (i * 0.08).toFixed(2) + 's' +
           // fonte própria do bloco (vazio = fonte do tema)
-          ((f) => (f ? '; font-family: ' + f.family + '; --ff: ' + f.family + '; --fw: ' + f.weight + '; --fst: normal' : ''))(api.fontOf(x.fontKey)),
+          ((f) => (f ? '; font-family: ' + f.family + '; --ff: ' + f.family + '; --fw: ' + f.weight + '; --fst: normal' : ''))(api.fontOf(x.fontKey)) +
+          // cor e alinhamento próprios do bloco (barra de ferramentas do editor)
+          (/^#[0-9a-f]{6}$/i.test(x.tcolor || '') ? '; color: ' + x.tcolor : '') +
+          (['left', 'center', 'right'].indexOf(x.talign) !== -1 ? '; text-align: ' + x.talign : ''),
         text: this.nm(x.text), label: this.nm(x.label), url: x.url || '', address: x.address || '',
         mediaUrl: url, hasMedia: !!url, noMedia: !url,
         ratio: x.type === 'foto' ? String(api.photo.ratio(x.edit, T.layout, x.shape)) : '',

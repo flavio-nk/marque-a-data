@@ -26,6 +26,17 @@ button,input,select,textarea{font-family:inherit}
 .blk:hover{background:rgba(91,63,214,0.06)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .sec{margin:0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5E5A6B;font-weight:700}
+.tbar{display:flex;align-items:center;gap:2px;padding:5px;background:#FFFFFF;border:1px solid #DCD9E6;border-radius:12px;box-shadow:0 8px 24px rgba(23,21,31,.16);white-space:nowrap;font:500 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#17151F}
+.tbb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:34px;height:34px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:#2B2838;cursor:pointer;font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;flex:none}
+.tbb:hover{background:#F1EFF8}
+.tbb[aria-pressed="true"],.tbb[aria-expanded="true"]{background:#ECE8FB;color:#4A32C4}
+.tbb:focus-visible,.tbs:focus-visible,.tbn:focus-visible{outline:2px solid #5B3FD6;outline-offset:1px}
+.tbs{height:34px;max-width:150px;padding:0 6px;border:1px solid #E3E1EA;border-radius:8px;background:#FFFFFF;color:#17151F;font:500 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;flex:none}
+.tbn{width:44px;height:34px;box-sizing:border-box;padding:0 4px;border:1px solid #E3E1EA;border-radius:8px;text-align:center;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;-moz-appearance:textfield;flex:none}
+.tbn::-webkit-inner-spin-button,.tbn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tbsep{width:1px;height:22px;background:#E3E1EA;margin:0 4px;flex:none}
+.tbsw{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #E3E1EA;cursor:pointer;box-shadow:inset 0 0 0 2px #FFFFFF}
+.tbsw[aria-pressed="true"]{border-color:#5B3FD6}
 </style>
 </helmet>
 <div>
@@ -39,30 +50,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div style="min-height: 100vh; background: #ECEBF1; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column">
 
   <header style="background: #FFFFFF; border-bottom: 1px solid #E3E1EA; position: sticky; top: 0; z-index: 30">
-    <div style="padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+    <div data-testid="editor-header" style="{{lay.hdRow}}">
       <a href="Main.dc.html" onClick="{{onBackClick}}" aria-label="Voltar para Meus convites" style="width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #17151F; flex: none">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
-      <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column">
+      <div style="flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column">
         <label for="inv-title" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Nome do convite</label>
         <input id="inv-title" value="{{title}}" onChange="{{onTitle}}" style="border: 0; padding: 2px 0; font-size: 17px; font-weight: 700; color: #17151F; background: transparent; min-width: 0; text-overflow: ellipsis">
-        <span data-testid="save-status" style="font-size: 12px; color: {{saveColor}}">{{statusLine}}</span>
+        <span data-testid="save-status" style="font-size: 12px; color: {{saveColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{statusLine}}</span>
       </div>
       <div role="group" aria-label="Histórico de alterações" style="display: flex; gap: 4px">
         <button onClick="{{undo}}" disabled="{{cantUndo}}" aria-label="Desfazer" title="Desfazer (Ctrl+Z)" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E3E1EA; background: #FFFFFF; color: #17151F; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-4"></path></svg></button>
-        <button onClick="{{redo}}" disabled="{{cantRedo}}" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E3E1EA; background: #FFFFFF; color: #17151F; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9a5 5 0 0 0 0 10h4"></path></svg></button>
+        <button onClick="{{redo}}" disabled="{{cantRedo}}" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E3E1EA; background: #FFFFFF; color: #17151F; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; {{lay.hideN}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9a5 5 0 0 0 0 10h4"></path></svg></button>
       </div>
-      <button type="button" data-testid="guide-btn" onClick="{{gd.toggle}}" aria-expanded="{{gd.expanded}}" aria-label="{{gd.aria}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid {{gd.btnRing}}; background: {{gd.btnBg}}; color: {{gd.btnFg}}; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap">
+      <button type="button" data-testid="guide-btn" onClick="{{gd.toggle}}" aria-expanded="{{gd.expanded}}" aria-label="{{gd.aria}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid {{gd.btnRing}}; background: {{gd.btnBg}}; color: {{gd.btnFg}}; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; {{lay.guidePad}}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>
-        Guia
-        <span data-testid="guide-badge" style="padding: 1px 8px; border-radius: 999px; background: {{gd.badgeBg}}; color: {{gd.badgeFg}}; font-size: 12px; font-weight: 700">{{gd.badge}}</span>
+        <span style="{{lay.hideN}}">Guia</span>
+        <span data-testid="guide-badge" style="padding: 1px 8px; border-radius: 999px; background: {{gd.badgeBg}}; color: {{gd.badgeFg}}; font-size: 12px; font-weight: 700">{{gd.badgeShown}}</span>
       </button>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <button onClick="{{openPreview}}" title="Ver o convite como o convidado vê" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">
+        <button onClick="{{openPreview}}" title="Ver o convite como o convidado vê" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer; {{lay.hideN}}">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           <span>{{previewBtnLabel}}</span>
         </button>
-        <button data-testid="publish-btn" onClick="{{openPublish}}" style="min-height: 40px; padding: 0 18px; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer">{{publishLabel}}</button>
+        <button data-testid="publish-btn" onClick="{{openPublish}}" style="min-height: 40px; padding: {{lay.pubPad}}; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer">{{publishLabel}}</button>
       </div>
     </div>
   </header>
@@ -122,6 +133,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <section>
         <h2 class="sec" style="margin-bottom: 10px">Páginas</h2>
         <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+          <li data-opening-item="1" style="list-style: none">
+            <button class="pg" data-testid="pg-abertura" onClick="{{opItem.pick}}" aria-current="{{opItem.current}}" title="A primeira coisa que o convidado vê" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 10px 8px 8px; border-radius: 12px; border: {{opItem.border}}; background: {{opItem.bg}}; cursor: pointer; text-align: left; font-family: inherit">
+              <span aria-hidden="true" style="width: 16px; flex: none"></span>
+              <span aria-hidden="true" style="width: 32px; height: 48px; flex: none; border-radius: 6px; background: {{opItem.thumbBg}}; display: flex; align-items: center; justify-content: center; color: {{opItem.thumbFg}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+              </span>
+              <span style="display: flex; flex-direction: column; min-width: 0">
+                <span style="font-size: 15px; font-weight: 700; color: #17151F">Abertura</span>
+                <span style="font-size: 12px; color: #5E5A6B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{opItem.sub}}</span>
+              </span>
+            </button>
+          </li>
           <sc-for list="{{pageList}}" as="p" hint-placeholder-count="4">
             <li onPointerDown="{{p.pointerDown}}" data-page="{{p.id}}" style="display: flex; align-items: stretch; gap: 4px; border-radius: 12px; box-shadow: {{p.dropShadow}}; opacity: {{p.dragOpacity}}; user-select: none">
               <button class="pg" onClick="{{p.pick}}" onKeyDown="{{p.keyDown}}" aria-current="{{p.current}}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Arraste para mudar a ordem" style="flex: 1 1 auto; min-width: 0; width: 100%; min-height: 64px; display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 0; border-radius: 12px; border: {{p.ring}}; background: {{p.bg}}; color: #17151F; cursor: {{p.cursor}}; text-align: left">
@@ -143,7 +166,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </section>
     </aside>
 
-    <main style="flex: 999 1 420px; min-width: 0; padding: {{lay.mainPad}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px">
+    <main data-main="1" style="position: relative; flex: 999 1 420px; min-width: 0; padding: {{lay.mainPad}}; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px">
       <sc-if value="{{isOpeningView}}" hint-placeholder-val="{{ false }}">
         <div role="status" style="width: 360px; max-width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #EFECFB; color: #2F1F8F; font-size: 13px; box-sizing: border-box">
           <span style="flex: 1">{{openingNote}}</span>
@@ -193,6 +216,240 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </div>
       </sc-if>
 
+      <sc-if value="{{tb.row}}" hint-placeholder-val="{{ true }}">
+        <div data-testid="blk-toolbar-row" style="position: relative; z-index: 6; display: flex; justify-content: center; align-items: center; min-height: 46px; width: 100%; max-width: 860px">
+          <sc-if value="{{tb.show}}" hint-placeholder-val="{{ false }}">
+            <div role="toolbar" aria-label="Ferramentas do bloco" data-testid="blk-toolbar" class="tbar" onPointerDown="{{tb.stop}}" onKeyDown="{{tb.onKey}}" style="{{tb.style}}">
+              <sc-if value="{{tb.isFoto}}" hint-placeholder-val="{{ false }}">
+                <label class="tbb" title="Trocar a foto" style="position: relative">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                  Trocar
+                  <input id="tb-file" type="file" accept="image/*" onChange="{{onMediaFile}}" aria-label="Trocar a foto" class="sr-file">
+                </label>
+                <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="tbb" onClick="{{editSelPhoto}}" title="Recortar e ajustar a foto" data-tb="crop">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"></path></svg>
+                    Recortar
+                  </button>
+                </sc-if>
+                <span class="tbsep" aria-hidden="true"></span>
+                <label title="Forma da foto" style="display: inline-flex; align-items: center; gap: 3px; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM17.5 7.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M4 20l3.5-6 3.5 6zM14 14h6v6h-6z"></path></svg>
+                <select class="tbs" style="max-width: 112px" id="foto-shape" value="{{sel.shape}}" onChange="{{f.shape}}" aria-label="Forma da foto" title="Forma">
+                  <sc-for list="{{photoShapes}}" as="ps" hint-placeholder-count="8"><option value="{{ps.key}}">{{ps.label}}</option></sc-for>
+                </select>
+    </label>
+                <label title="Moldura da foto" style="display: inline-flex; align-items: center; gap: 3px; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM7 7h10v10H7z"></path></svg>
+                <select class="tbs" style="max-width: 112px" id="foto-frame" value="{{sel.pframe}}" onChange="{{f.pframe}}" aria-label="Moldura da foto" title="Moldura">
+                  <sc-for list="{{photoFrames}}" as="pf2" hint-placeholder-count="6"><option value="{{pf2.key}}">{{pf2.label}}</option></sc-for>
+                </select>
+    </label>
+                <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
+                  <label title="Fundo atrás da foto (aparece quando a foto não preenche o espaço)" style="display: inline-flex; align-items: center; gap: 3px; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg>
+                  <select class="tbs" style="max-width: 104px" id="foto-fill" value="{{sel.pfillSel}}" onChange="{{f.pfill}}" aria-label="Fundo atrás da foto" title="Fundo atrás da foto (aparece quando a foto não preenche o espaço)">
+                    <sc-for list="{{photoFills}}" as="pfl" hint-placeholder-count="5"><option value="{{pfl.key}}">{{pfl.label}}</option></sc-for>
+                  </select>
+    </label>
+                  <sc-if value="{{sel.pfillCustom}}" hint-placeholder-val="{{ false }}">
+                    <input id="foto-fill-cor" type="color" value="{{sel.pfillColor}}" onInput="{{f.pfillColor}}" onChange="{{f.pfillColor}}" aria-label="Cor do fundo atrás da foto" style="width: 30px; height: 30px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none">
+                  </sc-if>
+                </sc-if>
+                <span class="tbsep" aria-hidden="true"></span>
+              </sc-if>
+              <sc-if value="{{tb.showFont}}" hint-placeholder-val="{{ true }}">
+                <select class="tbs" id="blk-font" value="{{fs.font}}" onChange="{{fs.onFont}}" aria-label="{{fs.fontLabel}}" title="{{fs.fontLabel}}">
+                  <option value="">{{fs.themeFontLabel}}</option>
+                  <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+                </select>
+                <div role="group" aria-label="{{fs.label}}" style="display: inline-flex; align-items: center; gap: 2px; flex: none">
+                  <button type="button" class="tbb" onClick="{{fs.dec}}" aria-label="Diminuir: {{fs.label}}" title="Diminuir" data-tb="size-dec" style="min-width: 30px; padding: 0">−</button>
+                  <input class="tbn" id="blk-fs" type="number" min="{{fs.min}}" max="{{fs.max}}" value="{{fs.value}}" onChange="{{fs.onInput}}" aria-label="{{fs.label}} (px)" title="{{fs.sizeTitle}}">
+                  <button type="button" class="tbb" onClick="{{fs.inc}}" aria-label="Aumentar: {{fs.label}}" title="Aumentar" data-tb="size-inc" style="min-width: 30px; padding: 0">+</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{tb.hasColor}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="tbb" data-tb="color" onClick="{{tb.toggleColor}}" aria-expanded="{{tb.colorOpen}}" aria-label="Cor do texto: {{tb.colorName}}" title="Cor do texto">
+                  <span aria-hidden="true" style="display: inline-flex; flex-direction: column; align-items: center; gap: 1px; font: 800 14px/1 Georgia, serif">A<span style="width: 16px; height: 4px; border-radius: 2px; background: {{tb.colorShow}}; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15)"></span></span>
+                </button>
+              </sc-if>
+              <sc-if value="{{tb.hasAlign}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="tbb" data-tb="align" onClick="{{tb.cycleAlign}}" aria-label="Alinhamento: {{tb.alignName}}. Clique para trocar" title="Alinhamento: {{tb.alignName}}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{tb.alignIcon}}"></path></svg>
+                </button>
+              </sc-if>
+              <span class="tbsep" aria-hidden="true"></span>
+              <label style="display: inline-flex; align-items: center; gap: 4px; flex: none" title="Animação ao aparecer na tela">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>
+                <select class="tbs" id="blk-anim" value="{{sel.anim}}" onChange="{{onAnim}}" aria-label="Animação ao aparecer na tela" style="max-width: 136px">
+                  <sc-for list="{{blockAnims}}" as="ba" hint-placeholder-count="9"><option value="{{ba.key}}">{{ba.label}}</option></sc-for>
+                </select>
+              </label>
+              <span class="tbsep" aria-hidden="true"></span>
+              <button type="button" class="tbb" onClick="{{dupBlock}}" aria-label="Duplicar bloco" title="Duplicar bloco" data-tb="dup"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+              <button type="button" class="tbb" onClick="{{removeBlock}}" aria-label="Excluir bloco" title="Excluir bloco" data-tb="del"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+              <button type="button" class="tbb" onClick="{{tb.more}}" aria-label="Mais opções do bloco" title="Mais opções (posição exata e camadas)" data-tb="more"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+            </div>
+            <sc-if value="{{tb.colorPop}}" hint-placeholder-val="{{ false }}">
+              <div role="dialog" aria-label="Cor do texto" data-testid="tb-color" onPointerDown="{{tb.stop}}" onKeyDown="{{tb.onKey}}" style="{{tb.popStyle}}">
+                <div style="display: grid; grid-template-columns: repeat(6, 28px); gap: 8px">
+                  <sc-for list="{{tb.swatches}}" as="cs" hint-placeholder-count="12">
+                    <button type="button" class="tbsw" data-tcolor="{{cs.hex}}" aria-pressed="{{cs.on}}" aria-label="{{cs.label}}" title="{{cs.label}}" onClick="{{cs.pick}}" style="background: {{cs.bg}}"></button>
+                  </sc-for>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px">
+                  <input id="tb-color-in" type="color" value="{{tb.colorValue}}" onChange="{{tb.onColor}}" aria-label="Outra cor" style="width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer">
+                  <label for="tb-color-in" style="flex: 1; font-size: 13px; color: #3D3A4A; cursor: pointer">Outra cor</label>
+                  <button type="button" class="tbb" onClick="{{tb.resetColor}}" data-tb="color-reset" style="border: 1px solid #E3E1EA">Cor do tema</button>
+                </div>
+              </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{otb.show}}" hint-placeholder-val="{{ false }}">
+            <div role="toolbar" aria-label="Ferramentas do texto da abertura" data-testid="ot-toolbar" class="tbar" onPointerDown="{{otb.stop}}" onKeyDown="{{otb.onKey}}" style="{{otb.style}}">
+              <span style="padding: 0 8px 0 6px; font-size: 13px; font-weight: 700; color: #4A32C4; flex: none">{{otb.label}}</span>
+              <span class="tbsep" aria-hidden="true"></span>
+              <select class="tbs" id="ot-font" value="{{otb.font}}" onChange="{{otb.onFont}}" aria-label="Fonte: {{otb.label}}" title="Fonte">
+                <option value="">Fonte do tema</option>
+                <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+              </select>
+              <div role="group" aria-label="Tamanho: {{otb.label}}" style="display: inline-flex; align-items: center; gap: 2px; flex: none">
+                <button type="button" class="tbb" onClick="{{otb.dec}}" aria-label="Diminuir: {{otb.label}}" title="Diminuir" data-tb="ot-dec" style="min-width: 30px; padding: 0">−</button>
+                <input class="tbn" id="ot-size" type="number" min="50" max="250" step="5" value="{{otb.size}}" onChange="{{otb.onSize}}" aria-label="Tamanho em porcentagem: {{otb.label}}" title="Tamanho (%)">
+                <span aria-hidden="true" style="font-size: 12px; color: #5E5A6B">%</span>
+                <button type="button" class="tbb" onClick="{{otb.inc}}" aria-label="Aumentar: {{otb.label}}" title="Aumentar" data-tb="ot-inc" style="min-width: 30px; padding: 0">+</button>
+              </div>
+              <sc-if value="{{otb.custom}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="tbb" onClick="{{otb.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" data-tb="ot-reset">↺</button>
+              </sc-if>
+              <span class="tbsep" aria-hidden="true"></span>
+              <sc-if value="{{otb.canWrite}}" hint-placeholder-val="{{ true }}">
+                <button type="button" class="tbb" onClick="{{otb.write}}" data-tb="ot-write" title="Escrever o texto (ou clique de novo nele, na prévia)">Escrever</button>
+              </sc-if>
+              <button type="button" class="tbb" onClick="{{otb.close}}" aria-label="Fechar a barra" title="Fechar" data-tb="ot-close">✕</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{otb.idle}}" hint-placeholder-val="{{ false }}">
+            <p data-testid="ot-toolbar-idle" style="margin: 0; padding: 10px 14px; border: 1px dashed #D6D3E0; border-radius: 12px; font-size: 13px; color: #5E5A6B">Clique num texto da abertura para mudar fonte e tamanho; clique de novo para escrever.</p>
+          </sc-if>
+          <sc-if value="{{tb.idle}}" hint-placeholder-val="{{ true }}">
+            <p data-testid="blk-toolbar-idle" style="margin: 0; padding: 10px 14px; border: 1px dashed #D6D3E0; border-radius: 12px; font-size: 13px; color: #5E5A6B">Clique num bloco da prévia para ver as ferramentas dele aqui.</p>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{otb.dock}}" hint-placeholder-val="{{ false }}">
+        <div role="toolbar" aria-label="Ferramentas do texto da abertura" data-testid="ot-toolbar" class="tbar" onPointerDown="{{otb.stop}}" onKeyDown="{{otb.onKey}}" style="{{otb.style}}">
+          <span style="padding: 0 8px 0 6px; font-size: 13px; font-weight: 700; color: #4A32C4; flex: none">{{otb.label}}</span>
+          <span class="tbsep" aria-hidden="true"></span>
+          <select class="tbs" id="ot-font" value="{{otb.font}}" onChange="{{otb.onFont}}" aria-label="Fonte: {{otb.label}}" title="Fonte">
+            <option value="">Fonte do tema</option>
+            <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+          </select>
+          <div role="group" aria-label="Tamanho: {{otb.label}}" style="display: inline-flex; align-items: center; gap: 2px; flex: none">
+            <button type="button" class="tbb" onClick="{{otb.dec}}" aria-label="Diminuir: {{otb.label}}" title="Diminuir" data-tb="ot-dec" style="min-width: 30px; padding: 0">−</button>
+            <input class="tbn" id="ot-size" type="number" min="50" max="250" step="5" value="{{otb.size}}" onChange="{{otb.onSize}}" aria-label="Tamanho em porcentagem: {{otb.label}}" title="Tamanho (%)">
+            <span aria-hidden="true" style="font-size: 12px; color: #5E5A6B">%</span>
+            <button type="button" class="tbb" onClick="{{otb.inc}}" aria-label="Aumentar: {{otb.label}}" title="Aumentar" data-tb="ot-inc" style="min-width: 30px; padding: 0">+</button>
+          </div>
+          <sc-if value="{{otb.custom}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="tbb" onClick="{{otb.reset}}" aria-label="Voltar ao padrão do tema" title="Voltar ao padrão do tema" data-tb="ot-reset">↺</button>
+          </sc-if>
+          <span class="tbsep" aria-hidden="true"></span>
+          <sc-if value="{{otb.canWrite}}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="tbb" onClick="{{otb.write}}" data-tb="ot-write" title="Escrever o texto (ou clique de novo nele, na prévia)">Escrever</button>
+          </sc-if>
+          <button type="button" class="tbb" onClick="{{otb.close}}" aria-label="Fechar a barra" title="Fechar" data-tb="ot-close">✕</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{tb.dock}}" hint-placeholder-val="{{ false }}">
+        <div role="toolbar" aria-label="Ferramentas do bloco" data-testid="blk-toolbar" class="tbar" onPointerDown="{{tb.stop}}" onKeyDown="{{tb.onKey}}" style="{{tb.style}}">
+          <button type="button" class="tbb" onClick="{{tb.editPanel}}" data-tb="edit" title="Editar o conteúdo do bloco" style="background: #5B3FD6; color: #FFFFFF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            Editar
+          </button>
+          <span class="tbsep" aria-hidden="true"></span>
+          <sc-if value="{{tb.isFoto}}" hint-placeholder-val="{{ false }}">
+            <label class="tbb" title="Trocar a foto" style="position: relative">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              Trocar
+              <input id="tb-file" type="file" accept="image/*" onChange="{{onMediaFile}}" aria-label="Trocar a foto" class="sr-file">
+            </label>
+            <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="tbb" onClick="{{editSelPhoto}}" title="Recortar e ajustar a foto" data-tb="crop">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"></path></svg>
+                Recortar
+              </button>
+            </sc-if>
+            <span class="tbsep" aria-hidden="true"></span>
+            <label title="Forma da foto" style="display: inline-flex; align-items: center; gap: 3px; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM17.5 7.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M4 20l3.5-6 3.5 6zM14 14h6v6h-6z"></path></svg>
+            <select class="tbs" style="max-width: 112px" id="foto-shape" value="{{sel.shape}}" onChange="{{f.shape}}" aria-label="Forma da foto" title="Forma">
+              <sc-for list="{{photoShapes}}" as="ps" hint-placeholder-count="8"><option value="{{ps.key}}">{{ps.label}}</option></sc-for>
+            </select>
+</label>
+            <label title="Moldura da foto" style="display: inline-flex; align-items: center; gap: 3px; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM7 7h10v10H7z"></path></svg>
+            <select class="tbs" style="max-width: 112px" id="foto-frame" value="{{sel.pframe}}" onChange="{{f.pframe}}" aria-label="Moldura da foto" title="Moldura">
+              <sc-for list="{{photoFrames}}" as="pf2" hint-placeholder-count="6"><option value="{{pf2.key}}">{{pf2.label}}</option></sc-for>
+            </select>
+</label>
+            <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
+              <label title="Fundo atrás da foto (aparece quando a foto não preenche o espaço)" style="display: inline-flex; align-items: center; gap: 3px; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg>
+              <select class="tbs" style="max-width: 104px" id="foto-fill" value="{{sel.pfillSel}}" onChange="{{f.pfill}}" aria-label="Fundo atrás da foto" title="Fundo atrás da foto (aparece quando a foto não preenche o espaço)">
+                <sc-for list="{{photoFills}}" as="pfl" hint-placeholder-count="5"><option value="{{pfl.key}}">{{pfl.label}}</option></sc-for>
+              </select>
+</label>
+              <sc-if value="{{sel.pfillCustom}}" hint-placeholder-val="{{ false }}">
+                <input id="foto-fill-cor" type="color" value="{{sel.pfillColor}}" onInput="{{f.pfillColor}}" onChange="{{f.pfillColor}}" aria-label="Cor do fundo atrás da foto" style="width: 30px; height: 30px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none">
+              </sc-if>
+            </sc-if>
+            <span class="tbsep" aria-hidden="true"></span>
+          </sc-if>
+          <sc-if value="{{tb.showFont}}" hint-placeholder-val="{{ true }}">
+            <select class="tbs" id="blk-font" value="{{fs.font}}" onChange="{{fs.onFont}}" aria-label="{{fs.fontLabel}}" title="{{fs.fontLabel}}">
+              <option value="">{{fs.themeFontLabel}}</option>
+              <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
+            </select>
+            <div role="group" aria-label="{{fs.label}}" style="display: inline-flex; align-items: center; gap: 2px; flex: none">
+              <button type="button" class="tbb" onClick="{{fs.dec}}" aria-label="Diminuir: {{fs.label}}" title="Diminuir" data-tb="size-dec" style="min-width: 30px; padding: 0">−</button>
+              <input class="tbn" id="blk-fs" type="number" min="{{fs.min}}" max="{{fs.max}}" value="{{fs.value}}" onChange="{{fs.onInput}}" aria-label="{{fs.label}} (px)" title="{{fs.sizeTitle}}">
+              <button type="button" class="tbb" onClick="{{fs.inc}}" aria-label="Aumentar: {{fs.label}}" title="Aumentar" data-tb="size-inc" style="min-width: 30px; padding: 0">+</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{tb.hasColor}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="tbb" data-tb="color" onClick="{{tb.toggleColor}}" aria-expanded="{{tb.colorOpen}}" aria-label="Cor do texto: {{tb.colorName}}" title="Cor do texto">
+              <span aria-hidden="true" style="display: inline-flex; flex-direction: column; align-items: center; gap: 1px; font: 800 14px/1 Georgia, serif">A<span style="width: 16px; height: 4px; border-radius: 2px; background: {{tb.colorShow}}; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15)"></span></span>
+            </button>
+          </sc-if>
+          <sc-if value="{{tb.hasAlign}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="tbb" data-tb="align" onClick="{{tb.cycleAlign}}" aria-label="Alinhamento: {{tb.alignName}}. Clique para trocar" title="Alinhamento: {{tb.alignName}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{tb.alignIcon}}"></path></svg>
+            </button>
+          </sc-if>
+          <span class="tbsep" aria-hidden="true"></span>
+          <label style="display: inline-flex; align-items: center; gap: 4px; flex: none" title="Animação ao aparecer na tela">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>
+            <select class="tbs" id="blk-anim" value="{{sel.anim}}" onChange="{{onAnim}}" aria-label="Animação ao aparecer na tela" style="max-width: 136px">
+              <sc-for list="{{blockAnims}}" as="ba" hint-placeholder-count="9"><option value="{{ba.key}}">{{ba.label}}</option></sc-for>
+            </select>
+          </label>
+          <span class="tbsep" aria-hidden="true"></span>
+          <button type="button" class="tbb" onClick="{{dupBlock}}" aria-label="Duplicar bloco" title="Duplicar bloco" data-tb="dup"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+          <button type="button" class="tbb" onClick="{{removeBlock}}" aria-label="Excluir bloco" title="Excluir bloco" data-tb="del"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+          <button type="button" class="tbb" onClick="{{tb.more}}" aria-label="Mais opções do bloco" title="Mais opções (posição exata e camadas)" data-tb="more"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+        </div>
+        <sc-if value="{{tb.colorPop}}" hint-placeholder-val="{{ false }}">
+          <div role="dialog" aria-label="Cor do texto" data-testid="tb-color" onPointerDown="{{tb.stop}}" onKeyDown="{{tb.onKey}}" style="{{tb.popStyle}}">
+            <div style="display: grid; grid-template-columns: repeat(6, 28px); gap: 8px">
+              <sc-for list="{{tb.swatches}}" as="cs" hint-placeholder-count="12">
+                <button type="button" class="tbsw" data-tcolor="{{cs.hex}}" aria-pressed="{{cs.on}}" aria-label="{{cs.label}}" title="{{cs.label}}" onClick="{{cs.pick}}" style="background: {{cs.bg}}"></button>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px">
+              <input id="tb-color-in" type="color" value="{{tb.colorValue}}" onChange="{{tb.onColor}}" aria-label="Outra cor" style="width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer">
+              <label for="tb-color-in" style="flex: 1; font-size: 13px; color: #3D3A4A; cursor: pointer">Outra cor</label>
+              <button type="button" class="tbb" onClick="{{tb.resetColor}}" data-tb="color-reset" style="border: 1px solid #E3E1EA">Cor do tema</button>
+            </div>
+          </div>
+        </sc-if>
+      </sc-if>
+
       <div data-testid="phone-frame" style="position: relative; width: 360px; max-width: 100%; height: 740px; border: 10px solid #17151F; border-radius: 44px; background: {{T.bg}}; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; zoom: {{fitZ}}">
         <sc-if value="{{isPagesView}}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{pageBg.has}}" hint-placeholder-val="{{ false }}">
@@ -217,9 +474,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
                   <sc-for list="{{cv.boxes}}" as="bx" hint-placeholder-count="5">
                     <div class="blk" role="button" tabindex="0" aria-label="{{bx.aria}}" aria-pressed="{{bx.pressed}}" data-ovl="{{bx.id}}" onPointerDown="{{bx.down}}" onDblClick="{{bx.dbl}}" onKeyDown="{{bx.key}}" style="{{bx.style}}">
-                      <sc-if value="{{bx.hasAnim}}" hint-placeholder-val="{{ false }}">
-                        <span style="position: absolute; top: -11px; right: 8px; padding: 1px 8px; border-radius: 999px; background: #5B3FD6; color: #FFFFFF; font: 700 12px 'Plus Jakarta Sans', sans-serif; pointer-events: none">{{bx.animLabel}}</span>
-                      </sc-if>
                       <sc-if value="{{bx.isBound}}" hint-placeholder-val="{{ false }}">
                         <span data-testid="bound-badge" style="position: absolute; bottom: -10px; left: 8px; padding: 1px 8px; border-radius: 999px; background: #1E6B43; color: #FFFFFF; font: 700 11px 'Plus Jakarta Sans', sans-serif; pointer-events: none; white-space: nowrap">Do evento</span>
                       </sc-if>
@@ -276,7 +530,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <sc-if value="{{isOpeningView}}" hint-placeholder-val="{{ false }}">
           <div style="width: 340px; height: 720px; overflow: hidden">
             <div style="width: 390px; height: 844px; transform: scale(0.8718); transform-origin: top left">
-              <dc-import name="Abertura" key="{{openingKey}}" tst="{{op.tst}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" seal="{{op.seal}}" initials="{{op.initials}}" on-edit-initials="{{op.onInlineInitials}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
+              <dc-import name="Abertura" key="{{openingKey}}" tst="{{op.tst}}" photo="{{op.photo}}" recipient="{{op.recipient}}" headline="{{op.headlineValue}}" hint="{{op.hint}}" trigger="{{op.trigger}}" seal="{{op.seal}}" initials="{{op.initials}}" on-edit-initials="{{op.onInlineInitials}}" on-edit-text="{{op.onEditText}}" on-pick-text="{{op.onPickText}}" picked-text="{{op.picked}}" text-values="{{op.textValues}}" anim="{{T.anim}}" layout="{{T.layout}}" bg="{{T.bg}}" fg="{{T.fg}}" accent="{{T.accent}}" paper="{{T.paper}}" ph="{{T.ph}}" btn-fg="{{T.btnFg}}" font="{{T.font}}" weight="{{T.weight}}" fstyle="{{T.fstyle}}" kicker="{{coverKicker}}" titulo="{{op.titleValue}}" data="{{op.subtitleValue}}" btn-radius="{{T.radius}}" show-link="{{noLink}}" music="{{musicCfg}}" hint-size="390px,844px"></dc-import>
             </div>
           </div>
         </sc-if>
@@ -352,40 +606,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
                           </sc-for>
                         </select>
                       </div>
-                      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-                        <div>
-                          <label class="lbl" for="foto-shape">Forma</label>
-                          <select class="fld" id="foto-shape" value="{{sel.shape}}" onChange="{{f.shape}}">
-                            <sc-for list="{{photoShapes}}" as="ps" hint-placeholder-count="8"><option value="{{ps.key}}">{{ps.label}}</option></sc-for>
-                          </select>
-                        </div>
-                        <div>
-                          <label class="lbl" for="foto-frame">Moldura</label>
-                          <select class="fld" id="foto-frame" value="{{sel.pframe}}" onChange="{{f.pframe}}">
-                            <sc-for list="{{photoFrames}}" as="pf2" hint-placeholder-count="6"><option value="{{pf2.key}}">{{pf2.label}}</option></sc-for>
-                          </select>
-                        </div>
-                      </div>
                       <div>
                         <label class="lbl" for="foto-motion">Movimento da foto</label>
                         <select class="fld" id="foto-motion" value="{{sel.motion}}" onChange="{{f.motion}}">
                           <sc-for list="{{photoMotions}}" as="pm" hint-placeholder-count="4"><option value="{{pm.key}}">{{pm.label}}</option></sc-for>
                         </select>
                       </div>
-                      <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
-                        <div>
-                          <label class="lbl" for="foto-fill">Fundo atrás da foto</label>
-                          <div style="display: flex; gap: 8px; align-items: center">
-                            <select class="fld" id="foto-fill" value="{{sel.pfillSel}}" onChange="{{f.pfill}}" style="flex: 1 1 auto">
-                              <sc-for list="{{photoFills}}" as="pfl" hint-placeholder-count="5"><option value="{{pfl.key}}">{{pfl.label}}</option></sc-for>
-                            </select>
-                            <sc-if value="{{sel.pfillCustom}}" hint-placeholder-val="{{ false }}">
-                              <input id="foto-fill-cor" type="color" value="{{sel.pfillColor}}" onInput="{{f.pfillColor}}" onChange="{{f.pfillColor}}" aria-label="Cor do fundo atrás da foto" style="width: 44px; height: 40px; padding: 0; border: 1px solid #D6D3E0; border-radius: 8px; background: #FFFFFF; cursor: pointer; flex: none">
-                            </sc-if>
-                          </div>
-                          <span style="display: block; margin-top: 4px; font-size: 12px; color: #5E5A6B">Aparece quando a foto não preenche o espaço (por exemplo, com zoom menor que 100%).</span>
-                        </div>
-                      </sc-if>
                       <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input id="foto-caption" type="checkbox" checked="{{sel.caption}}" onChange="{{f.caption}}" style="width: 18px; height: 18px; accent-color: #5B3FD6"> Mostrar a legenda no convite</label>
                       <sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ true }}">
                         <div style="display: flex; flex-direction: column; gap: 8px">
@@ -661,37 +887,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 </div>
               </sc-if>
 
-              <sc-if value="{{fs.show}}" hint-placeholder-val="{{ true }}">
-                <div>
-                  <label class="lbl" for="blk-font">{{fs.fontLabel}}</label>
-                  <select class="fld" id="blk-font" value="{{fs.font}}" onChange="{{fs.onFont}}">
-                    <option value="">{{fs.themeFontLabel}}</option>
-                    <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
-                  </select>
-                </div>
-              </sc-if>
-              <sc-if value="{{fs.show}}" hint-placeholder-val="{{ true }}">
-                <div>
-                  <label class="lbl" for="blk-fs">{{fs.label}} (px)</label>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <input id="blk-fs-range" type="range" min="{{fs.min}}" max="{{fs.max}}" step="1" value="{{fs.value}}" onInput="{{fs.onInput}}" aria-label="{{fs.label}}" style="flex: 1 1 auto; min-width: 0; min-height: 36px; accent-color: #5B3FD6">
-                    <input class="fld" id="blk-fs" type="number" min="{{fs.min}}" max="{{fs.max}}" value="{{fs.value}}" onChange="{{fs.onInput}}" style="width: 80px; flex: none">
-                  </div>
-                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: 12px; color: #5E5A6B">
-                    <span>{{fs.hint}}</span>
-                    <sc-if value="{{fs.custom}}" hint-placeholder-val="{{ false }}">
-                      <button onClick="{{fs.reset}}" style="padding: 0; min-height: 28px; border: 0; background: transparent; color: #4A32C4; font-weight: 600; font-size: 12px; cursor: pointer; text-decoration: underline">Voltar ao padrão ({{fs.base}} px)</button>
-                    </sc-if>
-                  </div>
-                </div>
-              </sc-if>
-
-              <div>
-                <label class="lbl" for="blk-anim">Ao aparecer na tela</label>
-                <select class="fld" id="blk-anim" value="{{sel.anim}}" onChange="{{onAnim}}">
-                  <sc-for list="{{blockAnims}}" as="ba" hint-placeholder-count="9"><option value="{{ba.key}}">{{ba.label}}</option></sc-for>
-                </select>
-              </div>
+              <p data-testid="tb-hint" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F7F6FB; font-size: 13px; line-height: 1.45; color: #3D3A4A">{{tbHint}}</p>
 
               <div style="border-top: 1px solid #EEECF3; padding-top: 12px">
                 <button data-testid="adv-toggle" onClick="{{toggleAdv}}" aria-expanded="{{advOpenAttr}}" style="width: 100%; min-height: 40px; padding: 0 4px; border: 0; background: transparent; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between">Posição exata e camadas (avançado) <span aria-hidden="true">{{advArrow}}</span></button>
@@ -799,109 +995,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </div>
       </sc-if>
 
-      <sc-if value="{{isLookPanel}}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; flex-direction: column; gap: 10px">
-          <p style="margin: 0; font-size: 13px; color: #5E5A6B">Vale para o convite inteiro.</p>
-          <div style="border: 1px solid #E3E1EA; border-radius: 14px; overflow: hidden">
-            <button data-testid="ap-tema" onClick="{{ap.tema.toggle}}" aria-expanded="{{ap.tema.attr}}" style="width: 100%; min-height: 56px; padding: 8px 14px; border: 0; background: {{ap.tema.bg}}; color: #17151F; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
-              <span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 15px">Tema, cores e letras</strong><span style="font-size: 12px; color: #5E5A6B">{{ap.temaSub}}</span></span>
-              <span aria-hidden="true" style="font-size: 14px">{{ap.tema.arrow}}</span>
-            </button>
-            <sc-if value="{{ap.tema.open}}" hint-placeholder-val="{{ false }}">
-              <div style="padding: 4px 14px 16px">
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; align-items: center; gap: 12px">
-            <span aria-hidden="true" style="display: flex; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; border: 1px solid #E3E1EA; flex: none">
-              <span style="flex: 2; background: {{T.bg}}"></span><span style="flex: 1; background: {{T.accent}}"></span>
-            </span>
-            <span style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.3">
-              <span style="font-size: 12px; color: #5E5A6B; font-weight: 600">Baseado no tema</span>
-              <strong>{{T.baseName}}</strong>
-            </span>
-            <sc-if value="{{T.modified}}" hint-placeholder-val="{{ false }}">
-              <span style="padding: 2px 10px; border-radius: 999px; background: #EFECFB; color: #3B26A8; font-size: 12px; font-weight: 700">Personalizado</span>
-            </sc-if>
+      <sc-if value="{{isOpeningPanel}}" hint-placeholder-val="{{ false }}">
+        <div data-testid="opening-panel" style="display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <h2 style="margin: 0; font-size: 18px; color: #17151F">Abertura do convite</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #5E5A6B">Na prévia, clique num texto da abertura para mudar fonte e tamanho na barra; clique de novo para escrever.</p>
           </div>
-          <p style="margin: 0; font-size: 13px; color: #5E5A6B">As mudanças valem só para este convite. O tema original continua igual na galeria.</p>
 
-          <section style="display: flex; flex-direction: column; gap: 10px">
-            <h2 class="sec">Paletas</h2>
-            <div role="group" aria-label="Paletas de cores" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
-              <sc-for list="{{paletteSwatches}}" as="pl" hint-placeholder-count="24">
-                <button onClick="{{pl.apply}}" aria-label="Paleta {{pl.label}}" title="{{pl.label}}" style="height: 40px; padding: 0; border-radius: 8px; border: 2px solid {{pl.ring}}; overflow: hidden; cursor: pointer; display: flex; background: {{pl.bg}}">
-                  <span aria-hidden="true" style="flex: 2; background: {{pl.bg}}"></span><span aria-hidden="true" style="flex: 1; background: {{pl.accent}}"></span>
-                </button>
-              </sc-for>
-            </div>
-            <span style="font-size: 12px; color: #5E5A6B">{{paletteHint}}</span>
-          </section>
-
-          <section style="display: flex; flex-direction: column; gap: 10px">
-            <h2 class="sec">Cores</h2>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-              <sc-for list="{{colorFields}}" as="c" hint-placeholder-count="6">
-                <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #E3E1EA; border-radius: 10px; min-width: 0">
-                  <input type="color" id="{{c.id}}" value="{{c.value}}" onChange="{{c.change}}" style="width: 36px; height: 36px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none">
-                  <label for="{{c.id}}" style="font-size: 13px; font-weight: 600; line-height: 1.25; cursor: pointer; min-width: 0">{{c.label}}</label>
-                </div>
-              </sc-for>
-            </div>
-          </section>
-
-          <section style="display: flex; flex-direction: column; gap: 12px">
-            <h2 class="sec">Tipografia e estilo</h2>
-            <div>
-              <label class="lbl" for="th-font">Fonte dos títulos</label>
-              <select class="fld" id="th-font" value="{{T.fontKey}}" onChange="{{onFont}}">
-                <sc-for list="{{fontOptions}}" as="fo" hint-placeholder-count="16"><option value="{{fo.key}}">{{fo.label}}</option></sc-for>
-              </select>
-            </div>
-            <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input type="checkbox" checked="{{T.italic}}" onChange="{{toggleItalic}}" style="width: 18px; height: 18px; accent-color: #5B3FD6"> Títulos em itálico</label>
-            <div>
-              <label class="lbl" for="th-layout">Layout das páginas</label>
-              <select class="fld" id="th-layout" value="{{T.layout}}" onChange="{{onLayout}}">
-                <sc-for list="{{layoutOptions}}" as="lo" hint-placeholder-count="15"><option value="{{lo.key}}">{{lo.label}}</option></sc-for>
-              </select>
-            </div>
-            <div>
-              <label class="lbl" for="th-radius">Formato dos botões</label>
-              <select class="fld" id="th-radius" value="{{T.radiusKey}}" onChange="{{onRadius}}">
-                <option value="pilula">Pílula</option>
-                <option value="arredondado">Arredondado</option>
-                <option value="reto">Reto</option>
-              </select>
-            </div>
-            <div>
-              <label class="lbl" for="th-fx">Efeito animado de fundo</label>
-              <select class="fld" id="th-fx" value="{{T.fx}}" onChange="{{onFx}}">
-                <sc-for list="{{fxOptions}}" as="fx" hint-placeholder-count="8"><option value="{{fx.key}}">{{fx.label}}</option></sc-for>
-              </select>
-              <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Partículas leves passando atrás do conteúdo, em todas as páginas.</span>
-            </div>
-            <div>
-              <label class="lbl" for="th-pagefx">Transição entre páginas</label>
-              <select class="fld" id="th-pagefx" value="{{T.pageFx}}" onChange="{{onPageFx}}">
-                <sc-for list="{{pageFxOptions}}" as="px" hint-placeholder-count="5"><option value="{{px.key}}">{{px.label}}</option></sc-for>
-              </select>
-            </div>
-          </section>
-
-          
-
-          <section style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEECF3; padding-top: 16px">
-<sc-if value="{{canSaveTheme}}" hint-placeholder-val="{{ true }}">            <button onClick="{{saveAsTheme}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Salvar como novo tema</button></sc-if>
-            <button onClick="{{resetTheme}}" disabled="{{T.unmodified}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Restaurar tema {{T.baseName}}</button>
-            <button onClick="{{changeTheme}}" style="align-self: center; min-height: 40px; padding: 0 8px; border: 0; background: transparent; color: #4A32C4; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline">Trocar tema base</button>
-          </section>
-        </div></div>
-            </sc-if>
-          </div>
-          <div style="border: 1px solid #E3E1EA; border-radius: 14px; overflow: hidden">
-            <button data-testid="ap-abertura" onClick="{{ap.abertura.toggle}}" aria-expanded="{{ap.abertura.attr}}" style="width: 100%; min-height: 56px; padding: 8px 14px; border: 0; background: {{ap.abertura.bg}}; color: #17151F; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
-              <span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 15px">Abertura do convite</strong><span style="font-size: 12px; color: #5E5A6B">{{ap.aberturaSub}}</span></span>
-              <span aria-hidden="true" style="font-size: 14px">{{ap.abertura.arrow}}</span>
-            </button>
-            <sc-if value="{{ap.abertura.open}}" hint-placeholder-val="{{ false }}">
               <div style="padding: 4px 14px 16px">
         <div style="display: flex; flex-direction: column; gap: 14px">
           <p style="margin: 0; font-size: 13px; color: #5E5A6B">O convite chega fechado. Isto é o que o convidado vê antes de abrir; a prévia mostra o resultado.</p>
@@ -1095,8 +1195,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
             Ver abertura na prévia
           </button>
         </div></div>
-            </sc-if>
-          </div>
           <div style="border: 1px solid #E3E1EA; border-radius: 14px; overflow: hidden">
             <button data-testid="ap-musica" onClick="{{ap.musica.toggle}}" aria-expanded="{{ap.musica.attr}}" style="width: 100%; min-height: 56px; padding: 8px 14px; border: 0; background: {{ap.musica.bg}}; color: #17151F; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
               <span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 15px">Música de fundo</strong><span style="font-size: 12px; color: #5E5A6B">{{mus.summary}}</span></span>
@@ -1157,6 +1255,106 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <span style="font-size: 12px; color: #5E5A6B; text-align: center">Abre a prévia fechada: toque no celular para abrir e ouvir.</span>
             </div>
           </sc-if>
+        </div></div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isLookPanel}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; font-size: 13px; color: #5E5A6B">Vale para o convite inteiro.</p>
+          <div style="border: 1px solid #E3E1EA; border-radius: 14px; overflow: hidden">
+            <button data-testid="ap-tema" onClick="{{ap.tema.toggle}}" aria-expanded="{{ap.tema.attr}}" style="width: 100%; min-height: 56px; padding: 8px 14px; border: 0; background: {{ap.tema.bg}}; color: #17151F; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+              <span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 15px">Tema, cores e letras</strong><span style="font-size: 12px; color: #5E5A6B">{{ap.temaSub}}</span></span>
+              <span aria-hidden="true" style="font-size: 14px">{{ap.tema.arrow}}</span>
+            </button>
+            <sc-if value="{{ap.tema.open}}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 4px 14px 16px">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="display: flex; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; border: 1px solid #E3E1EA; flex: none">
+              <span style="flex: 2; background: {{T.bg}}"></span><span style="flex: 1; background: {{T.accent}}"></span>
+            </span>
+            <span style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.3">
+              <span style="font-size: 12px; color: #5E5A6B; font-weight: 600">Baseado no tema</span>
+              <strong>{{T.baseName}}</strong>
+            </span>
+            <sc-if value="{{T.modified}}" hint-placeholder-val="{{ false }}">
+              <span style="padding: 2px 10px; border-radius: 999px; background: #EFECFB; color: #3B26A8; font-size: 12px; font-weight: 700">Personalizado</span>
+            </sc-if>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #5E5A6B">As mudanças valem só para este convite. O tema original continua igual na galeria.</p>
+
+          <section style="display: flex; flex-direction: column; gap: 10px">
+            <h2 class="sec">Paletas</h2>
+            <div role="group" aria-label="Paletas de cores" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{paletteSwatches}}" as="pl" hint-placeholder-count="24">
+                <button onClick="{{pl.apply}}" aria-label="Paleta {{pl.label}}" title="{{pl.label}}" style="height: 40px; padding: 0; border-radius: 8px; border: 2px solid {{pl.ring}}; overflow: hidden; cursor: pointer; display: flex; background: {{pl.bg}}">
+                  <span aria-hidden="true" style="flex: 2; background: {{pl.bg}}"></span><span aria-hidden="true" style="flex: 1; background: {{pl.accent}}"></span>
+                </button>
+              </sc-for>
+            </div>
+            <span style="font-size: 12px; color: #5E5A6B">{{paletteHint}}</span>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 10px">
+            <h2 class="sec">Cores</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{colorFields}}" as="c" hint-placeholder-count="6">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #E3E1EA; border-radius: 10px; min-width: 0">
+                  <input type="color" id="{{c.id}}" value="{{c.value}}" onChange="{{c.change}}" style="width: 36px; height: 36px; padding: 0; border: 0; background: transparent; cursor: pointer; flex: none">
+                  <label for="{{c.id}}" style="font-size: 13px; font-weight: 600; line-height: 1.25; cursor: pointer; min-width: 0">{{c.label}}</label>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 12px">
+            <h2 class="sec">Tipografia e estilo</h2>
+            <div>
+              <label class="lbl" for="th-font">Fonte dos títulos</label>
+              <select class="fld" id="th-font" value="{{T.fontKey}}" onChange="{{onFont}}">
+                <sc-for list="{{fontOptions}}" as="fo" hint-placeholder-count="16"><option value="{{fo.key}}">{{fo.label}}</option></sc-for>
+              </select>
+            </div>
+            <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input type="checkbox" checked="{{T.italic}}" onChange="{{toggleItalic}}" style="width: 18px; height: 18px; accent-color: #5B3FD6"> Títulos em itálico</label>
+            <div>
+              <label class="lbl" for="th-layout">Layout das páginas</label>
+              <select class="fld" id="th-layout" value="{{T.layout}}" onChange="{{onLayout}}">
+                <sc-for list="{{layoutOptions}}" as="lo" hint-placeholder-count="15"><option value="{{lo.key}}">{{lo.label}}</option></sc-for>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="th-radius">Formato dos botões</label>
+              <select class="fld" id="th-radius" value="{{T.radiusKey}}" onChange="{{onRadius}}">
+                <option value="pilula">Pílula</option>
+                <option value="arredondado">Arredondado</option>
+                <option value="reto">Reto</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="th-fx">Efeito animado de fundo</label>
+              <select class="fld" id="th-fx" value="{{T.fx}}" onChange="{{onFx}}">
+                <sc-for list="{{fxOptions}}" as="fx" hint-placeholder-count="8"><option value="{{fx.key}}">{{fx.label}}</option></sc-for>
+              </select>
+              <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Partículas leves passando atrás do conteúdo, em todas as páginas.</span>
+            </div>
+            <div>
+              <label class="lbl" for="th-pagefx">Transição entre páginas</label>
+              <select class="fld" id="th-pagefx" value="{{T.pageFx}}" onChange="{{onPageFx}}">
+                <sc-for list="{{pageFxOptions}}" as="px" hint-placeholder-count="5"><option value="{{px.key}}">{{px.label}}</option></sc-for>
+              </select>
+            </div>
+          </section>
+
+          
+
+          <section style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEECF3; padding-top: 16px">
+<sc-if value="{{canSaveTheme}}" hint-placeholder-val="{{ true }}">            <button onClick="{{saveAsTheme}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Salvar como novo tema</button></sc-if>
+            <button onClick="{{resetTheme}}" disabled="{{T.unmodified}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Restaurar tema {{T.baseName}}</button>
+            <button onClick="{{changeTheme}}" style="align-self: center; min-height: 40px; padding: 0 8px; border: 0; background: transparent; color: #4A32C4; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline">Trocar tema base</button>
+          </section>
         </div></div>
             </sc-if>
           </div>
@@ -1266,8 +1464,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <sc-if value="{{lay.narrow}}" hint-placeholder-val="{{ false }}">
-    <nav aria-label="Ferramentas do editor" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; height: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E3E1EA; padding-bottom: env(safe-area-inset-bottom)">
-      <sc-for list="{{lay.tools}}" as="tl" hint-placeholder-count="4">
+    <nav aria-label="Ferramentas do editor" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; height: 64px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E3E1EA; padding-bottom: env(safe-area-inset-bottom)">
+      <sc-for list="{{lay.tools}}" as="tl" hint-placeholder-count="5">
         <button onClick="{{tl.run}}" aria-pressed="{{tl.on}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: transparent; color: {{tl.fg}}; font-size: 11px; font-weight: 700; cursor: pointer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tl.icon}}"></path></svg>
           {{tl.label}}
@@ -1701,6 +1899,7 @@ class Component extends DCLogic {
       // Esc fecha os menus abertos (adicionar bloco, ajustes de layout)
       if (e.key === 'Escape' && this.state.guide && !this.state.pub && !this.state.pe) { this.setState({ guide: false }); return; }
       if (e.key === 'Escape' && (this.state.addOpen || this.state.layoutOpen) && !this.state.pub && !this.state.pe) { this.setState({ addOpen: false, layoutOpen: false }); return; }
+      if (e.key === 'Escape' && this.state.tbPop) { this.setState({ tbPop: '' }); return; }
       if (!(e.ctrlKey || e.metaKey) || this.state.pe || this.state.inline) return;
       const k = String(e.key || '').toLowerCase();
       if (k !== 'z' && k !== 'y') return;
@@ -1712,6 +1911,17 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKeyDown);
     this.measTimer = setInterval(() => { this.scheduleMeasure(); this.fitPhone(); }, 500);
+    if (window.visualViewport) {
+      this.onVV = () => {
+        const vv = window.visualViewport;
+        const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        const v = this.state.narrow && kb > 120 ? Math.round(kb) : 0;
+        if (Math.abs(v - (this.state.kb || 0)) > 20) this.setState({ kb: v });
+      };
+      window.visualViewport.addEventListener('resize', this.onVV);
+      window.visualViewport.addEventListener('scroll', this.onVV);
+    }
+
     this.scheduleMeasure();
     if (!this.inviteId) return;
     api.getInvite(this.inviteId)
@@ -1882,6 +2092,9 @@ class Component extends DCLogic {
 
   componentDidUpdate(prevProps, prevState) {
     this.scheduleMeasure();
+    if (this.state.narrow && this.state.sheet === 'panel' && this.state.panel === 'bloco' && this.state.view === 'pages' && (prevState.sheet !== 'panel' || prevState.sel !== this.state.sel)) {
+      setTimeout(() => this.keepSelVisible(), 60);
+    }
     if (this.state.toast && this.state.toast !== prevState.toast) {
       clearTimeout(this.toastTimer);
       const t = this.state.toast;
@@ -2068,11 +2281,21 @@ class Component extends DCLogic {
   }
 
   openLook(sec) {
+    if (sec === 'abertura' || sec === 'musica') { this.openOpening(sec === 'musica'); return; }
     this.previewStop();
     const patch = { panel: 'aparencia', apSec: sec, previewing: '', guide: false };
-    if (sec === 'abertura') { patch.view = 'opening'; patch.seenOpening = true; }
     if (this.state.narrow) patch.sheet = 'panel';
     this.setState(patch);
+  }
+
+  // a abertura é a primeira "página" da lista: prévia parada no primeiro instante e painel próprio
+  openOpening(music) {
+    this.previewStop();
+    const patch = { view: 'opening', panel: 'bloco', seenOpening: true, previewing: '', guide: false, inline: null, opSel: '', tbPop: '', addOpen: false };
+    if (music) patch.apSec = 'musica';
+    if (this.state.narrow) patch.sheet = music ? 'panel' : '';
+    this.setState(patch);
+    if (music) setTimeout(() => { try { const el = document.querySelector('[data-testid="ap-musica"]'); if (el) el.scrollIntoView({ block: 'center' }); } catch (e) {} }, 80);
   }
 
   // ---------- galeria de fotos ----------
@@ -2129,6 +2352,7 @@ class Component extends DCLogic {
     clearInterval(this.measTimer);
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('keydown', this.onKeyDown);
+    if (this.onVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this.onVV); window.visualViewport.removeEventListener('scroll', this.onVV); }
     this.pageDragEnd();
     this.previewStop();
     if (this.onBeforeUnload) window.removeEventListener('beforeunload', this.onBeforeUnload);
@@ -2557,6 +2781,22 @@ class Component extends DCLogic {
     }
   }
 
+  // celular: com o painel aberto (metade de baixo), o bloco escolhido fica visível na metade de cima
+  keepSelVisible() {
+    if (this.unmounted || typeof document === 'undefined') return;
+    const el = this.state.sel ? document.querySelector('[data-ovl="' + this.state.sel + '"]') : null;
+    const sc = document.querySelector('[data-scroll]');
+    if (!el || !sc) return;
+    const hdr = document.querySelector('header');
+    const hb = hdr ? hdr.getBoundingClientRect().bottom : 0;
+    const fr = sc.getBoundingClientRect();
+    if (Math.abs(fr.top - (hb + 8)) > 4) window.scrollBy(0, fr.top - hb - 8);
+    const top = sc.getBoundingClientRect().top + 12;
+    const limit = window.innerHeight * 0.5 - 40;
+    const r = el.getBoundingClientRect();
+    if (r.top < top || r.bottom > limit) sc.scrollTop += r.top - top;
+  }
+
   moveBlock(id, dir) {
     const pid = this.curPage().id;
     this.setState((s) => ({
@@ -2611,8 +2851,10 @@ class Component extends DCLogic {
     const rects = this.rectsFor(cur);
     const r = rects[id];
     const blk = cur.blocks.find((b) => b.id === id);
-    if (this.state.sel !== id || this.state.panel !== 'bloco') this.setState({ sel: id, panel: 'bloco' });
-    if (!r || !blk) return;
+    this.wasSel = this.state.sel === id && !this.state.inline;
+    if (this.state.sel !== id || this.state.panel !== 'bloco') this.setState({ sel: id, panel: 'bloco', tbPop: '' });
+    if (!r || !blk) { this.pendingInline = this.wasSel ? id : null; return; }
+    this.pendingInline = this.wasSel ? id : null;
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
     const c = document.querySelector('[data-canvas]');
     const sc = c ? (c.getBoundingClientRect().width / 390 || 1) : 1;
@@ -2653,7 +2895,12 @@ class Component extends DCLogic {
     const d = this.state.drag;
     if (!di || !di.started || !d) {
       if (d) this.setState({ drag: null });
-      if (di && !di.started && this.state.narrow) this.setState({ sheet: 'panel', panel: 'bloco' });
+      const again = this.pendingInline;
+      this.pendingInline = null;
+      // clicar de novo num bloco de texto já selecionado abre a escrita direto nele
+      if (again && (!di || !di.started) && !this.state.narrow) { this.startInline(again); return; }
+      if (di && !di.started && this.state.narrow && !again) return;
+      if (di && !di.started && this.state.narrow && again) this.startInline(again);
       return;
     }
     if (d.free) {
@@ -2974,8 +3221,18 @@ class Component extends DCLogic {
       });
     });
 
+    const opItem = (() => {
+      const on = st.view === 'opening';
+      const lab = (api.design.anims.find((a) => a.key === st.theme.anim) || {}).label;
+      return {
+        current: on ? 'true' : 'false', border: on ? '2px solid #5B3FD6' : '1px solid #E3E1EA', bg: on ? '#F3F0FF' : '#FFFFFF',
+        thumbBg: st.theme.paper || st.theme.bg, thumbFg: st.theme.accent,
+        sub: st.theme.anim === 'nenhuma' ? 'Sem animação · abre direto na capa' : (lab || 'Animação ao abrir'),
+        pick: () => this.openOpening(false)
+      };
+    })();
     const pageList = st.pages.map((p, i) => {
-      const on = p.id === cur.id;
+      const on = p.id === cur.id && st.view !== 'opening';
       const n = p.blocks.length;
       return {
         name: p.name, n: i + 1,
@@ -3127,7 +3384,8 @@ class Component extends DCLogic {
 
     const idx = st.pages.findIndex((p) => p.id === cur.id);
     const isPages = st.view === 'pages';
-    const isBlockPanel = st.panel === 'bloco';
+    const isBlockPanel = st.panel === 'bloco' && isPages;
+    const isOpeningPanel = st.panel === 'bloco' && !isPages;
     const isThemePanel = st.panel === 'tema';
     const isMusicPanel = st.panel === 'musica';
     const tabBg = (on) => (on ? '#FFFFFF' : 'transparent');
@@ -3236,9 +3494,97 @@ class Component extends DCLogic {
           const n = Math.max(rg[0], Math.min(rg[1], Math.round(v)));
           this.patchSel({ fontSize: n === base ? null : n });
         },
-        reset: () => this.patchSel({ fontSize: null })
+        reset: () => this.patchSel({ fontSize: null }),
+        sizeTitle: 'Tamanho em px (padrão do tema: ' + base + ' px)',
+        dec: () => { const n = Math.max(rg[0], val - (val > 40 ? 4 : 2)); this.patchSel({ fontSize: n === base ? null : n }); },
+        inc: () => { const n = Math.min(rg[1], val + (val >= 40 ? 4 : 2)); this.patchSel({ fontSize: n === base ? null : n }); }
       };
     })();
+    // barra de ferramentas sobre o bloco selecionado
+    const tb = (() => {
+      const vis = !!s && isPages && !st.pe && !st.pub && !st.addOpen && !st.layoutOpen && (st.narrow ? !st.sheet : true);
+      const row = !st.narrow;
+      if (!vis) return { show: false, colorPop: false, row, idle: row && isPages, dock: false };
+      const hex = /^#[0-9a-f]{6}$/i;
+      const hasColor = ['titulo', 'texto', 'citacao', 'programacao', 'orientacoes'].indexOf(s.type) !== -1;
+      const hasAlign = ['titulo', 'texto'].indexOf(s.type) !== -1;
+      const col = hex.test(s.tcolor || '') ? s.tcolor.toUpperCase() : '';
+      const al = ['left', 'right'].indexOf(s.talign) !== -1 ? s.talign : 'center';
+      const alignNames = { left: 'à esquerda', center: 'centralizado', right: 'à direita' };
+      const alignIcons = { left: 'M4 6h16M4 10h10M4 14h16M4 18h10', center: 'M4 6h16M7 10h10M4 14h16M7 18h10', right: 'M4 6h16M10 10h10M4 14h16M10 18h10' };
+      const popOpen = st.tbPop === 'color' && hasColor;
+      const named = [['', 'Cor do tema', T.fg], [String(T.accent || '').toUpperCase(), 'Destaque do tema', T.accent], ['#FFFFFF', 'Branco'], ['#17151F', 'Preto'], ['#6B6672', 'Cinza'], ['#C9A45C', 'Dourado'],
+        ['#7A2633', 'Vinho'], ['#B3282D', 'Vermelho'], ['#D4A5A5', 'Rosé'], ['#22355E', 'Azul-marinho'], ['#5E7FB1', 'Azul'], ['#1F6B54', 'Verde']];
+      const seen = {};
+      const swatches = named.filter(([h]) => { if (h && !hex.test(h)) return false; if (seen[h]) return false; seen[h] = 1; return true; }).map(([h, label, show]) => ({
+        hex: h || 'tema', label, bg: show || h, on: (h || '') === col ? 'true' : 'false',
+        pick: () => { this.patchSel({ tcolor: h || null }); }
+      }));
+      const narrow = st.narrow;
+      return {
+        show: true, row, idle: false, dock: narrow, isFoto: s.type === 'foto', hasColor, hasAlign,
+        showFont: fs.show && !((s.type === 'foto' || s.type === 'video') && !s.caption),
+        style: narrow
+          ? 'position: fixed; left: 8px; right: 8px; bottom: ' + (st.kb ? (st.kb + 8) + 'px' : 'calc(74px + env(safe-area-inset-bottom, 0px))') + '; z-index: 70; overflow-x: auto; justify-content: flex-start'
+          : 'position: relative; max-width: 100%; overflow-x: auto',
+        popStyle: narrow
+          ? 'position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(128px + env(safe-area-inset-bottom, 0px)); z-index: 71; padding: 12px; background: #FFFFFF; border: 1px solid #DCD9E6; border-radius: 12px; box-shadow: 0 8px 24px rgba(23, 21, 31, 0.16)'
+          : 'position: absolute; z-index: 41; left: 50%; top: 52px; transform: translateX(-50%); padding: 12px; background: #FFFFFF; border: 1px solid #DCD9E6; border-radius: 12px; box-shadow: 0 8px 24px rgba(23, 21, 31, 0.16)',
+        colorOpen: popOpen ? 'true' : 'false', colorPop: popOpen,
+        colorShow: col || T.fg, colorName: col ? ((named.find((n) => n[0] === col) || [0, col])[1]) : 'cor do tema', colorValue: col || (hex.test(T.fg || '') ? T.fg : '#17151F'),
+        swatches,
+        toggleColor: () => this.setState({ tbPop: popOpen ? '' : 'color' }),
+        onColor: (e) => { const v = String(e.target.value || '').toUpperCase(); if (hex.test(v)) this.patchSel({ tcolor: v }); },
+        resetColor: () => this.patchSel({ tcolor: null }),
+        alignName: alignNames[al], alignIcon: alignIcons[al],
+        cycleAlign: () => { const nx = { center: 'left', left: 'right', right: 'center' }[al]; this.patchSel({ talign: nx === 'center' ? null : nx }); },
+        more: () => {
+          this.setState({ panel: 'bloco', advOpen: true, tbPop: '', sheet: narrow ? 'panel' : st.sheet });
+          setTimeout(() => { try { const el = document.querySelector('[data-testid="adv-toggle"]'); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus(); } } catch (e) {} }, 60);
+        },
+        editPanel: () => this.setState({ sheet: 'panel', panel: 'bloco', tbPop: '' }),
+        stop: (e) => e.stopPropagation(),
+        onKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); if (st.tbPop) this.setState({ tbPop: '' }); else this.focusBox(s.id); } }
+      };
+    })();
+    const otb = (() => {
+      const key = st.opSel || '';
+      const info = api.OPENING_TEXTS.find((x) => x[0] === key);
+      const on = !isPages && !!info && !st.pe && !st.pub;
+      const row = !st.narrow;
+      if (!on) return { show: false, idle: row && !isPages, dock: false };
+      const stl = (st.opening.styles || {})[key] || {};
+      const size = api.openingSize(stl.s);
+      const setStyle = (patch) => {
+        const all = Object.assign({}, this.state.opening.styles || {});
+        const cur = Object.assign({}, all[key] || {}, patch);
+        if (!cur.f) delete cur.f;
+        if (!cur.s || cur.s === 100) delete cur.s;
+        if (Object.keys(cur).length) all[key] = cur; else delete all[key];
+        this.setState({ opening: Object.assign({}, this.state.opening, { styles: all }) });
+      };
+      const fieldIds = { headline: 'op-headline', kicker: 'op-kicker', title: 'op-title', subtitle: 'op-subtitle', initials: 'op-initials', hint: 'op-hint', greeting: 'pers-greeting' };
+      return {
+        show: true, idle: false, dock: st.narrow, label: info[2],
+        style: st.narrow ? 'position: fixed; left: 8px; right: 8px; bottom: ' + (st.kb ? (st.kb + 8) + 'px' : 'calc(74px + env(safe-area-inset-bottom, 0px))') + '; z-index: 70; overflow-x: auto; justify-content: flex-start' : 'position: relative; max-width: 100%; overflow-x: auto',
+        font: stl.f || '', size: String(size), custom: !!(stl.f || (stl.s && stl.s !== 100)),
+        onFont: (e) => setStyle({ f: e.target.value || '' }),
+        onSize: (e) => { const v = Number(e.target.value); if (isFinite(v) && v > 0) setStyle({ s: api.openingSize(v) }); },
+        dec: () => setStyle({ s: api.openingSize(size - 10) }),
+        inc: () => setStyle({ s: api.openingSize(size + 10) }),
+        reset: () => setStyle({ f: '', s: 100 }),
+        write: () => {
+          if (st.narrow) this.setState({ sheet: 'panel', panel: 'bloco' });
+          setTimeout(() => { try { const el = document.getElementById(fieldIds[key]); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); if (el.select) el.select(); } } catch (e) {} }, 80);
+        },
+        canWrite: key !== 'greeting' || !!(st.personal && st.personal.enabled),
+        close: () => this.setState({ opSel: '' }),
+        stop: (e) => e.stopPropagation(),
+        onKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ opSel: '' }); } }
+      };
+    })();
+    const tbHint = !s ? '' : (s.bind ? (st.narrow ? 'Este bloco mostra um dado do evento. Formato e texto livre ficam aqui; fonte, tamanho e cor, na barra de ferramentas embaixo da tela.' : 'Este bloco mostra um dado do evento. Formato e texto livre ficam aqui; fonte, tamanho e cor, na barra de ferramentas acima da prévia.')
+      : (st.narrow ? 'Fonte, tamanho, cor, alinhamento e animação ficam na barra de ferramentas embaixo da tela.' : 'Fonte, tamanho, cor, alinhamento e animação ficam na barra de ferramentas acima da prévia.') + (['titulo', 'texto', 'orientacoes', 'botao', 'citacao', 'programacao'].indexOf(s.type) !== -1 ? ' Clique de novo no texto (ou dê duplo clique) para escrever direto nele.' : ''));
     const pers = (() => {
       const pr = st.personal;
       const setP = (patch) => this.setState({ personal: Object.assign({}, this.state.personal, patch) });
@@ -3291,6 +3637,7 @@ class Component extends DCLogic {
       close: () => this.setState({ guide: false }),
       onKey: (e) => { if (e.key === 'Escape') this.setState({ guide: false }); },
       badge: reqLeft ? (reqLeft === 1 ? '1 pendência' : reqLeft + ' pendências') : (st.published && !this.needsRelease() ? 'no ar' : 'pronto'),
+      badgeShown: st.narrow ? (reqLeft ? String(reqLeft) : '✓') : (reqLeft ? (reqLeft === 1 ? '1 pendência' : reqLeft + ' pendências') : (st.published && !this.needsRelease() ? 'no ar' : 'pronto')),
       badgeBg: reqLeft ? '#5B3FD6' : '#1E8A4C', badgeFg: '#FFFFFF',
       btnRing: st.guide ? '#5B3FD6' : '#D6D3E0', btnBg: st.guide ? '#EFECFB' : '#FFFFFF', btnFg: st.guide ? '#3B26A8' : '#17151F',
       aria: 'Guia de próximos passos: ' + (reqLeft ? (reqLeft === 1 ? '1 pendência' : reqLeft + ' pendências') + ' para publicar' : 'tudo pronto para publicar'),
@@ -3340,10 +3687,14 @@ class Component extends DCLogic {
       guests: () => { if (!this.inviteId) return; Promise.resolve(this.dirty ? this.doSave() : null).then(() => api.navigate('Respostas/' + this.inviteId)); }
     };
     const narrow = !!st.narrow;
-    const sheetStyle = 'position: fixed; left: 0; right: 0; bottom: 64px; max-height: 72vh; overflow-y: auto; z-index: 40; background: #FFFFFF; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(23, 21, 31, 0.18); padding: 14px 16px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px';
+    const sheetStyle = 'position: fixed; left: 0; right: 0; bottom: 64px; max-height: ' + (st.sheet === 'panel' ? 'calc(50vh - 32px)' : '62vh') + '; overflow-y: auto; z-index: 40; background: #FFFFFF; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(23, 21, 31, 0.18); padding: 14px 16px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px';
     const tool = (key, label, icon, on, run) => ({ label, icon, on: on ? 'true' : 'false', fg: on ? '#5B3FD6' : '#3D3A4A', run });
     const lay = {
       narrow,
+      hdRow: narrow ? 'padding: 6px 8px; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px' : 'padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px',
+      hideN: narrow ? 'display: none' : '',
+      guidePad: narrow ? 'padding: 0 8px; gap: 6px' : '',
+      pubPad: narrow ? '0 12px' : '0 18px',
       leftStyle: narrow ? (st.sheet === 'pages' ? sheetStyle : 'display: none') : 'flex: 1 1 220px; max-width: 290px; background: #FFFFFF; border-right: 1px solid #E3E1EA; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px',
       rightStyle: narrow ? (st.sheet === 'panel' ? sheetStyle : 'display: none') : 'flex: 1 1 320px; max-width: 420px; background: #FFFFFF; border-left: 1px solid #E3E1EA; padding: 16px 18px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px',
       mainPad: narrow ? '10px 6px 96px' : '18px 16px 40px',
@@ -3351,12 +3702,13 @@ class Component extends DCLogic {
         tool('pages', 'Páginas', 'M4 4h16v16H4zM8 9h8M8 13h8', st.sheet === 'pages', () => this.setState({ sheet: st.sheet === 'pages' ? '' : 'pages', addOpen: false })),
         tool('add', 'Adicionar', 'M12 5v14M5 12h14', st.addOpen, () => this.setState({ addOpen: !st.addOpen, sheet: '', view: 'pages' })),
         tool('look', 'Aparência', 'M12 3a9 9 0 1 0 0 18c1 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4 9 9 0 0 0-9-8ZM7.5 11h.01M10.5 7.5h.01M15 7.5h.01', st.sheet === 'panel' && st.panel === 'aparencia', () => this.setState({ sheet: st.sheet === 'panel' && st.panel === 'aparencia' ? '' : 'panel', panel: 'aparencia', addOpen: false })),
-        tool('event', 'Evento', 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', st.sheet === 'panel' && st.panel === 'evento', () => this.setState({ sheet: st.sheet === 'panel' && st.panel === 'evento' ? '' : 'panel', panel: 'evento', addOpen: false }))
+        tool('event', 'Evento', 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', st.sheet === 'panel' && st.panel === 'evento', () => this.setState({ sheet: st.sheet === 'panel' && st.panel === 'evento' ? '' : 'panel', panel: 'evento', addOpen: false })),
+        tool('view', 'Ver', 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6', false, () => { this.previewStop(); this.setState({ fullPreview: true, previewing: '', sheet: '' }); })
       ]
     };
     const accItem = (key, open) => ({
       open, attr: open ? 'true' : 'false', arrow: open ? '▴' : '▾', bg: open ? '#F7F6FB' : '#FFFFFF',
-      toggle: () => { const nxt = open ? '' : key; this.setState({ apSec: nxt, view: nxt === 'abertura' ? 'opening' : (st.view === 'opening' ? 'pages' : st.view) }); }
+      toggle: () => { const nxt = open ? '' : key; this.setState({ apSec: nxt }); }
     });
     const animLabels = {};
     api.design.anims.forEach((a) => { animLabels[a.key] = a.label; });
@@ -3379,7 +3731,7 @@ class Component extends DCLogic {
 
     return {
       T,
-      fs,
+      fs, tb, otb, tbHint, opItem,
       pers,
       gd, df, pub, lay, ap, dl, fitZ: String(st.fitZ || 1),
       closeSheet: () => this.setState({ sheet: '' }),
@@ -3403,7 +3755,7 @@ class Component extends DCLogic {
       isLookPanel: st.panel === 'aparencia',
       lookSelected: st.panel === 'aparencia' ? 'true' : 'false',
       lookTabBg: st.panel === 'aparencia' ? '#FFFFFF' : 'transparent',
-      panelLook: () => this.setState({ panel: 'aparencia', view: st.apSec === 'abertura' ? 'opening' : 'pages' }),
+      panelLook: () => this.setState({ panel: 'aparencia', apSec: st.apSec === 'musica' || st.apSec === 'abertura' ? 'tema' : st.apSec }),
       cv: this.cvVals(T, cur),
       canvasInvite,
       pos,
@@ -3549,7 +3901,7 @@ class Component extends DCLogic {
       isEventPanel: st.panel === 'evento',
       eventSelected: st.panel === 'evento' ? 'true' : 'false',
       eventTabBg: st.panel === 'evento' ? '#FFFFFF' : 'transparent',
-      panelEvent: () => this.setState({ panel: 'evento', view: st.view === 'opening' ? 'pages' : st.view }),
+      panelEvent: () => this.setState({ panel: 'evento' }),
       // (data do evento: ver eventVals)
       pageOptions: st.pages.map((p) => ({ id: p.id, name: p.name })),
       f: {
@@ -3628,17 +3980,16 @@ class Component extends DCLogic {
       pagesTabBg: isPages ? '#FFFFFF' : 'transparent', openTabBg: isPages ? 'transparent' : '#FFFFFF',
       viewPages: () => this.setState({ view: 'pages' }),
       viewOpening: () => { this.previewStop(); this.setState({ view: 'opening', previewing: '' }); },
-      openingNote: 'Mostrando a abertura (convite fechado). Toque no celular para testar.' + (api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1 && !(api.WAX_ANIMS.indexOf(st.theme.anim) !== -1 && st.opening && st.opening.seal && st.opening.seal.style === 'ramo') ? ' Duplo clique no selo troca as iniciais.' : ''),
-      previewCaption: isPages ? 'Página ' + (idx + 1) + ' de ' + st.pages.length + ' · ' + cur.name + ' · arraste para mover, duplo clique para editar o texto' : 'Convite fechado · toque no celular para ver a abertura',
+      openingNote: 'Abertura (convite fechado). Clique num texto para editar; clique fora dos textos para ver a animação.' + (api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1 && !(api.WAX_ANIMS.indexOf(st.theme.anim) !== -1 && st.opening && st.opening.seal && st.opening.seal.style === 'ramo') ? ' Duplo clique no selo troca as iniciais.' : ''),
+      previewCaption: isPages ? 'Página ' + (idx + 1) + ' de ' + st.pages.length + ' · ' + cur.name + ' · clique num bloco para ver as ferramentas; clique de novo no texto para escrever' : 'Convite fechado · toque no celular para ver a abertura',
       noLink: false,
-      isBlockPanel, isThemePanel, isMusicPanel,
-      blockSelected: isBlockPanel ? 'true' : 'false', themeSelected: isThemePanel ? 'true' : 'false', musicSelected: isMusicPanel ? 'true' : 'false',
-      blockTabBg: tabBg(isBlockPanel), themeTabBg: tabBg(isThemePanel), musicTabBg: tabBg(isMusicPanel),
-      panelBlock: () => this.setState({ panel: 'bloco', view: 'pages' }),
+      isBlockPanel, isOpeningPanel, isThemePanel, isMusicPanel,
+      blockSelected: st.panel === 'bloco' ? 'true' : 'false', themeSelected: isThemePanel ? 'true' : 'false', musicSelected: isMusicPanel ? 'true' : 'false',
+      blockTabBg: tabBg(st.panel === 'bloco'), themeTabBg: tabBg(isThemePanel), musicTabBg: tabBg(isMusicPanel),
+      panelBlock: () => this.setState({ panel: 'bloco' }),
       panelTheme: () => this.openLook('tema'),
       panelMusic: () => this.openLook('musica'),
       panelOpening: () => this.openLook('abertura'),
-      isOpeningPanel: st.panel === 'abertura',
       openingSelected: st.panel === 'abertura' ? 'true' : 'false',
       openingTabBg: st.panel === 'abertura' ? '#FFFFFF' : 'transparent',
       hasOpeningAnim: st.theme.anim !== 'nenhuma',
@@ -3720,7 +4071,16 @@ class Component extends DCLogic {
               this.setState({ toast: 'Não foi possível enviar a foto: ' + err.message });
             });
           },
-          onTrigger: set('trigger'), onHeadline: set('headline'), onTitle: set('title'), onSubtitle: set('subtitle'), onHint: set('hint'), onInitials: set('initials'), onInlineInitials: (v) => { this.setState({ opening: Object.assign({}, this.state.opening, { initials: String(v || '').slice(0, 5) }) }); },
+          onTrigger: set('trigger'), onHeadline: set('headline'), onTitle: set('title'), onSubtitle: set('subtitle'), onHint: set('hint'), onEditText: (key, v) => {
+            if (key === 'kicker') { this.setState({ kicker: v }); return; }
+            const allowed = { headline: 1, title: 1, subtitle: 1, hint: 1, initials: 1 };
+            if (!allowed[key]) return;
+            this.setState({ opening: Object.assign({}, this.state.opening, { [key]: key === 'initials' ? String(v || '').slice(0, 5) : v }), opSel: key });
+          },
+          onPickText: (key) => this.setState({ opSel: key, tbPop: '' }),
+          picked: st.opSel || '',
+          textValues: (() => { const tv = {}; ['headline', 'title', 'subtitle', 'hint'].forEach((k) => { if (o[k]) tv[k] = o[k]; }); if (st.kicker) tv.kicker = st.kicker; return tv; })(),
+          onInitials: set('initials'), onInlineInitials: (v) => { this.setState({ opening: Object.assign({}, this.state.opening, { initials: String(v || '').slice(0, 5) }) }); },
           onPaper: (e) => this.patchTheme({ paper: e.target.value })
         };
       })(),

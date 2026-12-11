@@ -54,7 +54,19 @@ TAB_MAP = {'Bloco': ('Conteúdo', None), 'Tema': ('Aparência', 'tema'), 'Músic
 
 
 def tab(pg, old):
-    """Abre a aba do painel do editor (nomes antigos: Bloco, Tema, Música, Abertura, Evento)."""
+    """Abre a aba do painel do editor (nomes antigos: Bloco, Tema, Música, Abertura, Evento).
+    Abertura e Música ficam na "página" Abertura, primeiro item da lista de páginas."""
+    if old in ('Abertura', 'Música'):
+        if pg.locator('[data-testid="pg-abertura"]').get_attribute('aria-current') != 'true':
+            if not pg.locator('[data-testid="pg-abertura"]').is_visible():
+                pg.locator('nav button:has-text("Páginas")').last.click(); pg.wait_for_timeout(200)
+            pg.click('[data-testid="pg-abertura"]'); pg.wait_for_timeout(300)
+        pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("Conteúdo")'); pg.wait_for_timeout(120)
+        if old == 'Música':
+            btn = pg.locator('[data-testid="ap-musica"]')
+            if btn.get_attribute('aria-expanded') != 'true':
+                btn.click(); pg.wait_for_timeout(150)
+        return
     label, sec = TAB_MAP.get(old, (old, None))
     pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("' + label + '")'); pg.wait_for_timeout(120)
     if sec:
@@ -552,7 +564,7 @@ def t_photos(pg, browser):
     bgst = pg.locator('main [data-testid="page-bg"] img').get_attribute('style') or ''
     page_sec(pg)
     ok('Recarregar: fundo e véu salvos', 'sepia(0.8)' in bgst and pg.input_value('#bg-dim') == '60', bgst)
-    pg.click('aside li >> nth=1'); pg.wait_for_timeout(300)
+    pg.click('aside li[data-page] >> nth=1'); pg.wait_for_timeout(300)
     ok('Fundo: aplicado às outras páginas', count(pg, 'main [data-testid="page-bg"] img') == 1)
     pg.click('button:has-text("Remover fundo")'); pg.wait_for_timeout(200)
     ok('Fundo: remover', count(pg, 'main [data-testid="page-bg"]') == 0)
@@ -602,15 +614,18 @@ def t_dnd(pg, browser):
     fsz = pg.evaluate("getComputedStyle(document.querySelector('[data-canvas] [data-bid=\"c2\"] h1')).fontSize")
     ok('Fonte: título com 60 px na prévia', fsz == '60px', fsz)
     pg.locator('[data-ovl="c3"]').click(); pg.wait_for_timeout(200)
-    set_range(pg, '#blk-fs-range', 22)
+    pg.fill('#blk-fs', '22'); pg.press('#blk-fs', 'Tab'); pg.wait_for_timeout(300)
     fsz3 = pg.evaluate("getComputedStyle(document.querySelector('[data-canvas] [data-bid=\"c3\"] p')).fontSize")
-    ok('Fonte: texto com 22 px (controle deslizante)', fsz3 == '22px', fsz3)
+    ok('Fonte: texto com 22 px (campo da barra de ferramentas)', fsz3 == '22px', fsz3)
     pg.locator('[data-ovl="c5"]').click(); pg.wait_for_timeout(200)
     pg.fill('#blk-fs', '20'); pg.press('#blk-fs', 'Tab'); pg.wait_for_timeout(300)
     fsz5 = pg.evaluate("getComputedStyle(document.querySelector('[data-canvas] [data-bid=\"c5\"] button')).fontSize")
     ok('Fonte: botão com 20 px', fsz5 == '20px', fsz5)
     pg.locator('[data-ovl="c1"]').click(); pg.wait_for_timeout(200)
-    ok('Fonte: bloco de foto ajusta a fonte e o tamanho da legenda', count(pg, '#blk-fs') == 1 and 'legenda' in pg.inner_text('label[for="blk-fs"]').lower() and count(pg, '#blk-font') == 1)
+    ok('Fonte: foto sem legenda visível não mostra a fonte da legenda', count(pg, '#blk-fs') == 0)
+    pg.click('#foto-caption'); pg.wait_for_timeout(200)
+    ok('Fonte: bloco de foto ajusta a fonte e o tamanho da legenda', count(pg, '#blk-fs') == 1 and 'legenda' in (pg.get_attribute('#blk-fs', 'aria-label') or '').lower() and count(pg, '#blk-font') == 1)
+    pg.click('#foto-caption'); pg.wait_for_timeout(200)
     pg.locator('[data-ovl="c5"]').click(); pg.wait_for_timeout(200)
     y0 = int(pg.input_value('#pos-y'))
     guides = drag(pg, '[data-ovl="c5"]', 0, 60, before_up=lambda: count(pg, '[data-testid="guide"]'))
@@ -639,11 +654,12 @@ def t_dnd(pg, browser):
     ok('Alça: estreita o bloco', int(pg.input_value('#pos-w')) < 300, pg.input_value('#pos-w'))
     pg.click('[aria-label="Centralizar na largura da tela"]'); pg.wait_for_timeout(200)
     wv = int(pg.input_value('#pos-w'))
-    ok('Alinhar: centralizar', pg.input_value('#pos-x') == str(round(195 - wv / 2)))
+    ok('Alinhar: centralizar', pg.input_value('#pos-x') == str(int(__import__('math').floor(195 - wv / 2 + 0.5))))
     xs = {b: pg.locator('[data-ovl="%s"]' % b).bounding_box() for b in ['c4']}
     wait_saved(pg)
     pg.reload(); pg.wait_for_timeout(2000)
-    pg.locator('[data-ovl="c4"]').click(); pg.wait_for_timeout(200)
+    # o botão (c5) ficou por cima da contagem: escolher a contagem pelo próprio elemento
+    pg.locator('[data-ovl="c4"]').dispatch_event('pointerdown', {'button': 0, 'pointerId': 1, 'isPrimary': True}); pg.locator('[data-overlay]').dispatch_event('pointerup', {'button': 0, 'pointerId': 1}); pg.wait_for_timeout(250)
     adv(pg)
     ok('Recarregar: posições salvas', pg.input_value('#pos-y') == '560' and int(pg.input_value('#pos-w')) == wv, (pg.input_value('#pos-y'), pg.input_value('#pos-w')))
     # convidado vê as mesmas posições
@@ -2013,21 +2029,21 @@ def t_pedido_previa(pg, browser):
     ok('Convite montado: programação, galeria e presença', '18h' in seen.get('Programação', '') and 'Galeria' in seen and 'Responda até' in seen.get('Confirmar', '') and '{prazo}' not in seen.get('Confirmar', ''), list(seen.keys()))
     ctx.close()
 
-    # celular: botão "Ver o convite" abre a prévia em tela cheia
+    # celular: prévia pequena sempre visível no topo; "Ampliar" abre em tela cheia
     mc = browser.new_context(viewport={'width': 390, 'height': 844}); m = mc.new_page(); m.set_default_timeout(8000)
     m.on('pageerror', lambda e: errors.append('[pedido prévia celular] %s' % e))
     m.goto(BASE + 'pedido'); m.wait_for_timeout(1200)
-    ok('Prévia (celular): botão "Ver o convite", sem coluna ao lado', count(m, '[data-testid="pv-abrir"]') == 1 and count(m, A) == 0)
+    ok('Prévia (celular): prévia pequena no topo, sem coluna ao lado', count(m, '[data-testid="pv-mini"]') == 1 and count(m, A) == 0 and count(m, '[data-testid="pv-abrir"]') == 0)
     m.click('[data-kind="aniversario"]'); m.fill('#pd-names', 'Carla 40 anos'); m.wait_for_timeout(300)
-    ok('Prévia (celular): botão sai da frente enquanto digita', count(m, '[data-testid="pv-abrir"]') == 0)
-    m.click('h1'); m.wait_for_timeout(300)
-    m.click('[data-testid="pv-abrir"]'); m.wait_for_timeout(800)
+    ok('Prévia (celular): continua visível enquanto digita', count(m, '[data-testid="pv-mini"]') == 1 and m.locator('[data-testid="pv-mini"]').is_visible())
+    m.evaluate('document.activeElement && document.activeElement.blur()'); m.wait_for_timeout(300)
+    m.click('[data-testid="pv-mini-ampliar"]'); m.wait_for_timeout(800)
     ok('Prévia (celular): abre em tela cheia com os dados', count(m, '[data-testid="pv-folha"]') == 1 and 'carla 40 anos' in m.inner_text('[data-testid="pv-folha"]').lower() and 'Venha comemorar comigo!' in m.inner_text('[data-testid="pv-folha"]'))
     w = m.evaluate("() => { const r = document.querySelector('[data-testid=\"pv-folha\"]').getBoundingClientRect(); return [r.width, document.documentElement.scrollWidth] }")
     ok('Prévia (celular): cabe na tela, sem rolagem para o lado', w[1] <= 391, w)
     m.keyboard.press('Escape'); m.wait_for_timeout(300)
     ok('Prévia (celular): Esc fecha', count(m, '[data-testid="pv-folha"]') == 0)
-    m.click('[data-testid="pv-abrir"]'); m.wait_for_timeout(500); m.click('[data-testid="pv-fechar"]'); m.wait_for_timeout(300)
+    m.click('[data-testid="pv-mini-abrir"]'); m.wait_for_timeout(500); m.click('[data-testid="pv-fechar"]'); m.wait_for_timeout(300)
     ok('Prévia (celular): X fecha e volta ao formulário', count(m, '[data-testid="pv-folha"]') == 0 and count(m, '#pd-names') == 1)
     mc.close()
 
@@ -2349,7 +2365,7 @@ def t_ux(pg, browser):
     mp.click('[aria-label="Abrir menu"]'); mp.wait_for_timeout(200)
     ok('Celular: menu abre com Convites, Temas, Usuários e Sair', all(t in mp.inner_text('[role=menu]') for t in ['Convites', 'Temas', 'Usuários', 'Sair']))
     mp.goto(BASE + '#/Editor/' + uid); mp.wait_for_timeout(2500)
-    ok('Celular: editor com barra de ferramentas embaixo', count(mp, 'nav[aria-label="Ferramentas do editor"] button') == 4 and not mp.locator('aside[aria-label="Propriedades"]').is_visible())
+    ok('Celular: editor com barra de ferramentas embaixo (com Ver)', count(mp, 'nav[aria-label="Ferramentas do editor"] button') == 5 and not mp.locator('aside[aria-label="Propriedades"]').is_visible())
     mp.click('nav[aria-label="Ferramentas do editor"] button:has-text("Evento")'); mp.wait_for_timeout(300)
     ok('Celular: Evento abre o painel por baixo', mp.locator('#ev-day').is_visible())
     mp.click('aside[aria-label="Propriedades"] button:has-text("Pronto")'); mp.wait_for_timeout(200)
@@ -2565,6 +2581,98 @@ def t_selo(pg, browser):
     ok('Pedido: recusa cor de selo inválida', st == 400, st)
     st, _ = d.evaluate(J, ['POST', '/api/pedidos?action=send', _j.dumps(dict(base, custom={'seal': {'style': 'cera', 'ink': 'url(x)'}}))])
     ok('Pedido: recusa cor de texto do selo inválida', st == 400, st)
+    d.context.close()
+
+
+def t_fase3(pg, browser):
+    """Fase 3: barra de ferramentas do bloco, abertura como primeira página, celular com a prévia visível."""
+    go(pg, 'Temas', 1200)
+    pg.click('[aria-label="Tema Jardim"]'); pg.click('button:has-text("Usar este tema")'); pg.wait_for_timeout(900)
+    wizard(pg, 'Casamento', 'Lia & Rui', day='2027-10-02', time='16:00')
+    wait_saved(pg)
+    fid = pg.url.split('#/Editor/')[1].split('?')[0]
+    ok('Barra: sem bloco escolhido, a faixa explica onde clicar', count(pg, '[data-testid="blk-toolbar-idle"]') == 1 or count(pg, '[data-testid="blk-toolbar"]') == 1)
+    txt = [i for i in range(count(pg, '[data-canvas] [data-ovl]')) if (pg.locator('[data-canvas] [data-ovl]').nth(i).get_attribute('aria-label') or '').startswith('Bloco Texto')]
+    bt = pg.locator('[data-canvas] [data-ovl]').nth(txt[0])
+    bid = bt.get_attribute('data-ovl')
+    bt.click(); pg.wait_for_timeout(300)
+    bar = '[data-testid="blk-toolbar"]'
+    ok('Barra: aparece acima da prévia com fonte, tamanho, cor, alinhamento, animação, duplicar, excluir e mais', count(pg, bar) == 1 and all(count(pg, bar + ' ' + x) == 1 for x in ['#blk-font', '#blk-fs', '[data-tb="color"]', '[data-tb="align"]', '#blk-anim', '[data-tb="dup"]', '[data-tb="del"]', '[data-tb="more"]']))
+    ok('Painel: fonte, tamanho e animação saem do painel (só na barra)', count(pg, 'aside[aria-label="Propriedades"] #blk-font') == 0 and count(pg, 'aside[aria-label="Propriedades"] #blk-anim') == 0 and count(pg, '[data-testid="tb-hint"]') == 1)
+    ok('Prévia: sem selos de animação sobre os blocos', 'Surgir' not in pg.inner_text('[data-overlay]'))
+    v0 = int(pg.input_value('#blk-fs'))
+    pg.click('[data-tb="size-inc"]'); pg.wait_for_timeout(200)
+    ok('Barra: + aumenta o tamanho', int(pg.input_value('#blk-fs')) == v0 + 2, pg.input_value('#blk-fs'))
+    pg.click('[data-tb="color"]'); pg.wait_for_timeout(200)
+    ok('Barra: cores prontas, outra cor e cor do tema', count(pg, '[data-testid="tb-color"] [data-tcolor]') >= 10 and count(pg, '#tb-color-in') == 1)
+    pg.click('[data-tcolor="#7A2633"]'); pg.wait_for_timeout(200)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+    ok('Barra: Esc fecha as cores', count(pg, '[data-testid="tb-color"]') == 0)
+    pg.click('[data-tb="align"]'); pg.wait_for_timeout(250)
+    cs = pg.evaluate("(b) => { const e = document.querySelector('[data-canvas] [data-bid=\"' + b + '\"]'); const c = getComputedStyle(e); return [c.color, c.textAlign] }", bid)
+    ok('Prévia: cor e alinhamento do bloco aplicados', cs == ['rgb(122, 38, 51)', 'left'], cs)
+    bt.click(); pg.wait_for_timeout(300)
+    ok('Texto: clicar de novo no bloco escolhido abre a escrita direto nele', count(pg, '[data-testid="inline-edit"]') == 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    wait_saved(pg)
+    inv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", fid)
+    b = [x for p in inv['pages'] for x in p['blocks'] if x['id'] == bid][0]
+    ok('Salvo: cor, alinhamento e tamanho do bloco', b.get('tcolor') == '#7A2633' and b.get('talign') == 'left' and b.get('fontSize') == v0 + 2, [b.get('tcolor'), b.get('talign'), b.get('fontSize')])
+    fo = [i for i in range(count(pg, '[data-canvas] [data-ovl]')) if (pg.locator('[data-canvas] [data-ovl]').nth(i).get_attribute('aria-label') or '').startswith('Bloco Foto')]
+    pg.locator('[data-canvas] [data-ovl]').nth(fo[0]).click(); pg.wait_for_timeout(300)
+    ok('Barra da foto: trocar, forma e moldura; fonte da legenda só com legenda', all(count(pg, bar + ' ' + x) == 1 for x in ['#tb-file', '#foto-shape', '#foto-frame']) and count(pg, bar + ' #blk-font') == 0)
+    pg.click('[data-tb="more"]'); pg.wait_for_timeout(300)
+    ok('Barra: "mais" abre a posição exata e as camadas no painel', pg.get_attribute('[data-testid="adv-toggle"]', 'aria-expanded') == 'true')
+    # abertura como primeira página
+    ok('Abertura: primeiro item da lista de páginas', count(pg, '[data-testid="pg-abertura"]') == 1 and pg.evaluate("() => { const o = document.querySelector('[data-testid=\"pg-abertura\"]'); const p = document.querySelector('aside [data-page] button.pg'); return !!(o && p && (o.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING)); }"))
+    pg.click('[data-testid="pg-abertura"]'); pg.wait_for_timeout(700)
+    ok('Abertura: prévia fechada e painel próprio (animação, selo, textos e música)', pg.get_attribute('[data-testid="pg-abertura"]', 'aria-current') == 'true' and count(pg, '[data-testid="opening-panel"]') == 1 and count(pg, '#op-anim') == 1 and count(pg, '[data-testid="ap-musica"]') == 1 and count(pg, '[data-testid="ot-toolbar-idle"]') == 1)
+    pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("Aparência")'); pg.wait_for_timeout(200)
+    ok('Aparência: a abertura e a música saíram daqui', count(pg, '[data-testid="ap-abertura"]') == 0 and count(pg, '[data-testid="ap-musica"]') == 0)
+    pg.click('aside[aria-label="Propriedades"] button[role=tab]:has-text("Conteúdo")'); pg.wait_for_timeout(200)
+    pg.select_option('#op-anim', 'neblina'); pg.wait_for_timeout(800)
+    tb_ = pg.locator('main [data-ot="ti"]').first.bounding_box()
+    pg.mouse.click(tb_['x'] + tb_['width'] / 2, tb_['y'] + tb_['height'] / 2); pg.wait_for_timeout(300)
+    ok('Abertura: clicar no título escolhe o texto e mostra a barra dele', count(pg, '[data-testid="ot-toolbar"]') == 1 and 'Título' in pg.inner_text('[data-testid="ot-toolbar"]') and count(pg, 'main [data-ot]') > 0)
+    pg.click('[data-tb="ot-inc"]'); pg.wait_for_timeout(200)
+    ok('Abertura: + aumenta o título em 10%', pg.input_value('#ot-size') == '110')
+    tb_ = pg.locator('main [data-ot="ti"]').first.bounding_box()
+    pg.mouse.click(tb_['x'] + tb_['width'] / 2, tb_['y'] + tb_['height'] / 2); pg.wait_for_timeout(300)
+    ok('Abertura: clicar de novo no título abre a escrita nele', count(pg, '[data-testid="ini-inline"]') == 1 and pg.get_attribute('[data-testid="ini-inline"]', 'aria-label') == 'Título')
+    pg.keyboard.press('Control+a'); pg.keyboard.type('Lia e Rui'); pg.keyboard.press('Enter'); pg.wait_for_timeout(400)
+    wait_saved(pg)
+    inv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", fid)
+    ok('Salvo: título e tamanho do título da abertura', inv['opening'].get('title') == 'Lia e Rui' and (inv['opening'].get('styles') or {}).get('title') == {'s': 110}, [inv['opening'].get('title'), inv['opening'].get('styles')])
+    pg.click('aside [data-page] button.pg'); pg.wait_for_timeout(400)
+    ok('Abertura: escolher uma página volta às páginas', pg.get_attribute('[data-testid="pg-abertura"]', 'aria-current') == 'false' and count(pg, '[data-canvas]') == 1)
+    # celular
+    m = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, storage_state=pg.context.storage_state()).new_page()
+    m.set_default_timeout(8000)
+    m.on('pageerror', lambda e: errors.append('[fase3 celular] %s' % e))
+    m.goto(BASE + '#/Editor/' + fid); m.wait_for_timeout(2500)
+    hh = m.locator('[data-testid="editor-header"]').bounding_box()
+    ok('Celular: cabeçalho em uma linha (voltar, nome, desfazer, Guia, Publicar)', hh['height'] < 64 and m.locator('[data-testid="publish-btn"]').is_visible() and m.locator('[data-testid="guide-btn"]').is_visible() and not m.locator('button[aria-label="Refazer"]').is_visible(), hh)
+    ok('Celular: "Ver" na barra de baixo', m.locator('nav button:has-text("Ver")').count() >= 1)
+    mt = [i for i in range(m.locator('[data-canvas] [data-ovl]').count()) if (m.locator('[data-canvas] [data-ovl]').nth(i).get_attribute('aria-label') or '').startswith('Bloco Texto')]
+    m.locator('[data-canvas] [data-ovl]').nth(mt[0]).tap(); m.wait_for_timeout(400)
+    ok('Celular: tocar no bloco mostra a barra embaixo, com Editar', m.locator('[data-testid="blk-toolbar"]').is_visible() and m.locator('[data-tb="edit"]').is_visible())
+    m.locator('[data-tb="edit"]').tap(); m.wait_for_timeout(700)
+    sh = m.locator('aside[aria-label="Propriedades"]').bounding_box()
+    r = m.locator('[data-canvas] [data-ovl]').nth(mt[0]).bounding_box()
+    ok('Celular: painel ocupa no máximo metade da tela e o bloco fica visível acima dele', sh['height'] <= 844 * 0.5 and r['y'] + r['height'] <= sh['y'] and r['y'] >= 0, [sh, r])
+    m.context.close()
+    # /pedido no celular: prévia sempre visível
+    d = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True).new_page()
+    d.set_default_timeout(8000)
+    d.goto(BASE + 'pedido'); d.wait_for_timeout(1500)
+    ok('Pedido no celular: prévia pequena sempre visível no topo', d.locator('[data-testid="pv-mini"]').is_visible() and d.locator('[data-testid="pv-mini"]').bounding_box()['y'] < 200)
+    d.locator('[data-kind="aniversario"]').tap(); d.fill('#pd-names', 'Bia'); d.wait_for_timeout(500)
+    ok('Pedido no celular: a prévia acompanha o que se digita', 'Bia' in d.evaluate("() => document.querySelector('[data-testid=\"pv-mini\"]').textContent"))
+    d.locator('[data-testid="pv-mini-ampliar"]').tap(); d.wait_for_timeout(500)
+    ok('Pedido no celular: Ampliar abre a prévia inteira', d.locator('[data-testid="pv-folha"]').count() == 1)
+    d.locator('[data-testid="pv-fechar"]').tap(); d.wait_for_timeout(300)
+    d.locator('[data-testid="pv-mini-esconder"]').tap(); d.wait_for_timeout(300)
+    ok('Pedido no celular: Esconder deixa só o botão "Ver o convite"', d.locator('[data-testid="pv-mini"]').count() == 0 and d.locator('[data-testid="pv-abrir"]').is_visible())
     d.context.close()
 
 
@@ -2801,7 +2909,7 @@ def main():
       for name, fn, arg in [('login', t_login, pg), ('criar', t_create, pg), ('editar', t_edit_persist, pg), ('prévia', t_preview, pg),
                             ('rascunho', t_unpublished_guest, b), ('publicar', t_publish, pg), ('convidado', t_guest, b),
                             ('respostas', t_rsvps, pg), ('painel', t_dashboard, pg), ('desfazer', t_undo, pg),
-                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('fontes', lambda: t_fontes(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('dados ligados', lambda: t_vinculo(pg, b), None), ('selo de cera', lambda: t_selo(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
+                            ('trocar tema', t_change_theme, pg), ('tema próprio', t_custom_theme, pg), ('abertura', lambda: t_opening(pg, b), None), ('fotos', lambda: t_photos(pg, b), None), ('arrastar', lambda: t_dnd(pg, b), None), ('fontes', lambda: t_fontes(pg, b), None), ('carregamento', lambda: t_loading(pg, b), None), ('faixas', t_tap_margin, b), ('animação', t_open_anim, b), ('personalizado', lambda: t_personal(pg, b), None), ('robustez', lambda: t_robust(pg, b), None), ('usuários', lambda: t_users(pg, b), None), ('cliente', lambda: t_client(pg, b), None), ('pedido', lambda: t_pedido(pg, b), None), ('pedido prévia', lambda: t_pedido_previa(pg, b), None), ('confraternização', lambda: t_confra(pg, b), None), ('som sem abertura', lambda: t_sound_pill(pg, b), None), ('menu de páginas', lambda: t_nav(pg, b), None), ('segurança', lambda: t_security(pg, b), None), ('mídia', lambda: t_media_limits(pg, b), None), ('save the date', lambda: t_savedate(pg), None), ('backup', lambda: t_backup(pg, b), None), ('nova experiência', lambda: t_ux(pg, b), None), ('dados ligados', lambda: t_vinculo(pg, b), None), ('selo de cera', lambda: t_selo(pg, b), None), ('fase 3', lambda: t_fase3(pg, b), None), ('design', lambda: t_design(pg, b), None), ('prévia do link', lambda: t_og(pg, b), None), ('autosserviço', lambda: t_autosservico(pg, b), None), ('autosserviço tela', t_autosservico_ui, b), ('login extra', t_login_extras, b), ('sair', t_logout, pg), ('celular', t_mobile, pg)]:
           safe(name, fn, arg)
       b.close()
 
