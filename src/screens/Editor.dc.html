@@ -137,6 +137,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
             {{ri.label}}
             <span aria-hidden="true" style="{{ri.dot}}"></span>
           </button>
+          <span aria-hidden="true" style="{{ri.sep}}"></span>
         </sc-for>
       </nav>
     </sc-if>
@@ -151,11 +152,67 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div data-testid="side-head" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
           <div>
             <h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17151F">{{side.title}}</h2>
-            <p style="margin: 2px 0 0; font-size: 12px; color: #5E5A6B; line-height: 1.4">{{side.sub}}</p>
+            <p data-testid="{{side.subTid}}" style="margin: 2px 0 0; font-size: 12px; color: #5E5A6B; line-height: 1.4">{{side.sub}}</p>
           </div>
           <button type="button" data-testid="side-close" onClick="{{side.close}}" aria-label="Fechar e voltar às páginas" title="Voltar às páginas" style="flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #3D3A4A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
           </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{side.add}}" hint-placeholder-val="{{ false }}">
+        <div data-testid="add-panel" role="region" aria-label="Adicionar" onKeyDown="{{addKey}}" style="display: flex; flex-direction: column; gap: 12px">
+      <div role="tablist" aria-label="O que adicionar" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #F1EFF8">
+        <button type="button" role="tab" data-testid="add-tab-secoes" aria-selected="{{ad.secOn}}" onClick="{{ad.toSec}}" style="min-height: 38px; border: 0; border-radius: 9px; background: {{ad.secBg}}; color: #17151F; font-weight: 700; font-size: 14px; cursor: pointer">Seções prontas</button>
+        <button type="button" role="tab" data-testid="add-tab-blocos" aria-selected="{{ad.blkOn}}" onClick="{{ad.toBlk}}" style="min-height: 38px; border: 0; border-radius: 9px; background: {{ad.blkBg}}; color: #17151F; font-weight: 700; font-size: 14px; cursor: pointer">Blocos</button>
+      </div>
+      <sc-if value="{{ad.isSec}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <h3 class="sec">Sugeridas para {{ad.kindLabel}}</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px">
+            <sc-for list="{{ad.sug}}" as="sx" hint-placeholder-count="5">
+              <button type="button" class="addsec" data-secao="{{sx.key}}" onClick="{{sx.add}}" aria-label="Seção {{sx.label}}: {{sx.desc}}">
+                <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #EFECFB; color: #5B3FD6; display: inline-flex; align-items: center; justify-content: center">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{sx.icon}}"></path></svg>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: 2px; line-height: 1.3; min-width: 0">
+                  <strong style="font-size: 14px">{{sx.label}}</strong>
+                  <span style="font-size: 12px; color: #5E5A6B">{{sx.desc}}</span>
+                  <span style="font-size: 12px; color: #3D3A4A; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sx.sample}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ad.hasOutras}}" hint-placeholder-val="{{ true }}">
+            <h3 class="sec" style="margin-top: 4px">Outras seções</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px">
+              <sc-for list="{{ad.outras}}" as="sx" hint-placeholder-count="2">
+                <button type="button" class="addsec" data-secao="{{sx.key}}" onClick="{{sx.add}}" aria-label="Seção {{sx.label}}: {{sx.desc}}">
+                  <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #F1EFF8; color: #5E5A6B; display: inline-flex; align-items: center; justify-content: center">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{sx.icon}}"></path></svg>
+                  </span>
+                  <span style="display: flex; flex-direction: column; gap: 2px; line-height: 1.3; min-width: 0">
+                    <strong style="font-size: 14px">{{sx.label}}</strong>
+                    <span style="font-size: 12px; color: #5E5A6B">{{sx.desc}}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #5E5A6B">A seção entra com as cores e letras do tema. Depois é só ajustar os textos.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ad.isBlk}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px">
+          <sc-for list="{{palette}}" as="t" hint-placeholder-count="9">
+            <button class="addb" onClick="{{t.add}}" aria-label="{{t.label}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 10px; border: 1px solid #EEEDF3; background: #FAF9FC; color: #17151F; text-align: left; cursor: pointer">
+              <span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 8px; background: #EFECFB; color: #5B3FD6; display: inline-flex; align-items: center; justify-content: center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg>
+              </span>
+              <span style="display: flex; flex-direction: column; line-height: 1.3; min-width: 0"><strong style="font-size: 13px">{{t.label}}</strong><span style="font-size: 12px; color: #5E5A6B">{{t.desc}}</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
         </div>
       </sc-if>
       <sc-if value="{{side.pages}}" hint-placeholder-val="{{ true }}">
@@ -401,24 +458,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </sc-if>
       <sc-if value="{{isPagesView}}" hint-placeholder-val="{{ true }}">
         <div style="width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 8px">
-          <span style="font-size: 13px; color: #5E5A6B; text-align: center">{{previewCaption}}</span>
-          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px">
-          <button data-testid="add-block" onClick="{{toggleAdd}}" aria-expanded="{{addOpenAttr}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #17151F; color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            Adicionar
-          </button>
-            <button data-testid="layout-tools" onClick="{{toggleLayout}}" aria-expanded="{{layoutOpenAttr}}" style="min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 13px; cursor: pointer">Ajustes de layout ▾</button>
-            <sc-if value="{{layoutOpen}}" hint-placeholder-val="{{ false }}">
-              <div role="group" aria-label="Ajudas de alinhamento" style="position: absolute; right: 0; top: 40px; z-index: 12; width: 260px; padding: 8px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3E1EA; box-shadow: 0 12px 32px rgba(23,21,31,0.16); display: flex; flex-direction: column; gap: 6px">
-                <sc-for list="{{cv.toggles}}" as="tg" hint-placeholder-count="3">
-                  <button aria-pressed="{{tg.pressed}}" onClick="{{tg.toggle}}" disabled="{{tg.disabled}}" title="{{tg.title}}" style="min-height: 40px; padding: 0 10px; border-radius: 9px; border: 1px solid {{tg.ring}}; background: {{tg.bg}}; color: {{tg.fg}}; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: left">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tg.icon}}"></path></svg>
-                    <span style="display: flex; flex-direction: column; line-height: 1.25"><span>{{tg.label}}</span><span style="font-weight: 500; font-size: 11px; color: #5E5A6B">{{tg.title}}</span></span>
-                  </button>
-                </sc-for>
-              </div>
-            </sc-if>
-          </div>
           <sc-if value="{{cv.hasIssues}}" hint-placeholder-val="{{ false }}">
             <div role="status" data-testid="check" style="padding: 8px 12px; border-radius: 10px; background: {{cv.checkBg}}; color: {{cv.checkFg}}; font-size: 13px; display: flex; flex-direction: column; gap: 4px">
               <strong style="font-size: 13px">{{cv.checkTitle}}</strong>
@@ -540,7 +579,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <p data-testid="ot-toolbar-idle" style="margin: 0; padding: 10px 14px; border: 1px dashed #D6D3E0; border-radius: 12px; font-size: 13px; color: #5E5A6B">Clique num texto da abertura para mudar fonte e tamanho; clique de novo para escrever.</p>
           </sc-if>
           <sc-if value="{{tb.idle}}" hint-placeholder-val="{{ true }}">
-            <p data-testid="blk-toolbar-idle" style="margin: 0; padding: 10px 14px; border: 1px dashed #D6D3E0; border-radius: 12px; font-size: 13px; color: #5E5A6B">Clique num bloco da prévia para ver as ferramentas dele aqui.</p>
+            <p data-testid="blk-toolbar-idle" style="margin: 0; padding: 10px 14px; border: 1px dashed #D6D3E0; border-radius: 12px; font-size: 13px; color: #5E5A6B">Clique num bloco da prévia para ver as ferramentas dele aqui; clique de novo num texto para escrever.</p>
           </sc-if>
         </div>
       </sc-if>
@@ -756,7 +795,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                     <textarea data-testid="inline-edit" aria-label="Editar texto do bloco" value="{{cv.inline.text}}" onInput="{{cv.inline.onInput}}" onKeyDown="{{cv.inline.onKey}}" onBlur="{{cv.inline.commit}}" onPointerDown="{{cv.inline.stop}}" style="{{cv.inline.style}}"></textarea>
                   </sc-if>
                   <sc-if value="{{noBlocks}}" hint-placeholder-val="{{ false }}">
-                    <p style="position: absolute; left: 30px; right: 30px; top: 140px; margin: 0; text-align: center; color: {{T.fg}}; opacity: 0.8; font: 500 15px 'Plus Jakarta Sans', sans-serif">Página vazia. Use “Adicionar bloco” logo abaixo do celular.</p>
+                    <p style="position: absolute; left: 30px; right: 30px; top: 140px; margin: 0; text-align: center; color: {{T.fg}}; opacity: 0.8; font: 500 15px 'Plus Jakarta Sans', sans-serif">{{noBlocksText}}</p>
                   </sc-if>
                 </div>
               </div>
@@ -779,6 +818,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
           </div>
         </sc-if>
       </div>
+      <sc-if value="{{isPagesView}}" hint-placeholder-val="{{ true }}">
+        <div data-testid="preview-foot" style="width: 100%; max-width: 560px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <span data-testid="preview-caption" style="font-size: 12px; color: #5E5A6B">{{previewCaption}}</span>
+          <sc-if value="{{cv.showToggles}}" hint-placeholder-val="{{ true }}">
+            <div role="group" aria-label="Ajudas de alinhamento" data-testid="layout-tools" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #E3E1EA; border-radius: 10px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(23, 21, 31, 0.06)">
+              <sc-for list="{{cv.toggles}}" as="tg" hint-placeholder-count="3">
+                <button type="button" aria-pressed="{{tg.pressed}}" onClick="{{tg.toggle}}" disabled="{{tg.disabled}}" title="{{tg.title}}" data-lt="{{tg.key}}" style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: {{tg.pillBg}}; color: {{tg.pillFg}}; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-weight: 600; font-size: 12px; cursor: pointer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tg.icon}}"></path></svg>
+                  {{tg.label}}
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
     </main>
 
     <aside aria-label="Propriedades" data-testid="props-panel" style="{{lay.rightStyle}}">
@@ -1496,70 +1550,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </nav>
   </sc-if>
 
-  <sc-if value="{{addOpen}}" hint-placeholder-val="{{ false }}">
-    <div data-testid="add-backdrop" onClick="{{closeAdd}}" style="position: fixed; inset: 0; z-index: 80; background: rgba(23, 21, 31, 0.38)"></div>
-    <div role="dialog" aria-modal="true" aria-labelledby="add-title" data-testid="add-panel" onKeyDown="{{addKey}}" style="{{addStyle}}">
-      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
-        <div>
-          <h2 id="add-title" style="margin: 0; font-size: 19px; color: #17151F">Adicionar</h2>
-          <p data-testid="add-where" style="margin: 2px 0 0; font-size: 13px; color: #5E5A6B">{{ad.where}}</p>
-        </div>
-        <button type="button" class="xbtn" onClick="{{closeAdd}}" aria-label="Fechar" title="Fechar" style="width: 40px; height: 40px; flex: none; border: 0; border-radius: 10px; background: transparent; color: #3D3A4A; font-size: 20px; cursor: pointer">✕</button>
-      </div>
-      <div role="tablist" aria-label="O que adicionar" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #F1EFF8">
-        <button type="button" role="tab" data-testid="add-tab-secoes" aria-selected="{{ad.secOn}}" onClick="{{ad.toSec}}" style="min-height: 38px; border: 0; border-radius: 9px; background: {{ad.secBg}}; color: #17151F; font-weight: 700; font-size: 14px; cursor: pointer">Seções prontas</button>
-        <button type="button" role="tab" data-testid="add-tab-blocos" aria-selected="{{ad.blkOn}}" onClick="{{ad.toBlk}}" style="min-height: 38px; border: 0; border-radius: 9px; background: {{ad.blkBg}}; color: #17151F; font-weight: 700; font-size: 14px; cursor: pointer">Blocos</button>
-      </div>
-      <sc-if value="{{ad.isSec}}" hint-placeholder-val="{{ true }}">
-        <div style="display: flex; flex-direction: column; gap: 10px">
-          <h3 class="sec">Sugeridas para {{ad.kindLabel}}</h3>
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px">
-            <sc-for list="{{ad.sug}}" as="sx" hint-placeholder-count="5">
-              <button type="button" class="addsec" data-secao="{{sx.key}}" onClick="{{sx.add}}" aria-label="Seção {{sx.label}}: {{sx.desc}}">
-                <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #EFECFB; color: #5B3FD6; display: inline-flex; align-items: center; justify-content: center">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{sx.icon}}"></path></svg>
-                </span>
-                <span style="display: flex; flex-direction: column; gap: 2px; line-height: 1.3; min-width: 0">
-                  <strong style="font-size: 14px">{{sx.label}}</strong>
-                  <span style="font-size: 12px; color: #5E5A6B">{{sx.desc}}</span>
-                  <span style="font-size: 12px; color: #3D3A4A; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sx.sample}}</span>
-                </span>
-              </button>
-            </sc-for>
-          </div>
-          <sc-if value="{{ad.hasOutras}}" hint-placeholder-val="{{ true }}">
-            <h3 class="sec" style="margin-top: 4px">Outras seções</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px">
-              <sc-for list="{{ad.outras}}" as="sx" hint-placeholder-count="2">
-                <button type="button" class="addsec" data-secao="{{sx.key}}" onClick="{{sx.add}}" aria-label="Seção {{sx.label}}: {{sx.desc}}">
-                  <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #F1EFF8; color: #5E5A6B; display: inline-flex; align-items: center; justify-content: center">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{sx.icon}}"></path></svg>
-                  </span>
-                  <span style="display: flex; flex-direction: column; gap: 2px; line-height: 1.3; min-width: 0">
-                    <strong style="font-size: 14px">{{sx.label}}</strong>
-                    <span style="font-size: 12px; color: #5E5A6B">{{sx.desc}}</span>
-                  </span>
-                </button>
-              </sc-for>
-            </div>
-          </sc-if>
-          <p style="margin: 2px 0 0; font-size: 12px; color: #5E5A6B">A seção entra com as cores e letras do tema. Depois é só ajustar os textos.</p>
-        </div>
-      </sc-if>
-      <sc-if value="{{ad.isBlk}}" hint-placeholder-val="{{ false }}">
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px">
-          <sc-for list="{{palette}}" as="t" hint-placeholder-count="9">
-            <button class="addb" onClick="{{t.add}}" aria-label="{{t.label}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 10px; border: 1px solid #EEEDF3; background: #FAF9FC; color: #17151F; text-align: left; cursor: pointer">
-              <span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 8px; background: #EFECFB; color: #5B3FD6; display: inline-flex; align-items: center; justify-content: center">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg>
-              </span>
-              <span style="display: flex; flex-direction: column; line-height: 1.3; min-width: 0"><strong style="font-size: 13px">{{t.label}}</strong><span style="font-size: 12px; color: #5E5A6B">{{t.desc}}</span></span>
-            </button>
-          </sc-for>
-        </div>
-      </sc-if>
-    </div>
-  </sc-if>
   <sc-if value="{{df.open}}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-modal="true" aria-labelledby="df-title" data-testid="date-fix" onKeyDown="{{df.onKey}}" style="position: fixed; inset: 0; z-index: 58; background: rgba(15, 14, 20, 0.6); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; box-sizing: border-box; overflow-y: auto">
       <div style="position: relative; width: 100%; max-width: 600px; margin: auto 0; background: #FFFFFF; border-radius: 18px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
@@ -2843,7 +2833,10 @@ class Component extends DCLogic {
     const el = document.querySelector('[data-testid="phone-frame"]');
     if (el && !this.state.narrow) {
       const top = el.getBoundingClientRect().top + (window.scrollY || 0);
-      const r = (window.innerHeight - top - 16) / 740;
+      // reserva o rodapé da prévia (página e ajudas de alinhamento) logo abaixo do celular
+      const ft = document.querySelector('[data-testid="preview-foot"]');
+      const fh = ft ? ft.getBoundingClientRect().height + 12 : 0;
+      const r = (window.innerHeight - top - 16 - fh) / 740;
       if (r < 0.95) z = Math.max(0.6, Math.round(r * 100) / 100);
     }
     if (z !== (this.state.fitZ || 1)) this.setState({ fitZ: z });
@@ -2898,7 +2891,7 @@ class Component extends DCLogic {
 
   // abre a janela Adicionar; afterId = bloco depois do qual o conteúdo entra (vazio = fim da página)
   openAdd(afterId) {
-    this.setState({ addOpen: true, addAt: afterId || null, addTab: this.state.addTab || 'secoes', layoutOpen: false, sheet: '', view: 'pages', tbPop: '', inline: null });
+    this.setState({ addOpen: true, addAt: afterId || null, addTab: this.state.addTab || 'secoes', layoutOpen: false, sheet: '', view: 'pages', tbPop: '', inline: null, guide: false });
     setTimeout(() => { try { const t = document.querySelector('[data-testid="add-panel"] [role="tab"][aria-selected="true"]'); if (t) t.focus(); } catch (e) {} }, 60);
   }
 
@@ -2930,7 +2923,8 @@ class Component extends DCLogic {
       this.setBlocks((bs) => { const at = after ? bs.findIndex((x) => x.id === after.id) + 1 : bs.length; return bs.slice(0, at).concat(made, bs.slice(at)); });
     }
     const first = made[0].id;
-    this.setState({ sel: first, next, panel: 'bloco', view: 'pages', addOpen: false, addAt: null, sheet: '',
+    const keep = !st.narrow;
+    this.setState({ sel: first, next, panel: 'bloco', view: 'pages', addOpen: keep, addAt: keep ? made[made.length - 1].id : null, sheet: '',
       toast: made.length > 1 ? 'Seção “' + ((api.secoes.SECOES.find((x) => x.key === what) || {}).label || 'nova') + '” adicionada. Clique num texto para ajustar.' : '' });
     this.focusBox(first);
   }
@@ -3305,7 +3299,8 @@ class Component extends DCLogic {
     const tog = (key, label, title, icon, disabled) => {
       const on = st[key] !== undefined ? !!st[key] : key !== 'cvGrid';
       return {
-        label, title, icon, disabled: !!disabled, pressed: on ? 'true' : 'false',
+        key, label, title, icon, disabled: !!disabled, pressed: on ? 'true' : 'false',
+        pillBg: on ? '#EFECFB' : 'transparent', pillFg: on ? '#3B26A8' : '#3D3A4A',
         bg: on ? '#EFECFB' : '#FFFFFF', ring: on ? '#5B3FD6' : '#D6D3E0', fg: on ? '#3B26A8' : '#3D3A4A',
         toggle: () => this.setState({ [key]: !on })
       };
@@ -3329,11 +3324,11 @@ class Component extends DCLogic {
       hasTip: !!(d && d.free), tip: d && d.free ? d.tip : '', tipStyle: d && d.free ? d.tipStyle : '',
       move: (e) => this.cvMove(e), up: () => this.cvUp(),
       toggles: [
-        tog('cvGuides', 'Guias', 'Encaixar nas guias ao arrastar (Alt desliga na hora)', 'M12 3v18M3 12h18', false),
+        tog('cvGuides', 'Encaixe', 'Encaixar nas guias ao arrastar (Alt desliga na hora)', 'M12 3v18M3 12h18', false),
         tog('cvGrid', 'Grade', 'Mostrar grade de 10 px e encaixar nela', 'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18', false),
         tog('cvMargins', 'Margens', 'Mostrar margens, centro e o fim da 1ª tela', 'M4 4h16v16H4zM8 4v16M16 4v16', false)
       ],
-      checkTitle, checkBg, checkFg, issues,
+      showToggles: true, checkTitle, checkBg, checkFg, issues,
       hasIssues: free && issues.length > 0,
       hasInline: !!ie, inline,
       hasInfo: belowFold > 0,
@@ -3461,7 +3456,7 @@ class Component extends DCLogic {
       });
       const isSec = st.addTab !== 'blocos';
       return {
-        where: (after ? 'Entra logo depois do bloco “' + M[after.type].label + '”' : 'Entra no fim da página') + ' · página ' + cur.name,
+        where: (after && after !== cur.blocks[cur.blocks.length - 1] ? 'Entra logo depois do bloco “' + M[after.type].label + '”' : 'Entra no fim da página') + ' · página ' + cur.name,
         kindLabel: K && kind !== 'outro' ? K.label.toLowerCase() : 'o seu evento',
         isSec, isBlk: !isSec, secOn: isSec ? 'true' : 'false', blkOn: isSec ? 'false' : 'true',
         secBg: isSec ? '#FFFFFF' : 'transparent', blkBg: isSec ? 'transparent' : '#FFFFFF',
@@ -3674,7 +3669,7 @@ class Component extends DCLogic {
     })();
     // barra de ferramentas sobre o bloco selecionado
     const tb = (() => {
-      const vis = !!s && isPages && !st.pe && !st.pub && !st.addOpen && !st.layoutOpen && (st.narrow ? !st.sheet : true);
+      const vis = !!s && isPages && !st.pe && !st.pub && !(st.addOpen && st.narrow) && (st.narrow ? !st.sheet : true);
       const row = !st.narrow;
       if (!vis) return { show: false, pop: { on: false }, open: {}, exp: {}, cur: {}, row, idle: row && isPages, dock: false };
       const hex = /^#[0-9a-f]{6}$/i;
@@ -3925,25 +3920,32 @@ class Component extends DCLogic {
     const sheetStyle = 'position: fixed; left: 0; right: 0; bottom: 64px; max-height: ' + (st.sheet === 'panel' ? 'calc(50vh - 32px)' : '62vh') + '; overflow-y: auto; z-index: 40; background: #FFFFFF; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(23, 21, 31, 0.18); padding: 14px 16px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px';
     const tool = (key, label, icon, on, run) => ({ label, icon, on: on ? 'true' : 'false', fg: on ? '#5B3FD6' : '#3D3A4A', run });
     // trilho da esquerda (computador): Páginas, Aparência e Evento; a gaveta ao lado mostra o escolhido
-    const sideKey = st.side === 'aparencia' || st.side === 'evento' ? st.side : '';
-    const sideInfo = { '': ['Páginas do convite', ''], aparencia: ['Aparência', 'Vale para o convite inteiro.'], evento: ['Dados do evento', 'Abertura, capa, contagem, agenda e prévia do WhatsApp usam estes dados.'] };
+    // "Adicionar" ocupa a gaveta por cima do que estiver nela; fechar volta ao que era
+    const sideKey = st.addOpen ? 'adicionar' : (st.side === 'aparencia' || st.side === 'evento' ? st.side : '');
+    const sideInfo = { '': ['Páginas do convite', ''], adicionar: ['Adicionar', ad.where], aparencia: ['Aparência', 'Vale para o convite inteiro.'], evento: ['Dados do evento', 'Abertura, capa, contagem, agenda e prévia do WhatsApp usam estes dados.'] };
     const side = {
-      pages: !sideKey, head: !!sideKey && !narrow, title: sideInfo[sideKey][0], sub: sideInfo[sideKey][1],
+      pages: !sideKey, add: sideKey === 'adicionar', head: !!sideKey && !narrow, title: sideInfo[sideKey][0], sub: sideInfo[sideKey][1],
+      subTid: sideKey === 'adicionar' ? 'add-where' : 'side-sub',
       sheetTitle: sideInfo[sideKey][0], aria: sideKey ? sideInfo[sideKey][0] : 'Páginas',
-      close: () => this.setState({ side: '' })
+      close: () => this.setState(st.addOpen ? { addOpen: false } : { side: '' })
     };
     const railItem = (key, label, icon, dot) => {
       const on = sideKey === key;
+      const isAdd = key === 'adicionar';
       return {
-        tid: 'rail-' + (key || 'paginas'), label, icon, title: label, on: on ? 'true' : 'false',
-        bg: on ? '#EFECFB' : 'transparent', fg: on ? '#3B26A8' : '#3D3A4A',
+        tid: 'rail-' + (key || 'paginas'), label, icon, title: isAdd ? 'Adicionar seções e blocos' : label, on: on ? 'true' : 'false',
+        bg: isAdd ? (on ? '#3B26A8' : '#5B3FD6') : (on ? '#EFECFB' : 'transparent'), fg: isAdd ? '#FFFFFF' : (on ? '#3B26A8' : '#3D3A4A'),
         dot: dot ? 'position: absolute; top: 6px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: #5B3FD6' : 'display: none',
-        run: () => { this.previewStop(); this.setState({ side: key, guide: false }); }
+        sep: isAdd ? 'width: 40px; height: 1px; background: #E3E1EA; margin: 2px 0' : 'display: none',
+        run: isAdd
+          ? () => (st.addOpen ? this.setState({ addOpen: false }) : this.openAdd(st.sel && st.view === 'pages' ? st.sel : null))
+          : () => { this.previewStop(); this.setState({ side: key, guide: false, addOpen: false }); }
       };
     };
     const rail = {
       on: !narrow,
       items: [
+        railItem('adicionar', 'Adicionar', 'M12 5v14M5 12h14', false),
         railItem('', 'Páginas', 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4', false),
         railItem('aparencia', 'Aparência', 'M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.9-.7-1.4-.7-2.2 0-.8.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01', !!(T && T.modified)),
         railItem('evento', 'Evento', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', false)
@@ -3956,7 +3958,7 @@ class Component extends DCLogic {
       guidePad: narrow ? 'padding: 0 8px; gap: 6px' : '',
       pubPad: narrow ? '0 12px' : '0 18px',
       toastBottom: narrow ? 'calc(130px + env(safe-area-inset-bottom, 0px))' : '28px',
-      leftStyle: narrow ? (st.sheet === 'pages' ? sheetStyle : 'display: none') : (st.side ? 'flex: 0 0 330px;' : 'flex: 1 1 220px; max-width: 290px;') + ' background: #FFFFFF; border-right: 1px solid #E3E1EA; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px',
+      leftStyle: narrow ? (st.sheet === 'pages' || st.addOpen ? sheetStyle : 'display: none') : (st.side || st.addOpen ? 'flex: 0 0 330px;' : 'flex: 1 1 220px; max-width: 290px;') + ' background: #FFFFFF; border-right: 1px solid #E3E1EA; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px',
       rightStyle: narrow ? (st.sheet === 'panel' ? sheetStyle : 'display: none') : 'flex: 1 1 320px; max-width: 420px; background: #FFFFFF; border-left: 1px solid #E3E1EA; padding: 16px 18px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px',
       mainPad: narrow ? '10px 6px 96px' : '18px 16px 40px',
       tools: [
@@ -3995,7 +3997,7 @@ class Component extends DCLogic {
       fs, tb, otb, tbHint, opItem, side, rail,
       pers,
       gd, df, pub, lay, ap, dl, fitZ: String(st.fitZ || 1),
-      closeSheet: () => this.setState({ sheet: '' }),
+      closeSheet: () => this.setState({ sheet: '', addOpen: false }),
       undo: () => this.undo(), redo: () => this.redo(),
       cantUndo: !(this.undoStack && this.undoStack.length), cantRedo: !(this.redoStack && this.redoStack.length),
       previewBtnLabel: narrow ? 'Ver' : 'Ver como convidado',
@@ -4006,11 +4008,6 @@ class Component extends DCLogic {
       closeAdd: () => this.setState({ addOpen: false }),
       addKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ addOpen: false }); } },
       ad,
-      addStyle: narrow
-        ? 'position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; max-height: 82vh; overflow-y: auto; padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 18px 18px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(23, 21, 31, 0.2); display: flex; flex-direction: column; gap: 14px; box-sizing: border-box'
-        : 'position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 81; width: min(700px, calc(100vw - 32px)); max-height: 84vh; overflow-y: auto; padding: 20px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(23, 21, 31, 0.28); display: flex; flex-direction: column; gap: 14px; box-sizing: border-box',
-      layoutOpen: !!st.layoutOpen, layoutOpenAttr: st.layoutOpen ? 'true' : 'false',
-      toggleLayout: () => this.setState({ layoutOpen: !st.layoutOpen, addOpen: false }),
       advOpen: !!st.advOpen && tb.show, advOpenAttr: st.advOpen && tb.show ? 'true' : 'false', advArrow: st.advOpen ? '▴' : '▾',
       advPop: (() => {
         if (!st.advOpen || !tb.show) return { on: false };
@@ -4224,7 +4221,7 @@ class Component extends DCLogic {
       togglePublish: () => (st.published ? pub.unpublish() : pub.publish()),
       pageList, palette, blocks, colorFields,
       apCores: { open: !!(st.opUi || {}).cores, attr: (st.opUi || {}).cores ? 'true' : 'false', arrow: (st.opUi || {}).cores ? '▴' : '▾', toggle: () => this.setState({ opUi: Object.assign({}, this.state.opUi || {}, { cores: !(this.state.opUi || {}).cores }) }) },
-      noBlocks: blocks.length === 0,
+      noBlocks: blocks.length === 0, noBlocksText: narrow ? 'Página vazia. Toque em “Adicionar”, na barra de baixo.' : 'Página vazia. Use “Adicionar”, no alto do trilho da esquerda.',
       pageName: cur.name,
       // o menu do convite tem um espaço por página: nome que não cabe aparece cortado no celular
       pageNameLong: !this.navNameFits(cur.name, st.pages.length),
@@ -4253,7 +4250,7 @@ class Component extends DCLogic {
       viewPages: () => this.setState({ view: 'pages' }),
       viewOpening: () => { this.previewStop(); this.setState({ view: 'opening', previewing: '' }); },
       openingNote: 'Abertura (convite fechado). Clique num texto para editar; clique fora dos textos para ver a animação.' + (api.SEAL_ANIMS.indexOf(st.theme.anim) !== -1 && !(api.WAX_ANIMS.indexOf(st.theme.anim) !== -1 && st.opening && st.opening.seal && st.opening.seal.style === 'ramo') ? ' Duplo clique no selo troca as iniciais.' : ''),
-      previewCaption: isPages ? 'Página ' + (idx + 1) + ' de ' + st.pages.length + ' · ' + cur.name + ' · clique num bloco para ver as ferramentas; clique de novo no texto para escrever' : 'Convite fechado · toque no celular para ver a abertura',
+      previewCaption: isPages ? 'Página ' + (idx + 1) + ' de ' + st.pages.length + ' · ' + cur.name : 'Convite fechado · toque no celular para ver a abertura',
       noLink: false,
       isBlockPanel, isOpeningPanel, isThemePanel, isMusicPanel,
       blockSelected: st.panel === 'bloco' ? 'true' : 'false', themeSelected: isThemePanel ? 'true' : 'false', musicSelected: isMusicPanel ? 'true' : 'false',

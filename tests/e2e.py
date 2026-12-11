@@ -148,7 +148,9 @@ def adv_close(pg):
 
 
 def add_block(pg, label):
-    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(150)
+    # no computador a gaveta "Adicionar" continua aberta depois de inserir
+    if pg.locator('[data-testid="add-panel"]').count() == 0 or not pg.locator('[data-testid="add-panel"]').is_visible():
+        pg.click('[data-testid="rail-adicionar"]'); pg.wait_for_timeout(150)
     pg.click('[data-testid="add-tab-blocos"]'); pg.wait_for_timeout(100)
     pg.click('button.addb[aria-label="' + label + '"]'); pg.wait_for_timeout(200)
 
@@ -2360,7 +2362,7 @@ def t_ux(pg, browser):
     ok('UX: Save the Date nasce com nomes e data', count(pg, '[data-canvas] [data-bid] >> text=AMANDA & FLÁVIO') == 1 and count(pg, '[data-canvas] [data-bid] >> text=05 . 06 . 2027') == 1)
     ok('UX: título do convite com o evento', pg.input_value('#inv-title') == 'Casamento Amanda & Flávio')
     # adicionar bloco com descrição
-    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(200)
+    pg.click('[data-testid="rail-adicionar"]'); pg.wait_for_timeout(200)
     pg.click('[data-testid="add-tab-blocos"]'); pg.wait_for_timeout(150)
     ok('UX: adicionar bloco mostra os tipos com descrição', count(pg, 'button.addb') == 13 and 'Formulário de presença' in text(pg) and 'Galeria de fotos' in text(pg))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
@@ -2386,7 +2388,7 @@ def t_ux(pg, browser):
     pg.fill('[data-testid="inline-edit"]', 'outro'); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     ok('UX: Esc cancela a edição na prévia', count(pg, '[data-canvas] [data-bid="c1"] >> text=Vamos casar!') == 1)
     # abas e seções da aparência
-    ok('UX: trilho à esquerda com Páginas, Aparência e Evento; painel da direita sem abas', [t.strip() for t in pg.locator('[data-testid="rail"] button').all_inner_texts()] == ['Páginas', 'Aparência', 'Evento'] and count(pg, 'aside[aria-label="Propriedades"] [role=tab]') == 0)
+    ok('UX: trilho à esquerda com Adicionar, Páginas, Aparência e Evento; painel da direita sem abas', [t.strip() for t in pg.locator('[data-testid="rail"] button').all_inner_texts()] == ['Adicionar', 'Páginas', 'Aparência', 'Evento'] and count(pg, 'aside[aria-label="Propriedades"] [role=tab]') == 0)
     side(pg, 'evento')
     ok('Trilho: Evento abre na gaveta da esquerda, com o conteúdo à direita', count(pg, 'aside[data-testid="pages-panel"] #ev-names') == 1 and count(pg, '[data-testid="pg-abertura"]') == 0 and count(pg, 'aside[aria-label="Propriedades"] #ev-names') == 0)
     pg.click('[data-testid="side-close"]'); pg.wait_for_timeout(150)
@@ -2784,15 +2786,19 @@ def t_fase4(pg, browser):
     ok('Seção: os blocos de baixo descem para dar lugar', r_next1['y'] > r_next0['y'] + 100, [r_next0['y'], r_next1['y']])
     ok('Seção: sem blocos sobrepostos depois de entrar', count(pg, '[data-testid="check"]') == 0)
     ok('Seção: avisa e já escolhe o título da seção', 'Programação' in text(pg) and 'adicionada' in text(pg) and pg.get_attribute('[data-ovl="%s"]' % ids1[1], 'aria-pressed') == 'true')
+    ok('Adicionar: a gaveta continua aberta e o próximo item entra depois do que acabou de entrar', count(pg, '[data-testid="add-panel"]') == 1 and 'depois do bloco' in pg.inner_text('[data-testid="add-where"]') and pg.get_attribute('[data-testid="rail-adicionar"]', 'aria-pressed') == 'true')
     wait_saved(pg)
     inv = pg.evaluate("(id) => fetch('/api/invites?id=' + id).then(r => r.json())", fid)
     det = [p for p in inv['pages'] if p['name'] == 'Detalhes'][0]['blocks']
     ok('Salvo: seção com texto de casamento', det[1]['type'] == 'titulo' and det[1]['text'] == 'Programação' and det[2]['type'] == 'programacao' and '16h Cerimônia' in det[2]['text'], [det[1].get('text'), det[2].get('text')])
     pg.click('button:has-text("Desfazer"), button[aria-label="Desfazer"]'); pg.wait_for_timeout(500)
     ok('Desfazer tira a seção inteira', count(pg, '[data-canvas] [data-ovl]') == len(ids0), count(pg, '[data-canvas] [data-ovl]'))
-    # no fim da página, pelo botão do topo; aba Blocos
-    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(300)
-    ok('Adicionar (topo): conteúdo entra no fim da página', 'fim da página' in pg.inner_text('[data-testid="add-where"]'))
+    # no fim da página, pelo "+" do último bloco; aba Blocos
+    if count(pg, '[data-testid="add-panel"]'):
+        pg.click('[data-testid="side-close"]'); pg.wait_for_timeout(200)
+    ok('Adicionar: ✕ fecha a gaveta e volta às páginas', count(pg, '[data-testid="add-panel"]') == 0 and count(pg, '[data-testid="pg-abertura"]') == 1)
+    pg.click('[data-gap="%s"]' % ids0[-1]); pg.wait_for_timeout(300)
+    ok('Adicionar ("+" do último bloco): conteúdo entra no fim da página', 'fim da página' in pg.inner_text('[data-testid="add-where"]'))
     pg.click('[data-testid="add-tab-blocos"]'); pg.wait_for_timeout(150)
     ok('Aba Blocos: os 13 blocos soltos', count(pg, '[data-testid="add-panel"] button.addb') == 13)
     pg.click('[data-testid="add-tab-secoes"]'); pg.wait_for_timeout(150)
@@ -2804,11 +2810,16 @@ def t_fase4(pg, browser):
     pg.click('[aria-label="Tema Jardim"]'); pg.click('button:has-text("Usar este tema")'); pg.wait_for_timeout(900)
     wizard(pg, 'Festa infantil', 'Lara faz 6', day='2027-08-10', time='15:00')
     wait_saved(pg)
-    pg.click('[data-testid="add-block"]'); pg.wait_for_timeout(300)
+    pg.click('[data-testid="rail-adicionar"]'); pg.wait_for_timeout(300)
     sug2 = [pg.locator('[data-testid="add-panel"] [data-secao]').nth(i).get_attribute('data-secao') for i in range(count(pg, '[data-testid="add-panel"] [data-secao]'))]
     ok('Seções: festa infantil sugere outra ordem e deixa Traje e Hospedagem em "Outras"', sug2 == ['programacao', 'presentes', 'galeria', 'faq', 'traje', 'hospedagem'] and 'outras seções' in pg.inner_text('[data-testid="add-panel"]').lower() and 'Chegada e brincadeiras' in pg.inner_text('[data-testid="add-panel"]'), sug2)
-    pg.click('[data-testid="add-backdrop"]', position={'x': 10, 'y': 10}); pg.wait_for_timeout(200)
-    ok('Adicionar: clicar fora fecha', count(pg, '[data-testid="add-panel"]') == 0)
+    ok('Adicionar: abre na gaveta da esquerda, sem cobrir a prévia', count(pg, 'aside[data-testid="pages-panel"] [data-testid="add-panel"]') == 1 and count(pg, '[data-testid="add-backdrop"]') == 0 and pg.locator('[data-testid="phone-frame"]').is_visible())
+    pg.click('[data-testid="rail-adicionar"]'); pg.wait_for_timeout(200)
+    ok('Adicionar: clicar de novo no trilho fecha', count(pg, '[data-testid="add-panel"]') == 0)
+    ok('Rodapé da prévia: página e ajudas (Encaixe, Grade, Margens) no lugar do menu "Ajustes de layout"', count(pg, '[data-testid="preview-foot"] [data-lt]') == 3 and 'Página 1 de' in pg.inner_text('[data-testid="preview-caption"]') and count(pg, 'button:has-text("Ajustes de layout")') == 0)
+    pg.click('[data-testid="preview-foot"] [data-lt="cvGrid"]'); pg.wait_for_timeout(150)
+    ok('Rodapé da prévia: Grade liga e desliga', pg.get_attribute('[data-testid="preview-foot"] [data-lt="cvGrid"]', 'aria-pressed') == 'true')
+    pg.click('[data-testid="preview-foot"] [data-lt="cvGrid"]'); pg.wait_for_timeout(150)
 
 
 def t_login_extras(browser):
