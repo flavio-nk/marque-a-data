@@ -258,7 +258,7 @@ export function sealBox(seal, accent, btnFg, small) {
   return 'background: ' + waxSeal(wax, style === 'ramo' ? 'ramo' : '', style === 'ramo' ? x.ink : '') + ' center / 100% 100% no-repeat; border-radius: 0; box-shadow: none; filter: drop-shadow(0 ' + (small ? '2px 2px' : '3px 4px') + ' rgba(0, 0, 0, 0.3)); color: ' + (x.ink || waxInk(wax)) + '; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38), 0 -1px 0 rgba(0, 0, 0, 0.22); ';
 }
 // painel de escolha do selo (editor e pedido): estilos, cor do selo e cor do texto
-export function sealPanel({ seal, accent, btnFg, ini, onChange, ringOn = '#5B3FD6', ringOff = '#E3E1EA' }) {
+export function sealPanel({ seal, accent, btnFg, ini, onChange, ringOn = '#E8601C', ringOff = '#E6E1D8' }) {
   const x = sealClean(seal);
   const style = x.style || 'classico';
   const set = (patch) => {
@@ -277,7 +277,7 @@ export function sealPanel({ seal, accent, btnFg, ini, onChange, ringOn = '#5B3FD
       const on = style === o.key;
       const box = sealBox(Object.assign({}, x, { style: o.key, ink: o.key === style ? x.ink : '' }), accent, btnFg, true);
       return {
-        key: o.key, label: o.label, desc: o.desc, on: on ? 'true' : 'false', border: on ? ringOn : ringOff, bg: on ? '#F3F0FF' : '#FFFFFF',
+        key: o.key, label: o.label, desc: o.desc, on: on ? 'true' : 'false', border: on ? ringOn : ringOff, bg: on ? '#FBEDE3' : '#FFFFFF',
         ini: o.key === 'ramo' ? '' : String(ini || 'A&L').slice(0, 3),
         thumb: o.key === 'classico' ? 'border-radius: 50%; background: ' + (x.color || accent) + '; color: ' + (on && x.ink ? x.ink : (btnFg || '#FFFFFF')) + ';' : box + ' font-size: 10px;',
         pick: () => set({ style: o.key })

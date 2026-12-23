@@ -10,25 +10,25 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
-body{margin:0;background:#F6F4F1}
+body{margin:0;background:#F4F1EA}
 button,input,select,textarea{font-family:inherit}
-.pd-in{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #D9D4CC;background:#FFFFFF;color:#1B1916;font-size:16px}
+.pd-in{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #D9D2C5;background:#FFFFFF;color:#161513;font-size:16px}
 textarea.pd-in{min-height:96px;line-height:1.45;resize:vertical}
 textarea.pd-tx{min-height:52px}
 .pd-in:focus{outline:2px solid #E8601C;outline-offset:1px;border-color:#B5470F}
-.pd-lbl{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#1B1916}
-.pd-opt{font-weight:500;color:#6B655C}
-.pd-help{display:block;margin-top:6px;font-size:13px;color:#6B655C}
-.pd-card{background:#FFFFFF;border:1px solid #E7E2DA;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.pd-lbl{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#161513}
+.pd-opt{font-weight:500;color:#5C5750}
+.pd-help{display:block;margin-top:6px;font-size:13px;color:#5C5750}
+.pd-card{background:#FFFFFF;border:1px solid #E6E1D8;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
 .pd-h2{margin:0;font-size:17px}
-.pd-sub{margin:2px 0 0;font-size:14px;color:#6B655C}
+.pd-sub{margin:2px 0 0;font-size:14px;color:#5C5750}
 .pd-type:hover{border-color:#B9B1A5}
 .pd-type:focus-visible,.pd-btn:focus-visible,.pd-theme:focus-visible,.pd-up:focus-within,.pd-pick:focus-visible,.pd-link:focus-visible{outline:2px solid #E8601C;outline-offset:2px}
 .pd-btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;border-radius:12px;border:0;background:#161513;color:#FFFFFF;font-weight:700;font-size:16px;cursor:pointer}
 .pd-btn[disabled]{opacity:.6;cursor:default}
-.pd-ghost{min-height:50px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:0;background:transparent;color:#3D3A35;font-weight:600;font-size:15px;cursor:pointer}
+.pd-ghost{min-height:50px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:0;background:transparent;color:#3D3935;font-weight:600;font-size:15px;cursor:pointer}
 .pd-link{min-height:36px;padding:0 4px;border:0;background:transparent;color:#B5470F;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
-.pd-up{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;border-radius:14px;border:1.5px dashed #C9C1B5;background:#FBFAF8;color:#3D3A35;font-weight:600;font-size:14px;cursor:pointer;text-align:center;padding:12px;box-sizing:border-box}
+.pd-up{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;border-radius:14px;border:1.5px dashed #C9C1B5;background:#FBFAF8;color:#3D3935;font-weight:600;font-size:14px;cursor:pointer;text-align:center;padding:12px;box-sizing:border-box}
 .pd-up:hover{border-color:#B5470F;background:#FEF6F0}
 .pd-up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .pd-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:999px;border:0;background:rgba(20,18,16,.72);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -36,11 +36,11 @@ textarea.pd-tx{min-height:52px}
 .pd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pd-chip{min-height:36px;padding:0 12px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .pd-chip:focus-visible,.pd-pvbtn:focus-visible,.pd-more:focus-visible,.pd-pref:focus-visible,.pd-pvx:focus-visible{outline:2px solid #E8601C;outline-offset:2px}
-.pd-pvbtn{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:#1B1916;color:#FFFFFF;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.pd-more{width:100%;min-height:60px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #E7E2DA;border-radius:16px;background:#FFFFFF;color:#1B1916;font:inherit;cursor:pointer}.pd-caret{font-size:16px;color:#6B655C}.pd-pref{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:10px 16px;border:0;border-top:1px solid #EFEBE5;color:#1B1916;font:inherit;cursor:pointer}
+.pd-pvbtn{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:#161513;color:#FFFFFF;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.pd-more{width:100%;min-height:60px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #E6E1D8;border-radius:16px;background:#FFFFFF;color:#161513;font:inherit;cursor:pointer}.pd-caret{font-size:16px;color:#5C5750}.pd-pref{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:10px 16px;border:0;border-top:1px solid #EFEBE4;color:#161513;font:inherit;cursor:pointer}
 .pd-pvx:hover{background:rgba(255,255,255,.14)}
-.pd-pick{position:relative;border-radius:14px;background:#FFFFFF;cursor:pointer;color:#1B1916;text-align:left}
+.pd-pick{position:relative;border-radius:14px;background:#FFFFFF;cursor:pointer;color:#161513;text-align:left}
 .pd-pick:hover{border-color:#B9B1A5}
-.pd-color{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:12px;border:1px solid #D9D4CC;background:#FFFFFF;cursor:pointer;font-weight:600;font-size:14px}
+.pd-color{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:12px;border:1px solid #D9D2C5;background:#FFFFFF;cursor:pointer;font-weight:600;font-size:14px}
 .pd-color input{width:40px;height:34px;padding:0;border:0;background:transparent;cursor:pointer;flex:none}
 .pd-color:focus-within{outline:2px solid #E8601C;outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.pd-pulse{animation:none!important}}
@@ -48,13 +48,13 @@ textarea.pd-tx{min-height:52px}
 .pd-pulse{animation:pdpulse 1.2s ease-out 1}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F6F4F1; color: #1B1916; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
-  <header style="background: #FFFFFF; border-bottom: 1px solid #E7E2DA; position: sticky; top: 0; z-index: 10">
+<div style="min-height: 100vh; background: #F4F1EA; color: #161513; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E6E1D8; position: sticky; top: 0; z-index: 10">
     <div style="max-width: {{headerMax}}; margin: 0 auto; padding: 12px 16px; box-sizing: border-box">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
         <span style="display: flex; align-items: center; gap: 6px">
           <sc-if value="{{plat}}" hint-placeholder-val="{{ false }}">
-            <a href="{{backHref}}" data-testid="pd-sair" style="display: inline-flex; align-items: center; gap: 4px; min-height: 40px; color: #3D3A35; font-weight: 600; font-size: 14px; text-decoration: none; margin-right: 6px">
+            <a href="{{backHref}}" data-testid="pd-sair" style="display: inline-flex; align-items: center; gap: 4px; min-height: 40px; color: #3D3935; font-weight: 600; font-size: 14px; text-decoration: none; margin-right: 6px">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
               {{backLabel}}
             </a>
@@ -64,7 +64,7 @@ textarea.pd-tx{min-height:52px}
         </span>
         <span style="display: flex; align-items: center; gap: 10px">
           <sc-if value="{{showSteps}}" hint-placeholder-val="{{ true }}">
-            <span data-testid="pd-etapa" style="font-size: 13px; color: #6B655C">Etapa {{stepNum}} de {{stepTotal}} · {{stepName}}</span>
+            <span data-testid="pd-etapa" style="font-size: 13px; color: #5C5750">Etapa {{stepNum}} de {{stepTotal}} · {{stepName}}</span>
           </sc-if>
           <sc-if value="{{pvFab}}" hint-placeholder-val="{{ false }}">
             <button type="button" class="pd-pvbtn" data-testid="pv-abrir" onClick="{{pv.open}}" aria-haspopup="dialog">
@@ -86,20 +86,20 @@ textarea.pd-tx{min-height:52px}
       </sc-if>
       <sc-if value="{{pvMini}}" hint-placeholder-val="{{ false }}">
         <div data-testid="pv-mini" style="margin-top: 10px; display: flex; gap: 12px; align-items: stretch">
-          <button type="button" data-testid="pv-mini-abrir" onClick="{{pv.open}}" aria-label="Ampliar a prévia do convite" class="{{pv.pulse}}" style="flex: none; position: relative; width: 94px; height: 196px; padding: 0; border-radius: 14px; border: 4px solid #1B1916; background: #1B1916; overflow: hidden; cursor: pointer">
+          <button type="button" data-testid="pv-mini-abrir" onClick="{{pv.open}}" aria-label="Ampliar a prévia do convite" class="{{pv.pulse}}" style="flex: none; position: relative; width: 94px; height: 196px; padding: 0; border-radius: 14px; border: 4px solid #161513; background: #161513; overflow: hidden; cursor: pointer">
             <span style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(0.221); transform-origin: top left; pointer-events: none; display: block">
               <dc-import name="Convite" invite="{{pv.invite}}" preview="{{ true }}" start-pages="{{ true }}" go-page="{{pv.page}}" go-key="{{pv.key}}" replay="{{pv.replay}}" hint-size="390px,844px"></dc-import>
             </span>
           </button>
           <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; justify-content: center">
             <strong style="font-size: 14px">Prévia ao vivo</strong>
-            <span style="font-size: 12px; line-height: 1.4; color: #6B655C">{{pv.miniNote}}</span>
+            <span style="font-size: 12px; line-height: 1.4; color: #5C5750">{{pv.miniNote}}</span>
             <div style="display: flex; flex-wrap: wrap; gap: 6px">
-              <button type="button" class="pd-chip" onClick="{{pv.open}}" data-testid="pv-mini-ampliar" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Ampliar</button>
+              <button type="button" class="pd-chip" onClick="{{pv.open}}" data-testid="pv-mini-ampliar" style="border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513">Ampliar</button>
               <sc-if value="{{pv.hasOpening}}" hint-placeholder-val="{{ true }}">
-                <button type="button" class="pd-chip" onClick="{{pv.miniOpening}}" data-testid="pv-mini-abertura" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Ver a abertura</button>
+                <button type="button" class="pd-chip" onClick="{{pv.miniOpening}}" data-testid="pv-mini-abertura" style="border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513">Ver a abertura</button>
               </sc-if>
-              <button type="button" class="pd-chip" onClick="{{pv.hideMini}}" data-testid="pv-mini-esconder" style="border: 1px solid transparent; background: transparent; color: #6B655C">Esconder</button>
+              <button type="button" class="pd-chip" onClick="{{pv.hideMini}}" data-testid="pv-mini-esconder" style="border: 1px solid transparent; background: transparent; color: #5C5750">Esconder</button>
             </div>
           </div>
         </div>
@@ -113,13 +113,13 @@ textarea.pd-tx{min-height:52px}
     <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
       <div>
         <h1 style="margin: 0; font-size: 35px; line-height: 1.2; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">Conte sobre o seu evento</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">{{intro}}</p>
+        <p style="margin: 8px 0 0; color: #5C5750">{{intro}}</p>
       </div>
       <fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
         <legend style="font-weight: 700; font-size: 15px; margin-bottom: 10px; padding: 0">Que tipo de evento?</legend>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px">
           <sc-for list="{{types}}" as="t" hint-placeholder-count="9">
-            <button type="button" class="pd-type" onClick="{{t.pick}}" aria-pressed="{{t.on}}" data-kind="{{t.key}}" style="min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 14px; border: {{t.border}}; background: {{t.bg}}; color: #1B1916; font-weight: 600; font-size: 14px; cursor: pointer; padding: 8px">
+            <button type="button" class="pd-type" onClick="{{t.pick}}" aria-pressed="{{t.on}}" data-kind="{{t.key}}" style="min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 14px; border: {{t.border}}; background: {{t.bg}}; color: #161513; font-weight: 600; font-size: 14px; cursor: pointer; padding: 8px">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8601C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
               {{t.label}}
             </button>
@@ -166,7 +166,7 @@ textarea.pd-tx{min-height:52px}
     <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
       <div>
         <h1 style="margin: 0; font-size: 35px; line-height: 1.2; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">Escolha o visual</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">{{visualIntro}}</p>
+        <p style="margin: 8px 0 0; color: #5C5750">{{visualIntro}}</p>
       </div>
       <section class="pd-card" aria-labelledby="pd-f1">
         <div>
@@ -174,7 +174,7 @@ textarea.pd-tx{min-height:52px}
           <p class="pd-sub">{{mainHelp}}</p>
         </div>
         <sc-if value="{{ph.main.has}}" hint-placeholder-val="{{ false }}">
-          <div data-testid="pd-foto-principal" style="position: relative; width: 180px; max-width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: #EFEBE5">
+          <div data-testid="pd-foto-principal" style="position: relative; width: 180px; max-width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: #EFEBE4">
             <img src="{{ph.main.url}}" alt="Foto principal enviada" style="width: 100%; height: 100%; object-fit: cover; display: block">
             <button type="button" class="pd-x" onClick="{{ph.main.remove}}" aria-label="Remover a foto principal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
           </div>
@@ -195,14 +195,14 @@ textarea.pd-tx{min-height:52px}
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px">
         <sc-for list="{{themes}}" as="t" hint-placeholder-count="6">
-          <button type="button" class="pd-theme" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" data-theme="{{t.id}}" aria-label="Visual {{t.name}}" style="position: relative; text-align: left; padding: 8px; border-radius: 16px; border: 2px solid {{t.ring}}; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 8px; color: #1B1916">
-            <span style="display: block; width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid #EFEBE5">
+          <button type="button" class="pd-theme" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" data-theme="{{t.id}}" aria-label="Visual {{t.name}}" style="position: relative; text-align: left; padding: 8px; border-radius: 16px; border: 2px solid {{t.ring}}; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 8px; color: #161513">
+            <span style="display: block; width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid #EFEBE4">
               <dc-import name="CapaPreview" layout="{{t.layout}}" bg="{{t.bg}}" fg="{{t.fg}}" accent="{{t.accent}}" ph="{{t.ph}}" btn-fg="{{t.btnFg}}" font="{{t.font}}" body-font="{{t.bodyFont}}" weight="{{t.weight}}" fstyle="{{t.fstyle}}" kicker="{{t.kicker}}" titulo="{{t.sample}}" data="{{t.date}}" btn-radius="{{t.radius}}" title-scale="{{t.ts}}" photo="{{t.photo}}" aspect="4 / 5" hint-size="100%,220px"></dc-import>
             </span>
             <span style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 4px 2px">
               <span style="display: flex; flex-direction: column; min-width: 0">
                 <strong style="font-size: 14px">{{t.name}}</strong>
-                <sc-if value="{{t.custom}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #6B655C">Tema criado</span></sc-if>
+                <sc-if value="{{t.custom}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5C5750">Tema criado</span></sc-if>
               </span>
               <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 999px; border: 2px solid {{t.ring}}; background: {{t.dot}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{t.mark}}</span>
             </span>
@@ -224,7 +224,7 @@ textarea.pd-tx{min-height:52px}
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px">
           <sc-for list="{{ph.gallery}}" as="g" hint-placeholder-count="3">
-            <div data-testid="pd-galeria-item" style="position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #EFEBE5">
+            <div data-testid="pd-galeria-item" style="position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #EFEBE4">
               <img src="{{g.url}}" alt="Foto {{g.n}} da galeria" style="width: 100%; height: 100%; object-fit: cover; display: block">
               <button type="button" class="pd-x" onClick="{{g.remove}}" aria-label="Remover a foto {{g.n}} da galeria"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
             </div>
@@ -244,7 +244,7 @@ textarea.pd-tx{min-height:52px}
           <p class="pd-sub">Aparece junto com o endereço, para os convidados reconhecerem o lugar.</p>
         </div>
         <sc-if value="{{ph.venue.has}}" hint-placeholder-val="{{ false }}">
-          <div data-testid="pd-foto-local" style="position: relative; width: 260px; max-width: 100%; aspect-ratio: 2.6; border-radius: 14px; overflow: hidden; background: #EFEBE5">
+          <div data-testid="pd-foto-local" style="position: relative; width: 260px; max-width: 100%; aspect-ratio: 2.6; border-radius: 14px; overflow: hidden; background: #EFEBE4">
             <img src="{{ph.venue.url}}" alt="Foto do local enviada" style="width: 100%; height: 100%; object-fit: cover; display: block">
             <button type="button" class="pd-x" onClick="{{ph.venue.remove}}" aria-label="Remover a foto do local"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
           </div>
@@ -269,7 +269,7 @@ textarea.pd-tx{min-height:52px}
     <sc-if value="{{s7order}}" hint-placeholder-val="{{ false }}">
       <div>
         <h1 style="margin: 0; font-size: 35px; line-height: 1.2; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">Para onde mandamos o convite?</h1>
-        <p style="margin: 8px 0 0; color: #6B655C">{{summary}}</p>
+        <p style="margin: 8px 0 0; color: #5C5750">{{summary}}</p>
       </div>
       <form id="pd-contato" onSubmit="{{submit}}" class="pd-card" style="margin: 0" aria-label="Seus dados">
         <div>
@@ -303,7 +303,7 @@ textarea.pd-tx{min-height:52px}
         <sc-if value="{{prefs.open}}" hint-placeholder-val="{{ false }}">
           <sc-for list="{{prefs.rows}}" as="r" hint-placeholder-count="3">
             <button type="button" class="pd-pref" data-pref="{{r.key}}" onClick="{{r.toggle}}" aria-expanded="{{r.attr}}" style="background: {{r.bg}}">
-              <span style="flex: 1; display: flex; flex-direction: column; text-align: left"><strong style="font-size: 14px">{{r.label}}</strong><span style="font-size: 13px; color: #6B655C">{{r.sub}}</span></span>
+              <span style="flex: 1; display: flex; flex-direction: column; text-align: left"><strong style="font-size: 14px">{{r.label}}</strong><span style="font-size: 13px; color: #5C5750">{{r.sub}}</span></span>
               <span style="flex: none; font-size: 13px; font-weight: 700; color: #B5470F">{{r.action}}</span>
             </button>
           </sc-for>
@@ -328,7 +328,7 @@ textarea.pd-tx{min-height:52px}
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px">
           <sc-for list="{{layoutOpts}}" as="l" hint-placeholder-count="6">
             <button type="button" class="pd-pick" onClick="{{l.pick}}" aria-pressed="{{l.on}}" data-layout="{{l.key}}" aria-label="Capa {{l.label}}" style="padding: 6px; border: 2px solid {{l.ring}}; display: flex; flex-direction: column; gap: 6px">
-              <span style="display: block; width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #EFEBE5">
+              <span style="display: block; width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #EFEBE4">
                 <dc-import name="CapaPreview" layout="{{l.key}}" bg="{{cv.bg}}" fg="{{cv.fg}}" accent="{{cv.accent}}" ph="{{cv.ph}}" btn-fg="{{cv.btnFg}}" font="{{cv.font}}" body-font="{{cv.bodyFont}}" weight="{{cv.weight}}" fstyle="{{cv.fstyle}}" kicker="{{cv.kicker}}" titulo="{{cv.title}}" data="{{cv.date}}" btn-radius="{{cv.radius}}" title-scale="{{cv.ts}}" photo="{{cv.photo}}" tst="{{cv.tst}}" aspect="4 / 5" hint-size="100%,150px"></dc-import>
               </span>
               <span style="font-size: 13px; font-weight: 700; padding: 0 2px 2px">{{l.label}}</span>
@@ -346,7 +346,7 @@ textarea.pd-tx{min-height:52px}
               <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
             </select>
             <input class="pd-in" id="pd-kicker-size" type="number" min="50" max="250" step="5" value="{{ost.kicker.size}}" onChange="{{ost.kicker.onSize}}" aria-label="{{ost.kicker.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
-            <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">%</span>
+            <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5C5750">%</span>
           </div>
           <span class="pd-help">Em branco, usamos “{{kickerPh}}”.</span>
         </div>
@@ -362,7 +362,7 @@ textarea.pd-tx{min-height:52px}
             <h2 id="pd-abre-t" class="pd-h2">Abertura</h2>
             <p class="pd-sub">A animação que o convidado vê ao tocar no convite.</p>
           </div>
-          <button type="button" class="pd-chip" data-testid="pd-ver-abertura" onClick="{{watchOpening}}" disabled="{{noOpening}}" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Ver a abertura</button>
+          <button type="button" class="pd-chip" data-testid="pd-ver-abertura" onClick="{{watchOpening}}" disabled="{{noOpening}}" style="border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513">Ver a abertura</button>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px">
           <sc-for list="{{animOpts}}" as="a" hint-placeholder-count="6">
@@ -381,7 +381,7 @@ textarea.pd-tx{min-height:52px}
               <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
             </select>
             <input class="pd-in" id="pd-headline-size" type="number" min="50" max="250" step="5" value="{{ost.headline.size}}" onChange="{{ost.headline.onSize}}" aria-label="{{ost.headline.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
-            <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">%</span>
+            <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5C5750">%</span>
           </div>
           <span class="pd-help">Aparece antes de o convite abrir.</span>
         </div>
@@ -390,7 +390,7 @@ textarea.pd-tx{min-height:52px}
             <span id="pd-selo-l" class="pd-lbl" style="margin: 0">Selo</span>
             <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
               <sc-for list="{{sp.styleOpts}}" as="so" hint-placeholder-count="3">
-                <button type="button" data-seal="{{so.key}}" aria-pressed="{{so.on}}" onClick="{{so.pick}}" title="{{so.desc}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 96px; padding: 10px 4px; border-radius: 14px; border: 2px solid {{so.border}}; background: {{so.bg}}; cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1.25; color: #1B1916; text-align: center">
+                <button type="button" data-seal="{{so.key}}" aria-pressed="{{so.on}}" onClick="{{so.pick}}" title="{{so.desc}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 96px; padding: 10px 4px; border-radius: 14px; border: 2px solid {{so.border}}; background: {{so.bg}}; cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1.25; color: #161513; text-align: center">
                   <span aria-hidden="true" style="width: 46px; height: 46px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{so.thumb}}">{{so.ini}}</span>
                   {{so.label}}
                 </button>
@@ -401,7 +401,7 @@ textarea.pd-tx{min-height:52px}
                 <span style="font-size: 14px; font-weight: 600">{{sp.colorLabel}}</span>
                 <span class="pd-sub" style="font-size: 13px">· {{sp.colorSub}}</span>
                 <sc-if value="{{sp.colorCustom}}" hint-placeholder-val="{{ false }}">
-                  <button type="button" onClick="{{sp.colorReset}}" class="pd-chip" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Cor do visual</button>
+                  <button type="button" onClick="{{sp.colorReset}}" class="pd-chip" style="border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513">Cor do visual</button>
                 </sc-if>
               </div>
               <div role="group" aria-label="Cores prontas do selo" style="display: grid; grid-template-columns: repeat(auto-fill, 32px); gap: 6px">
@@ -416,7 +416,7 @@ textarea.pd-tx{min-height:52px}
                 <span style="font-size: 14px; font-weight: 600">{{sp.inkLabel}}</span>
                 <span class="pd-sub" style="font-size: 13px">· {{sp.inkSub}}</span>
                 <sc-if value="{{sp.inkCustom}}" hint-placeholder-val="{{ false }}">
-                  <button type="button" onClick="{{sp.inkReset}}" class="pd-chip" style="border: 1px solid #D9D4CC; background: #FFFFFF; color: #1B1916">Automática</button>
+                  <button type="button" onClick="{{sp.inkReset}}" class="pd-chip" style="border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513">Automática</button>
                 </sc-if>
               </div>
               <div role="group" aria-label="Cores prontas do texto do selo" style="display: grid; grid-template-columns: repeat(auto-fill, 32px); gap: 6px">
@@ -439,7 +439,7 @@ textarea.pd-tx{min-height:52px}
                 <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
               </select>
               <input class="pd-in" id="pd-initials-size" type="number" min="50" max="250" step="5" value="{{ost.initials.size}}" onChange="{{ost.initials.onSize}}" aria-label="{{ost.initials.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
-              <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">%</span>
+              <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5C5750">%</span>
             </div>
             <span class="pd-help">Até 5 letras ou símbolos, como A&amp;L ou 15. Vazio: <strong>{{initialsPh}}</strong>, tirado dos nomes. Também dá para trocar com um duplo clique no selo, na prévia.</span>
           </div>
@@ -469,7 +469,7 @@ textarea.pd-tx{min-height:52px}
           </select>
         </div>
         <sc-if value="{{musicFileHas}}" hint-placeholder-val="{{ false }}">
-          <div data-testid="pd-musica-enviada" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #F6F4F1">
+          <div data-testid="pd-musica-enviada" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #F4F1EA">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8601C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
             <span style="flex: 1 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{musicFileName}}</span>
             <button type="button" class="pd-link" onClick="{{removeMusicFile}}">Remover</button>
@@ -533,7 +533,7 @@ textarea.pd-tx{min-height:52px}
             </label>
           </sc-for>
         </div>
-        <div style="border-top: 1px solid #EFEBE5; padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="border-top: 1px solid #EFEBE4; padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
           <div>
             <strong style="font-size: 15px">Já tem cores definidas?</strong>
             <p class="pd-sub">Envie uma foto de referência (a paleta da festa, a decoração, um convite de que gostou). Usamos as cores dela {{paletteScope}}.</p>
@@ -564,7 +564,7 @@ textarea.pd-tx{min-height:52px}
           <sc-for list="{{fontOpts}}" as="o" hint-placeholder-count="6">
             <button type="button" class="pd-pick" onClick="{{o.pick}}" aria-pressed="{{o.on}}" data-font="{{o.key}}" style="min-height: 64px; padding: 8px 12px; border: 2px solid {{o.ring}}; display: flex; flex-direction: column; justify-content: center; gap: 2px">
               <span style="font-family: {{o.family}}; font-weight: {{o.weight}}; font-style: {{o.fstyle}}; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere">{{o.sample}}</span>
-              <span style="font-size: 12px; color: #6B655C">{{o.desc}}</span>
+              <span style="font-size: 12px; color: #5C5750">{{o.desc}}</span>
             </button>
           </sc-for>
         </div>
@@ -608,7 +608,7 @@ textarea.pd-tx{min-height:52px}
           <p class="pd-sub">Os textos já vêm prontos com os seus dados. Mude o que quiser: a prévia mostra na hora.</p>
         </div>
         <sc-for list="{{textPages}}" as="pg" hint-placeholder-count="3">
-          <fieldset style="margin: 0; padding: 14px; border: 1px solid #EFEBE5; border-radius: 14px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <fieldset style="margin: 0; padding: 14px; border: 1px solid #EFEBE4; border-radius: 14px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
             <legend style="padding: 0 6px; font-weight: 800; font-size: 15px">{{pg.name}}</legend>
             <sc-for list="{{pg.blocks}}" as="b" hint-placeholder-count="2">
               <div>
@@ -625,7 +625,7 @@ textarea.pd-tx{min-height:52px}
                     <sc-for list="{{textFontOptions}}" as="tf" hint-placeholder-count="16"><option value="{{tf.key}}">{{tf.label}}</option></sc-for>
                   </select>
                   <input class="pd-in" id="{{b.id}}-size" type="number" min="{{b.st.min}}" max="{{b.st.max}}" step="1" value="{{b.st.size}}" onChange="{{b.st.onSize}}" aria-label="{{b.st.sizeAria}}" style="width: 76px; flex: none; min-height: 42px; padding: 8px; font-size: 14px">
-                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #6B655C">px</span>
+                  <span aria-hidden="true" style="flex: none; font-size: 13px; color: #5C5750">px</span>
                 </div>
                 <sc-if value="{{b.hasHelp}}" hint-placeholder-val="{{ false }}"><span class="pd-help">{{b.help}}</span></sc-if>
               </div>
@@ -646,8 +646,8 @@ textarea.pd-tx{min-height:52px}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
         </span>
         <h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">Pedido enviado!</h1>
-        <p style="margin: 0; color: #3D3A35; font-size: 16px">{{doneText}}</p>
-        <p style="margin: 0; color: #6B655C; font-size: 14px">Você não precisa fazer mais nada agora. Se quiser mudar alguma coisa, é só responder a nossa mensagem.</p>
+        <p style="margin: 0; color: #3D3935; font-size: 16px">{{doneText}}</p>
+        <p style="margin: 0; color: #5C5750; font-size: 14px">Você não precisa fazer mais nada agora. Se quiser mudar alguma coisa, é só responder a nossa mensagem.</p>
       </section>
     </sc-if>
 
@@ -666,7 +666,7 @@ textarea.pd-tx{min-height:52px}
         <span></span>
         <sc-if value="{{canCreate}}" hint-placeholder-val="{{ false }}">
           <span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px">
-            <span style="font-size: 13px; color: #6B655C; max-width: 32ch; text-align: right">Capa, abertura, música, cores e textos você ajusta no convite, vendo tudo.</span>
+            <span style="font-size: 13px; color: #5C5750; max-width: 32ch; text-align: right">Capa, abertura, música, cores e textos você ajusta no convite, vendo tudo.</span>
             <button type="button" class="pd-btn" onClick="{{create}}" disabled="{{busy}}" data-testid="pd-criar">{{createLabel}}</button>
           </span>
         </sc-if>
@@ -696,7 +696,7 @@ textarea.pd-tx{min-height:52px}
         <sc-if value="{{pv.single}}" hint-placeholder-val="{{ true }}">
           <span style="width: 100%; font-size: 13px; color: {{pvc.muted}}">{{pv.themeNote}}</span>
         </sc-if>
-        <div class="{{pv.pulse}}" style="width: {{pv.w}}; height: {{pv.h}}; border-radius: {{pv.r}}; overflow: hidden; flex: none; border: 6px solid #1B1916; box-shadow: 0 18px 44px rgba(27, 25, 22, 0.28); background: #1B1916">
+        <div class="{{pv.pulse}}" style="width: {{pv.w}}; height: {{pv.h}}; border-radius: {{pv.r}}; overflow: hidden; flex: none; border: 6px solid #161513; box-shadow: 0 18px 44px rgba(27, 25, 22, 0.28); background: #161513">
           <div style="width: 390px; height: 844px; transform: scale({{pv.s}}); transform-origin: top left">
             <dc-import name="Convite" invite="{{pv.invite}}" preview="{{ true }}" start-pages="{{ true }}" go-page="{{pv.page}}" go-key="{{pv.key}}" replay="{{pv.replay}}" on-edit-initials="{{pv.onEditInitials}}" hint-size="390px,844px"></dc-import>
           </div>
@@ -732,7 +732,7 @@ textarea.pd-tx{min-height:52px}
         <sc-if value="{{pv.single}}" hint-placeholder-val="{{ true }}">
           <span style="width: 100%; font-size: 13px; color: {{pvc.muted}}">{{pv.themeNote}}</span>
         </sc-if>
-        <div class="{{pv.pulse}}" style="width: {{pv.w}}; height: {{pv.h}}; border-radius: {{pv.r}}; overflow: hidden; flex: none; border: 6px solid #1B1916; box-shadow: 0 18px 44px rgba(27, 25, 22, 0.28); background: #1B1916">
+        <div class="{{pv.pulse}}" style="width: {{pv.w}}; height: {{pv.h}}; border-radius: {{pv.r}}; overflow: hidden; flex: none; border: 6px solid #161513; box-shadow: 0 18px 44px rgba(27, 25, 22, 0.28); background: #161513">
           <div style="width: 390px; height: 844px; transform: scale({{pv.s}}); transform-origin: top left">
             <dc-import name="Convite" invite="{{pv.invite}}" preview="{{ true }}" start-pages="{{ true }}" go-page="{{pv.page}}" go-key="{{pv.key}}" replay="{{pv.replay}}" on-edit-initials="{{pv.onEditInitials}}" hint-size="390px,844px"></dc-import>
           </div>
@@ -745,7 +745,7 @@ textarea.pd-tx{min-height:52px}
         <span style="font-size: 12px; color: {{pvc.muted}}; text-align: center; max-width: 34ch">Prévia com os seus dados: o que você muda aparece aqui na hora.</span>
       </div>
       </div>
-      <button type="button" class="pd-btn" onClick="{{pv.close}}" style="margin-top: 14px; background: #FFFFFF; color: #1B1916">Continuar preenchendo</button>
+      <button type="button" class="pd-btn" onClick="{{pv.close}}" style="margin-top: 14px; background: #FFFFFF; color: #161513">Continuar preenchendo</button>
     </div>
   </sc-if>
   <sc-if value="{{showSignup}}" hint-placeholder-val="{{ false }}">
@@ -1056,7 +1056,7 @@ class Component extends DCLogic {
         kicker: x.kicker === 'Save the Date' ? x.kicker : (K.kicker || x.kicker),
         sample: names || x.sample, date: dots ? (x.starter === 'savedate' ? dots.replace(/ · /g, ' . ') : dots) : x.date,
         radius: x.radius, ts: x.ts, photo,
-        pressed: on ? 'true' : 'false', ring: on ? '#E8601C' : '#E7E2DA', dot: on ? '#E8601C' : '#FFFFFF',
+        pressed: on ? 'true' : 'false', ring: on ? '#E8601C' : '#E6E1D8', dot: on ? '#E8601C' : '#FFFFFF',
         mark: on ? (max === 1 ? '✓' : String(st.picks.indexOf(x.id) + 1)) : '',
         pick: () => {
           let picks = this.state.picks.slice();
@@ -1240,7 +1240,7 @@ class Component extends DCLogic {
       miniOpening: () => { this.setState({ pvReplay: this.state.pvReplay + 1, pvOpening: true }); this.openPreview(); },
       versions: pth.sample ? [] : pth.ids.map((id, i) => {
         const sel = i === idx;
-        return { label: (i + 1) + '. ' + themeName(id), on: sel ? 'true' : 'false', border: sel ? '2px solid #E8601C' : '1px solid ' + (wide ? '#D9D4CC' : 'rgba(255,255,255,.35)'), bg: sel ? '#161513' : 'transparent', fg: sel ? '#FFFFFF' : (wide ? '#1B1916' : '#FFFFFF'), pick: () => this.setState({ pvIdx: i }) };
+        return { label: (i + 1) + '. ' + themeName(id), on: sel ? 'true' : 'false', border: sel ? '2px solid #E8601C' : '1px solid ' + (wide ? '#D9D2C5' : 'rgba(255,255,255,.35)'), bg: sel ? '#161513' : 'transparent', fg: sel ? '#FFFFFF' : (wide ? '#161513' : '#FFFFFF'), pick: () => this.setState({ pvIdx: i }) };
       }),
       hasOpening: !!pvTheme.anim && pvTheme.anim !== 'nenhuma',
       openingReplay: () => this.setState({ pvReplay: st.pvReplay + 1, pvOpening: true }),
@@ -1286,7 +1286,7 @@ class Component extends DCLogic {
         onSize: (e) => { const v = Number(e.target.value); if (!isFinite(v) || v <= 0) return; setO({ s: api.openingSize(v) }); }
       };
     });
-    const ring = (sel) => (sel ? '#E8601C' : '#E7E2DA');
+    const ring = (sel) => (sel ? '#E8601C' : '#E6E1D8');
     const layoutOpts = api.design.layouts.map((l) => ({ key: l.key, label: l.label, on: T.layout === l.key ? 'true' : 'false', ring: ring(T.layout === l.key), pick: () => { this.setStyle({ layout: l.key === baseTheme.layout ? null : l.key }); this.look('capa'); if (T.anim && T.anim !== 'nenhuma') replay(); } }));
     const animOpts = api.design.anims.map((a) => ({ key: a.key, label: a.label, desc: a.desc, icon: a.icon, on: T.anim === a.key ? 'true' : 'false', ring: ring(T.anim === a.key), pick: () => { this.setStyle({ anim: a.key === baseTheme.anim ? null : a.key }); if (a.key !== 'nenhuma') replay(); } }));
     const colorsNow = { bg: T.bg, fg: T.fg, accent: T.accent, btnFg: T.btnFg, paper: T.paper, ph: T.ph };
@@ -1341,7 +1341,7 @@ class Component extends DCLogic {
       pvAside: wide, pvFab: !wide && !st.pvOpen && (!!st.pvMiniOff || !st.typing) && (!!st.pvMiniOff || !pvMiniOk), pvSheet: !wide && st.pvOpen,
       pvMini: !wide && !st.pvOpen && !st.pvMiniOff && pvMiniOk,
       pv: pvBase,
-      pvc: wide ? { title: '#1B1916', muted: '#6B655C', line: '#D9D4CC' } : { title: '#FFFFFF', muted: 'rgba(255,255,255,.72)', line: 'rgba(255,255,255,.45)' },
+      pvc: wide ? { title: '#161513', muted: '#5C5750', line: '#D9D2C5' } : { title: '#FFFFFF', muted: 'rgba(255,255,255,.72)', line: 'rgba(255,255,255,.45)' },
       onFocusIn: (e) => {
         const t = e && e.target;
         const pg = this.pageOf(t && t.id);
@@ -1353,7 +1353,7 @@ class Component extends DCLogic {
       },
       onFocusOut: () => { if (this.state.typing) this.setState({ typing: false }); },
       showSteps: !st.done, stepNum: step, stepTotal: STEPS, stepName: names[step - 1] || '',
-      stepsBar: names.map((n, k) => ({ label: (k + 1) + ' · ' + n + (k + 1 < step ? ' ✓' : ''), current: k + 1 === step ? 'step' : 'false', bar: k + 1 <= step ? '#E8601C' : '#E7E2DA', fg: k + 1 === step ? '#8F380B' : (k + 1 < step ? '#8F380B' : '#6B655C'), weight: k + 1 === step ? '700' : '600' })),
+      stepsBar: names.map((n, k) => ({ label: (k + 1) + ' · ' + n + (k + 1 < step ? ' ✓' : ''), current: k + 1 === step ? 'step' : 'false', bar: k + 1 <= step ? '#E8601C' : '#E6E1D8', fg: k + 1 === step ? '#8F380B' : (k + 1 < step ? '#8F380B' : '#5C5750'), weight: k + 1 === step ? '700' : '600' })),
       s1: step === 1, s2: step === 2, photoStep: step === 2,
       // pedido: galeria e foto do local numa área opcional no passo 2; capa, cores e textos nas preferências do passo 3
       s3: step === 2 && !plat,
@@ -1379,7 +1379,7 @@ class Component extends DCLogic {
       f, on, cu,
       types: this.kinds().map((k) => {
         const sel = f.kind === k.key;
-        return Object.assign({}, k, { on: sel ? 'true' : 'false', border: sel ? '2px solid #E8601C' : '1px solid #E7E2DA', bg: sel ? '#FCEFE6' : '#FFFFFF', pick: () => this.field('kind', k.key) });
+        return Object.assign({}, k, { on: sel ? 'true' : 'false', border: sel ? '2px solid #E8601C' : '1px solid #E6E1D8', bg: sel ? '#FCEFE6' : '#FFFFFF', pick: () => this.field('kind', k.key) });
       }),
       namesLabel: K.names || 'Nome do evento', namesPh: K.ph || 'Ex.: Festa de fim de ano',
       visualIntro: plat

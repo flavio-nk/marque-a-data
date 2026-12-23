@@ -234,7 +234,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <sc-for list="{{pageList}}" as="p" hint-placeholder-count="4">
             <li onPointerDown="{{p.pointerDown}}" data-page="{{p.id}}" style="display: flex; align-items: stretch; gap: 4px; border-radius: 12px; box-shadow: {{p.dropShadow}}; opacity: {{p.dragOpacity}}; user-select: none">
               <button class="pg" onClick="{{p.pick}}" onKeyDown="{{p.keyDown}}" aria-current="{{p.current}}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" title="Arraste para mudar a ordem" style="flex: 1 1 auto; min-width: 0; width: 100%; min-height: 64px; display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 0; border-radius: 12px; border: {{p.ring}}; background: {{p.bg}}; color: #161513; cursor: {{p.cursor}}; text-align: left">
-                <span data-page-handle aria-hidden="true" style="align-self: stretch; display: flex; align-items: center; justify-content: center; width: 26px; flex: none; color: #7D766C; font-size: 15px; letter-spacing: -3px; touch-action: none; cursor: grab">⋮⋮</span>
+                <span data-page-handle aria-hidden="true" style="align-self: stretch; display: flex; align-items: center; justify-content: center; width: 26px; flex: none; color: #6F685F; font-size: 15px; letter-spacing: -3px; touch-action: none; cursor: grab">⋮⋮</span>
                 <span aria-hidden="true" style="width: 34px; height: 54px; flex: none; border-radius: 6px; background: {{T.bg}}; color: {{T.fg}}; border: 1px solid #E6E1D8; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 2px; box-sizing: border-box; font-family: {{T.font}}; font-size: 8px; line-height: 1.1; text-align: center">{{p.thumb}}</span>
                 <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0">
                   <span style="font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{p.n}}. {{p.name}}</span>
@@ -862,7 +862,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                     </div>
                   </div>
                   <sc-if value="{{sel.isUpload}}" hint-placeholder-val="{{ true }}">
-                    <label style="position: relative; width: 100%; box-sizing: border-box; padding: 22px 16px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAFAFC; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; text-align: center">
+                    <label style="position: relative; width: 100%; box-sizing: border-box; padding: 22px 16px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAF8F4; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; text-align: center">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
                       <strong>{{sel.dropTitle}}</strong>
                       <span style="font-size: 12px; color: #5C5750">{{sel.dropHint}}</span>
@@ -951,7 +951,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                         </sc-for>
                       </ol>
                     </sc-if>
-                    <label style="position: relative; width: 100%; box-sizing: border-box; padding: 18px 14px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAFAFC; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; text-align: center">
+                    <label style="position: relative; width: 100%; box-sizing: border-box; padding: 18px 14px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAF8F4; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; text-align: center">
                       <strong>{{sel.gAddLabel}}</strong>
                       <span style="font-size: 12px; color: #5C5750">Escolha várias de uma vez · os convidados tocam na foto para ampliar</span>
                       <input id="gal-files" type="file" accept="image/*" multiple onChange="{{onGalFiles}}" aria-label="Adicionar fotos à galeria" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
@@ -1059,7 +1059,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                       </div>
                     </sc-if>
                     <sc-if value="{{sel.noPlacePhoto}}" hint-placeholder-val="{{ true }}">
-                      <label style="position: relative; width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAFAFC; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; text-align: center">
+                      <label style="position: relative; width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAF8F4; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; text-align: center">
                         <strong>Escolher foto do local</strong>
                         <span style="font-size: 12px; color: #5C5750">Aparece no lugar do ícone de localização. Sem foto, o ícone continua.</span>
                         <input id="place-file" type="file" accept="image/*" onChange="{{onPlaceFile}}" aria-label="Escolher foto do local" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
@@ -1224,7 +1224,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
               </sc-if>
               <sc-if value="{{pageBg.none}}" hint-placeholder-val="{{ true }}">
                 <div style="display: flex; flex-direction: column; gap: 8px">
-                  <label style="position: relative; width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAFAFC; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; text-align: center">
+                  <label style="position: relative; width: 100%; box-sizing: border-box; padding: 16px; border-radius: 12px; border: 1.5px dashed #BDB5A8; background: #FAF8F4; color: #3D3935; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; text-align: center">
                     <strong>Escolher foto de fundo</strong>
                     <span style="font-size: 12px; color: #5C5750">A foto ocupa a tela inteira, atrás dos blocos desta página.</span>
                     <input id="bg-file" type="file" accept="image/*" onChange="{{onBgFile}}" aria-label="Escolher foto de fundo" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
@@ -1349,7 +1349,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 </div>
               </sc-if>
               <div data-testid="op-texts" style="border: 1px solid #E6E1D8; border-radius: 12px; overflow: hidden">
-                <button type="button" data-testid="op-texts-toggle" onClick="{{op.toggleTexts}}" aria-expanded="{{op.textsAttr}}" style="width: 100%; min-height: 48px; padding: 8px 12px; border: 0; background: #FAFAFC; color: #161513; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                <button type="button" data-testid="op-texts-toggle" onClick="{{op.toggleTexts}}" aria-expanded="{{op.textsAttr}}" style="width: 100%; min-height: 48px; padding: 8px 12px; border: 0; background: #FAF8F4; color: #161513; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px">
                   <span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 14px">Textos da abertura</strong><span style="font-size: 12px; color: #5C5750">{{op.textsSummary}}</span></span>
                   <span aria-hidden="true">{{op.textsArrow}}</span>
                 </button>
@@ -2112,7 +2112,7 @@ class Component extends DCLogic {
       clear: () => this.setState({ eventDate: null, evDay: '', evTime: '' }),
       sumTitle: has ? api.fmt.long(st.eventDate) : 'Data ainda não definida',
       sumNote: note,
-      sumBg: !has ? '#F4F1EA' : (past ? '#FDECEA' : '#FBEBE0'), sumFg: !has ? '#3D3935' : (past ? '#8E2A1F' : '#8F380B'),
+      sumBg: !has ? '#F4F1EA' : (past ? '#FDECEA' : '#FBEDE3'), sumFg: !has ? '#3D3935' : (past ? '#8E2A1F' : '#161513'),
       chipLabel: has ? api.fmt.card(st.eventDate) : 'Definir data do evento',
       chipAria: has ? 'Data do evento: ' + api.fmt.long(st.eventDate) + '. Alterar' : 'Definir data do evento',
       chipBg: has ? '#FFFFFF' : '#FBEBE0', chipFg: has ? '#161513' : '#8F380B',
@@ -3750,7 +3750,7 @@ class Component extends DCLogic {
         style: narrow
           ? 'position: fixed; left: 8px; right: 8px; bottom: ' + (st.kb ? (st.kb + 8) + 'px' : 'calc(74px + env(safe-area-inset-bottom, 0px))') + '; z-index: 70; overflow-x: auto; justify-content: flex-start'
           : 'position: relative; max-width: 100%; overflow-x: auto',
-        colorShow: col || T.fg, colorName: col ? ((named.find((n) => n[0] === col) || [0, col])[1]) : 'cor do tema', colorValue: col || (hex.test(T.fg || '') ? T.fg : '#161513'),
+        colorShow: col || T.fg, colorName: col ? ((named.find((n) => n[0] === col) || [0, col])[1]) : 'cor do tema', colorValue: col || (hex.test(T.fg || '') ? T.fg : '#17151F'),
         swatches,
         onColor: (e) => { const v = String(e.target.value || '').toUpperCase(); if (hex.test(v)) this.patchSel({ tcolor: v }); },
         resetColor: () => this.patchSel({ tcolor: null }),
@@ -3934,7 +3934,7 @@ class Component extends DCLogic {
       const isAdd = key === 'adicionar';
       return {
         tid: 'rail-' + (key || 'paginas'), label, icon, title: isAdd ? 'Adicionar seções e blocos' : label, on: on ? 'true' : 'false',
-        bg: isAdd ? (on ? '#D4520F' : '#E8601C') : (on ? '#FBEDE3' : 'transparent'), fg: isAdd ? '#161513' : (on ? '#8F380B' : '#3D3935'),
+        bg: isAdd ? (on ? '#F07A3A' : '#E8601C') : (on ? '#FBEDE3' : 'transparent'), fg: isAdd ? '#161513' : (on ? '#8F380B' : '#3D3935'),
         dot: dot ? 'position: absolute; top: 6px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: #161513' : 'display: none',
         sep: isAdd ? 'width: 40px; height: 1px; background: #E6E1D8; margin: 2px 0' : 'display: none',
         run: isAdd
