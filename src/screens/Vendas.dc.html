@@ -8,25 +8,25 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
-body{margin:0;background:#F4F3F8}
-.vd-card{background:#FFFFFF;border:1px solid #E3E1EA;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.vd-btn:focus-visible,.vd-in:focus{outline:2px solid #5B3FD6;outline-offset:1px}
-.vd-in{box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #D6D3E0;border-radius:10px;background:#FFFFFF;color:#17151F;font:inherit;font-size:15px}
+body{margin:0;background:#F4F1EA}
+.vd-card{background:#FFFFFF;border:1px solid #E6E1D8;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.vd-btn:focus-visible,.vd-in:focus{outline:2px solid #E8601C;outline-offset:1px}
+.vd-in{box-sizing:border-box;min-height:44px;padding:0 12px;border:1px solid #D9D2C5;border-radius:10px;background:#FFFFFF;color:#161513;font:inherit;font-size:15px}
 .vd-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
-.vd-tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5E5A6B;padding:8px 10px;border-bottom:1px solid #E3E1EA;white-space:nowrap}
-.vd-tbl td{padding:10px;border-bottom:1px solid #EEEDF3;vertical-align:top}
+.vd-tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5C5750;padding:8px 10px;border-bottom:1px solid #E6E1D8;white-space:nowrap}
+.vd-tbl td{padding:10px;border-bottom:1px solid #EFEBE4;vertical-align:top}
 .vd-tbl tr:last-child td{border-bottom:0}
 .vd-x:hover{background:rgba(127,120,150,.16)}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F4F3F8; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="min-height: 100vh; background: #F4F1EA; color: #161513; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
   <dc-import name="Topo" active="vendas" on-logout="{{logout}}" hint-size="100%,64px"></dc-import>
   <main style="max-width: 1100px; margin: 0 auto; padding: 24px 20px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
     <div>
-      <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Vendas</h1>
-      <p style="margin: 4px 0 0; color: #5E5A6B">Cadastro pelo site, preço e liberação dos convites dos clientes.</p>
+      <h1 style="margin: 0; font-size: 35px; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">Vendas</h1>
+      <p style="margin: 4px 0 0; color: #5C5750">Cadastro pelo site, preço e liberação dos convites dos clientes.</p>
     </div>
     <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
       <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FDECEA; color: #8C1D13">{{error}}</p>
@@ -36,27 +36,27 @@ body{margin:0;background:#F4F3F8}
       <h2 id="vd-cfg" style="margin: 0; font-size: 18px; font-weight: 800">Venda pelo site</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end">
         <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer">
-          <input type="checkbox" id="vd-open" data-testid="vd-open" checked="{{cfgOpen}}" onChange="{{onOpen}}" style="width: 22px; height: 22px; margin: 0; accent-color: #5B3FD6">
-          <span><b style="display: block; font-size: 15px">Cadastro e criação pelo site</b><span style="font-size: 13px; color: #5E5A6B">{{openHint}}</span></span>
+          <input type="checkbox" id="vd-open" data-testid="vd-open" checked="{{cfgOpen}}" onChange="{{onOpen}}" style="width: 22px; height: 22px; margin: 0; accent-color: #B5470F">
+          <span><b style="display: block; font-size: 15px">Cadastro e criação pelo site</b><span style="font-size: 13px; color: #5C5750">{{openHint}}</span></span>
         </label>
         <div>
           <label for="vd-price" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px">Preço por convite (R$)</label>
           <input class="vd-in" id="vd-price" data-testid="vd-price" inputmode="decimal" value="{{priceInput}}" onInput="{{onPrice}}" style="width: 160px" placeholder="Ex.: 49,90">
         </div>
-        <button class="vd-btn" data-testid="vd-salvar" onClick="{{saveCfg}}" disabled="{{cfgBusy}}" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{saveLabel}}</button>
+        <button class="vd-btn" data-testid="vd-salvar" onClick="{{saveCfg}}" disabled="{{cfgBusy}}" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #161513; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{saveLabel}}</button>
       </div>
       <sc-if value="{{hasCfgNote}}" hint-placeholder-val="{{ false }}">
         <p role="status" style="margin: 0; font-size: 14px; color: {{cfgNoteColor}}; font-weight: 600">{{cfgNote}}</p>
       </sc-if>
-      <ul style="margin: 0; padding: 14px 0 0; border-top: 1px solid #EEEDF3; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+      <ul style="margin: 0; padding: 14px 0 0; border-top: 1px solid #EFEBE4; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
         <li style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{payDot}}"></span><span><b>Pagamento online:</b> {{payText}}</span></li>
         <li style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{mailDot}}"></span><span><b>E-mails (código, recibo, senha):</b> {{mailText}}</span></li>
       </ul>
     </section>
 
     <section aria-labelledby="vd-pend" class="vd-card">
-      <h2 id="vd-pend" style="margin: 0; font-size: 18px; font-weight: 800">Convites de clientes sem liberação <span style="color: #5E5A6B; font-weight: 600">({{pendCount}})</span></h2>
-      <sc-if value="{{noPend}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5E5A6B">Nenhum convite esperando liberação.</p></sc-if>
+      <h2 id="vd-pend" style="margin: 0; font-size: 18px; font-weight: 800">Convites de clientes sem liberação <span style="color: #5C5750; font-weight: 600">({{pendCount}})</span></h2>
+      <sc-if value="{{noPend}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5C5750">Nenhum convite esperando liberação.</p></sc-if>
       <sc-if value="{{hasPend}}" hint-placeholder-val="{{ true }}">
         <div style="overflow-x: auto">
           <table class="vd-tbl">
@@ -65,10 +65,10 @@ body{margin:0;background:#F4F3F8}
               <sc-for list="{{pend}}" as="p" hint-placeholder-count="2">
                 <tr>
                   <td><b>{{p.title}}</b></td>
-                  <td>{{p.ownerName}}<span style="display: block; font-size: 13px; color: #5E5A6B">{{p.ownerEmail}}</span></td>
+                  <td>{{p.ownerName}}<span style="display: block; font-size: 13px; color: #5C5750">{{p.ownerEmail}}</span></td>
                   <td style="white-space: nowrap">{{p.event}}</td>
                   <td style="white-space: nowrap">{{p.updated}}</td>
-                  <td style="text-align: right"><button class="vd-btn" data-testid="vd-liberar" onClick="{{p.grant}}" style="min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap">Liberar sem cobrança</button></td>
+                  <td style="text-align: right"><button class="vd-btn" data-testid="vd-liberar" onClick="{{p.grant}}" style="min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap">Liberar sem cobrança</button></td>
                 </tr>
               </sc-for>
             </tbody>
@@ -78,8 +78,8 @@ body{margin:0;background:#F4F3F8}
     </section>
 
     <section aria-labelledby="vd-lic" class="vd-card">
-      <h2 id="vd-lic" style="margin: 0; font-size: 18px; font-weight: 800">Liberações <span style="color: #5E5A6B; font-weight: 600">({{licCount}})</span></h2>
-      <sc-if value="{{noLic}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5E5A6B">Nenhuma liberação ainda.</p></sc-if>
+      <h2 id="vd-lic" style="margin: 0; font-size: 18px; font-weight: 800">Liberações <span style="color: #5C5750; font-weight: 600">({{licCount}})</span></h2>
+      <sc-if value="{{noLic}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5C5750">Nenhuma liberação ainda.</p></sc-if>
       <sc-if value="{{hasLic}}" hint-placeholder-val="{{ true }}">
         <div style="overflow-x: auto">
           <table class="vd-tbl">
@@ -87,15 +87,15 @@ body{margin:0;background:#F4F3F8}
             <tbody>
               <sc-for list="{{lic}}" as="l" hint-placeholder-count="3">
                 <tr>
-                  <td><b>{{l.title}}</b><span style="display: block; font-size: 13px; color: #5E5A6B">{{l.event}}</span></td>
-                  <td>{{l.ownerName}}<span style="display: block; font-size: 13px; color: #5E5A6B">{{l.ownerEmail}}</span></td>
-                  <td>{{l.kind}}<span style="display: block; font-size: 13px; color: #5E5A6B">{{l.by}}</span></td>
+                  <td><b>{{l.title}}</b><span style="display: block; font-size: 13px; color: #5C5750">{{l.event}}</span></td>
+                  <td>{{l.ownerName}}<span style="display: block; font-size: 13px; color: #5C5750">{{l.ownerEmail}}</span></td>
+                  <td>{{l.kind}}<span style="display: block; font-size: 13px; color: #5C5750">{{l.by}}</span></td>
                   <td style="white-space: nowrap; font-variant-numeric: tabular-nums">{{l.amount}}</td>
                   <td style="white-space: nowrap">{{l.at}}</td>
-                  <td><span style="padding: 3px 10px; border-radius: 999px; background: {{l.badgeBg}}; color: {{l.badgeFg}}; font-size: 12px; font-weight: 800; white-space: nowrap">{{l.status}}</span><span style="display: block; font-size: 12px; color: #5E5A6B; margin-top: 4px">{{l.reason}}</span></td>
+                  <td><span style="padding: 3px 10px; border-radius: 999px; background: {{l.badgeBg}}; color: {{l.badgeFg}}; font-size: 12px; font-weight: 800; white-space: nowrap">{{l.status}}</span><span style="display: block; font-size: 12px; color: #5C5750; margin-top: 4px">{{l.reason}}</span></td>
                   <td style="text-align: right">
                     <sc-if value="{{l.active}}" hint-placeholder-val="{{ true }}"><button class="vd-btn" data-testid="vd-suspender" onClick="{{l.suspend}}" style="min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3C7C1; background: #FFFFFF; color: #B42318; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Suspender</button></sc-if>
-                    <sc-if value="{{l.suspended}}" hint-placeholder-val="{{ false }}"><button class="vd-btn" data-testid="vd-reativar" onClick="{{l.reactivate}}" style="min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Reativar</button></sc-if>
+                    <sc-if value="{{l.suspended}}" hint-placeholder-val="{{ false }}"><button class="vd-btn" data-testid="vd-reativar" onClick="{{l.reactivate}}" style="min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">Reativar</button></sc-if>
                   </td>
                 </tr>
               </sc-for>
@@ -106,8 +106,8 @@ body{margin:0;background:#F4F3F8}
     </section>
 
     <section aria-labelledby="vd-cob" class="vd-card">
-      <h2 id="vd-cob" style="margin: 0; font-size: 18px; font-weight: 800">Cobranças <span style="color: #5E5A6B; font-weight: 600">({{chCount}})</span></h2>
-      <sc-if value="{{noCh}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5E5A6B">Nenhuma cobrança ainda.</p></sc-if>
+      <h2 id="vd-cob" style="margin: 0; font-size: 18px; font-weight: 800">Cobranças <span style="color: #5C5750; font-weight: 600">({{chCount}})</span></h2>
+      <sc-if value="{{noCh}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5C5750">Nenhuma cobrança ainda.</p></sc-if>
       <sc-if value="{{hasCh}}" hint-placeholder-val="{{ true }}">
         <div style="overflow-x: auto">
           <table class="vd-tbl">
@@ -131,17 +131,17 @@ body{margin:0;background:#F4F3F8}
   </main>
 
   <sc-if value="{{hasModal}}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{modal.backdrop}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(23, 21, 31, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px">
+    <div onClick="{{modal.backdrop}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(22, 21, 19, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px">
       <form role="dialog" aria-modal="true" aria-labelledby="vd-m-title" data-testid="vd-modal" onSubmit="{{modal.submit}}" onKeyDown="{{modal.onKey}}" style="position: relative; background: #FFFFFF; border-radius: 16px; padding: 28px; width: 100%; max-width: 460px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; margin: 0">
-        <button type="button" class="vd-x" onClick="{{modal.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        <button type="button" class="vd-x" onClick="{{modal.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3935; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         <h2 id="vd-m-title" style="margin: 0; padding-right: 32px; font-size: 20px; font-weight: 800">{{modal.title}}</h2>
-        <p style="margin: 0; color: #5E5A6B">{{modal.text}}</p>
+        <p style="margin: 0; color: #5C5750">{{modal.text}}</p>
         <div>
           <label for="vd-m-note" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px">{{modal.label}}</label>
           <input class="vd-in" id="vd-m-note" value="{{modal.note}}" onInput="{{modal.onNote}}" style="width: 100%" maxlength="200">
         </div>
         <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
-          <button type="button" class="vd-btn" onClick="{{modal.close}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font: inherit; font-weight: 600; cursor: pointer">Cancelar</button>
+          <button type="button" class="vd-btn" onClick="{{modal.close}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513; font: inherit; font-weight: 600; cursor: pointer">Cancelar</button>
           <button type="submit" class="vd-btn" data-testid="vd-modal-ok" disabled="{{modal.busy}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: {{modal.okBg}}; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">{{modal.ok}}</button>
         </div>
       </form>
@@ -166,7 +166,7 @@ class Component extends DCLogic {
     const cfg = S.cfg || {}, data = S.data || { licencas: [], pendentes: [], cobrancas: [] };
     const day = (iso) => (iso ? api.fmt.card(iso) : '—');
     const KIND = { pagamento: 'Pagamento', cortesia: 'Sem cobrança', atendimento: 'Entregue pela equipe', legado: 'Anterior à cobrança' };
-    const CH = { pendente: ['Aguardando', '#FFF1D6', '#6B3A00'], aprovada: ['Paga', '#E6F4EC', '#1F7A4D'], expirada: ['Expirou', '#EEEDF3', '#3D3A4A'], estornada: ['Estornada', '#FDECEA', '#8C1D13'], cancelada: ['Cancelada', '#EEEDF3', '#3D3A4A'], recusada: ['Recusada', '#FDECEA', '#8C1D13'], divergente: ['Divergente', '#FDECEA', '#8C1D13'] };
+    const CH = { pendente: ['Aguardando', '#FFF1D6', '#6B3A00'], aprovada: ['Paga', '#E6F4EC', '#1F7A4D'], expirada: ['Expirou', '#EFEBE4', '#3D3935'], estornada: ['Estornada', '#FDECEA', '#8C1D13'], cancelada: ['Cancelada', '#EFEBE4', '#3D3935'], recusada: ['Recusada', '#FDECEA', '#8C1D13'], divergente: ['Divergente', '#FDECEA', '#8C1D13'] };
     const prov = cfg.provider || {};
     const openModal = (m) => this.setState({ modal: Object.assign({ note: '', busy: false }, m) });
     const lic = data.licencas.map((l) => {
@@ -183,10 +183,10 @@ class Component extends DCLogic {
     });
     const pend = data.pendentes.map((p) => ({
       title: p.title, ownerName: p.ownerName, ownerEmail: p.ownerEmail, event: p.eventDate ? api.fmt.day(p.eventDate) : 'Sem data', updated: day(p.updatedAt),
-      grant: () => openModal({ kind: 'grant', id: p.inviteId, title: 'Liberar sem cobrança?', text: '“' + p.title + '” de ' + p.ownerName + ' fica liberado como se tivesse sido pago (cortesia, parceria ou pagamento combinado fora do site).', label: 'Anotação (opcional)', ok: 'Liberar', okBg: '#5B3FD6' })
+      grant: () => openModal({ kind: 'grant', id: p.inviteId, title: 'Liberar sem cobrança?', text: '“' + p.title + '” de ' + p.ownerName + ' fica liberado como se tivesse sido pago (cortesia, parceria ou pagamento combinado fora do site).', label: 'Anotação (opcional)', ok: 'Liberar', okBg: '#161513' })
     }));
     const ch = data.cobrancas.map((c) => {
-      const b = CH[c.status] || [c.status, '#EEEDF3', '#3D3A4A'];
+      const b = CH[c.status] || [c.status, '#EFEBE4', '#3D3935'];
       return { title: c.title, ownerName: c.ownerName, method: c.method === 'pix' ? 'Pix' : 'Cartão', amount: c.amountLabel, at: day(c.createdAt), status: b[0] + (c.simulated ? ' (teste)' : ''), badgeBg: b[1], badgeFg: b[2] };
     });
     const M = S.modal;

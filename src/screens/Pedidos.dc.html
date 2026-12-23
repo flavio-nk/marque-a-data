@@ -8,40 +8,40 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
-body{margin:0;background:#F4F3F8}
+body{margin:0;background:#F4F1EA}
 button,input,select,textarea{font-family:inherit}
-a{color:#4A32C4}
-.fld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D6D3E0;border-radius:10px;background:#FFFFFF;color:#17151F;font-size:14px}
-.fld:focus{outline:2px solid #5B3FD6;outline-offset:1px;border-color:#5B3FD6}
-.lbl{display:block;font-size:13px;font-weight:600;color:#3D3A4A;margin-bottom:6px}
-.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #D6D3E0;background:#FFFFFF;color:#17151F;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;box-sizing:border-box}
-.btn:hover{background:#F5F4F8}
-.pri{border:0;background:#5B3FD6;color:#FFFFFF}
-.pri:hover{background:#4A32C4}
+a{color:#B5470F}
+.fld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D9D2C5;border-radius:10px;background:#FFFFFF;color:#161513;font-size:14px}
+.fld:focus{outline:2px solid #E8601C;outline-offset:1px;border-color:#B5470F}
+.lbl{display:block;font-size:13px;font-weight:600;color:#3D3935;margin-bottom:6px}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #D9D2C5;background:#FFFFFF;color:#161513;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:#F4F1EA}
+.pri{border:0;background:#161513;color:#FFFFFF}
+.pri:hover{background:#2E2B27}
 .pri[disabled]{opacity:.6;cursor:default}
 .xbtn:hover{background:rgba(127,120,150,.16)}
-.xbtn:focus-visible{outline:2px solid #5B3FD6;outline-offset:2px}
+.xbtn:focus-visible{outline:2px solid #E8601C;outline-offset:2px}
 .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px;margin:0;font-size:14px}
-.kv dt{color:#5E5A6B;font-weight:600}
+.kv dt{color:#5C5750;font-weight:600}
 .kv dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 @media (max-width:640px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F4F3F8; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="min-height: 100vh; background: #F4F1EA; color: #161513; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
   <dc-import name="Topo" active="pedidos" on-logout="{{logout}}" hint-size="100%,64px"></dc-import>
 
   <main style="max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; display: flex; flex-direction: column; gap: 20px">
     <div>
-      <h1 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800">Pedidos</h1>
-      <p style="margin: 6px 0 0; color: #5E5A6B; max-width: 720px">O cliente preenche o formulário e cada visual que ele escolhe vira uma versão do convite, já montada com os dados e as fotos dele. Escolha uma versão, ajuste no editor e envie o acesso.</p>
+      <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">Pedidos</h1>
+      <p style="margin: 6px 0 0; color: #5C5750; max-width: 720px">O cliente preenche o formulário e cada visual que ele escolhe vira uma versão do convite, já montada com os dados e as fotos dele. Escolha uma versão, ajuste no editor e envie o acesso.</p>
     </div>
 
-    <section aria-labelledby="form-link-t" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E1EA">
+    <section aria-labelledby="form-link-t" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E6E1D8">
       <div style="flex: 1 1 280px; min-width: 0">
         <h2 id="form-link-t" style="margin: 0; font-size: 15px">Link do formulário de pedido</h2>
-        <p style="margin: 2px 0 0; font-size: 14px; color: #5E5A6B; overflow-wrap: anywhere" data-testid="link-formulario">{{formLink}}</p>
+        <p style="margin: 2px 0 0; font-size: 14px; color: #5C5750; overflow-wrap: anywhere" data-testid="link-formulario">{{formLink}}</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
         <button type="button" class="btn" onClick="{{copyForm}}">{{copyFormLabel}}</button>
@@ -56,32 +56,32 @@ a{color:#4A32C4}
     </div>
 
     <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 0; color: #5E5A6B">Carregando pedidos…</p>
+      <p style="margin: 0; color: #5C5750">Carregando pedidos…</p>
     </sc-if>
     <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
       <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDECEA; color: #8C1D13">{{error}}</p>
     </sc-if>
     <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
-      <p data-testid="pedidos-vazio" style="margin: 0; padding: 32px 20px; text-align: center; border: 1.5px dashed #CFCBDB; border-radius: 16px; color: #5E5A6B; background: #FFFFFF">{{emptyText}}</p>
+      <p data-testid="pedidos-vazio" style="margin: 0; padding: 32px 20px; text-align: center; border: 1.5px dashed #D2CBBE; border-radius: 16px; color: #5C5750; background: #FFFFFF">{{emptyText}}</p>
     </sc-if>
 
     <sc-for list="{{orders}}" as="o" hint-placeholder-count="2">
-      <article data-pedido="{{o.id}}" style="background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 16px; overflow: hidden">
-        <div style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EEEDF3">
+      <article data-pedido="{{o.id}}" style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; overflow: hidden">
+        <div style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EFEBE4">
           <div style="min-width: 0; flex: 1 1 300px">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
               <h2 style="margin: 0; font-size: 18px; overflow-wrap: anywhere">{{o.names}}</h2>
               <span style="padding: 2px 10px; border-radius: 999px; background: {{o.stBg}}; color: {{o.stFg}}; font-size: 12px; font-weight: 700">{{o.stLabel}}</span>
             </div>
-            <p style="margin: 4px 0 0; font-size: 14px; color: #3D3A4A">{{o.kindLabel}} · {{o.when}}{{o.placeText}}</p>
-            <p style="margin: 2px 0 0; font-size: 13px; color: #5E5A6B">Pedido de <strong>{{o.contactName}}</strong> em {{o.created}}</p>
+            <p style="margin: 4px 0 0; font-size: 14px; color: #3D3935">{{o.kindLabel}} · {{o.when}}{{o.placeText}}</p>
+            <p style="margin: 2px 0 0; font-size: 13px; color: #5C5750">Pedido de <strong>{{o.contactName}}</strong> em {{o.created}}</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
             <a class="btn" href="{{o.waHref}}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com {{o.contactName}} pelo WhatsApp">WhatsApp {{o.phone}}</a>
             <sc-if value="{{o.hasEmail}}" hint-placeholder-val="{{ false }}">
               <a class="btn" href="{{o.mailHref}}">E-mail</a>
             </sc-if>
-            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3D3A4A">Situação
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3D3935">Situação
               <select class="fld" value="{{o.status}}" onChange="{{o.onStatus}}" aria-label="Situação do pedido de {{o.contactName}}" style="width: auto; min-height: 40px">
                 <option value="novo">Novo</option>
                 <option value="producao">Em produção</option>
@@ -100,7 +100,7 @@ a{color:#4A32C4}
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px">
             <sc-for list="{{o.versions}}" as="v" hint-placeholder-count="2">
               <div data-versao="{{v.id}}" style="border: 2px solid {{v.ring}}; border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 8px">
-                <span style="display: block; border-radius: 10px; overflow: hidden; border: 1px solid #ECEAF2">
+                <span style="display: block; border-radius: 10px; overflow: hidden; border: 1px solid #EEEAE2">
                   <dc-import name="CapaPreview" layout="{{v.layout}}" bg="{{v.bg}}" fg="{{v.fg}}" accent="{{v.accent}}" ph="{{v.ph}}" btn-fg="{{v.btnFg}}" font="{{v.font}}" body-font="{{v.bodyFont}}" weight="{{v.weight}}" fstyle="{{v.fstyle}}" kicker="{{v.kicker}}" titulo="{{v.title}}" data="{{v.date}}" btn-radius="{{v.radius}}" title-scale="{{v.ts}}" aspect="4 / 5" hint-size="100%,240px"></dc-import>
                 </span>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2px">
@@ -123,27 +123,27 @@ a{color:#4A32C4}
             </sc-for>
           </div>
           <sc-if value="{{o.noVersions}}" hint-placeholder-val="{{ false }}">
-            <p style="margin: 0; font-size: 14px; color: #5E5A6B">As versões deste pedido foram excluídas.</p>
+            <p style="margin: 0; font-size: 14px; color: #5C5750">As versões deste pedido foram excluídas.</p>
           </sc-if>
 
           <sc-if value="{{o.open}}" hint-placeholder-val="{{ false }}">
-            <div data-testid="pedido-detalhes" style="display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: 12px; background: #FAF9FC; border: 1px solid #EEEDF3">
+            <div data-testid="pedido-detalhes" style="display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: 12px; background: #FAF8F4; border: 1px solid #EFEBE4">
               <dl class="kv">
                 <sc-for list="{{o.rows}}" as="r" hint-placeholder-count="4">
                   <dt>{{r.k}}</dt><dd>{{r.v}}</dd>
                 </sc-for>
               </dl>
               <sc-if value="{{o.hasPalette}}" hint-placeholder-val="{{ false }}">
-                <div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="color: #5E5A6B; font-weight: 600">Cores da referência</span>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="color: #5C5750; font-weight: 600">Cores da referência</span>
                   <sc-for list="{{o.palette}}" as="c" hint-placeholder-count="4"><span title="{{c}}" style="width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(0,0,0,.12); background: {{c}}"></span></sc-for>
                 </div>
               </sc-if>
               <sc-if value="{{o.hasPhotos}}" hint-placeholder-val="{{ false }}">
                 <div>
-                  <span style="display: block; font-size: 14px; color: #5E5A6B; font-weight: 600; margin-bottom: 6px">Fotos enviadas</span>
+                  <span style="display: block; font-size: 14px; color: #5C5750; font-weight: 600; margin-bottom: 6px">Fotos enviadas</span>
                   <div style="display: flex; flex-wrap: wrap; gap: 8px">
                     <sc-for list="{{o.photos}}" as="p" hint-placeholder-count="3">
-                      <a href="{{p.url}}" target="_blank" rel="noopener" title="{{p.label}}" style="display: block; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; background: #ECEAF3"><img src="{{p.url}}" alt="{{p.label}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+                      <a href="{{p.url}}" target="_blank" rel="noopener" title="{{p.label}}" style="display: block; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; background: #EEEAE2"><img src="{{p.url}}" alt="{{p.label}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
                     </sc-for>
                   </div>
                 </div>
@@ -162,12 +162,12 @@ a{color:#4A32C4}
   <sc-if value="{{sd.open}}" hint-placeholder-val="{{ false }}">
     <div onClick="{{sd.backdrop}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(15, 14, 20, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
       <div role="dialog" aria-modal="true" aria-labelledby="sd-title" data-testid="modal-enviar" style="position: relative; width: min(500px, 100%); max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-        <button type="button" class="xbtn" onClick="{{sd.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        <button type="button" class="xbtn" onClick="{{sd.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3935; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         <sc-if value="{{sd.form}}" hint-placeholder-val="{{ true }}">
           <form onSubmit="{{sd.submit}}" style="display: flex; flex-direction: column; gap: 14px; margin: 0">
             <div style="padding-right: 40px">
               <h2 id="sd-title" style="margin: 0; font-size: 19px">Enviar a versão “{{sd.themeName}}”</h2>
-              <p style="margin: 6px 0 0; font-size: 14px; color: #5E5A6B">O convite passa para a conta do cliente, que recebe um link para criar a senha. Você continua podendo editar tudo.</p>
+              <p style="margin: 6px 0 0; font-size: 14px; color: #5C5750">O convite passa para a conta do cliente, que recebe um link para criar a senha. Você continua podendo editar tudo.</p>
             </div>
             <sc-if value="{{sd.hasClients}}" hint-placeholder-val="{{ false }}">
               <div>
@@ -188,14 +188,14 @@ a{color:#4A32C4}
                 <input class="fld" id="sd-whats" type="tel" value="{{sd.phone}}" onInput="{{sd.onPhone}}">
               </div>
               <div>
-                <label class="lbl" for="sd-email">E-mail <span style="font-weight: 500; color: #5E5A6B">(opcional)</span></label>
+                <label class="lbl" for="sd-email">E-mail <span style="font-weight: 500; color: #5C5750">(opcional)</span></label>
                 <input class="fld" id="sd-email" type="email" value="{{sd.email}}" onInput="{{sd.onEmail}}">
               </div>
             </sc-if>
             <sc-if value="{{sd.hasOthers}}" hint-placeholder-val="{{ false }}">
-              <label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 10px; background: #F5F4F8; cursor: pointer">
-                <input id="sd-apagar" type="checkbox" checked="{{sd.drop}}" onChange="{{sd.onDrop}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #5B3FD6; flex: none">
-                <span style="font-size: 14px"><strong>{{sd.dropLabel}}</strong><br><span style="color: #5E5A6B">São rascunhos montados automaticamente. Versões já publicadas não são apagadas.</span></span>
+              <label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 10px; background: #F4F1EA; cursor: pointer">
+                <input id="sd-apagar" type="checkbox" checked="{{sd.drop}}" onChange="{{sd.onDrop}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #B5470F; flex: none">
+                <span style="font-size: 14px"><strong>{{sd.dropLabel}}</strong><br><span style="color: #5C5750">São rascunhos montados automaticamente. Versões já publicadas não são apagadas.</span></span>
               </label>
             </sc-if>
             <sc-if value="{{sd.hasError}}" hint-placeholder-val="{{ false }}">
@@ -211,7 +211,7 @@ a{color:#4A32C4}
           <div data-testid="enviar-pronto" style="display: flex; flex-direction: column; gap: 14px">
             <div style="padding-right: 40px">
               <h2 id="sd-title" style="margin: 0; font-size: 19px">Pronto! Agora é só enviar</h2>
-              <p style="margin: 6px 0 0; font-size: 14px; color: #5E5A6B">O convite está na conta de <strong>{{sd.clientName}}</strong> (usuário <strong>{{sd.username}}</strong>). O link vale por 7 dias e pode ser usado uma vez.</p>
+              <p style="margin: 6px 0 0; font-size: 14px; color: #5C5750">O convite está na conta de <strong>{{sd.clientName}}</strong> (usuário <strong>{{sd.username}}</strong>). O link vale por 7 dias e pode ser usado uma vez.</p>
             </div>
             <div>
               <label class="lbl" for="sd-link">Link de acesso</label>
@@ -233,7 +233,7 @@ a{color:#4A32C4}
   </sc-if>
 
   <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: #17151F; color: #FFFFFF; font-size: 14px">{{toast}}</div>
+    <div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: #161513; color: #FFFFFF; font-size: 14px">{{toast}}</div>
   </sc-if>
 </div>
 </x-dc>
@@ -328,7 +328,7 @@ class Component extends DCLogic {
     const st = this.state;
     const all = st.orders || [];
     const K = api.montagem.KINDS;
-    const ST = { novo: ['Novo', '#FDECEA', '#8C1D13'], producao: ['Em produção', '#FFF1D6', '#8A4B00'], entregue: ['Entregue', '#DDF3E4', '#135C2E'], arquivado: ['Arquivado', '#ECEBF0', '#4A4757'] };
+    const ST = { novo: ['Novo', '#FDECEA', '#8C1D13'], producao: ['Em produção', '#FFF1D6', '#8A4B00'], entregue: ['Entregue', '#DDF3E4', '#135C2E'], arquivado: ['Arquivado', '#EEEAE2', '#4A4640'] };
     const tabsDef = [['ativos', 'Em aberto', (o) => o.status === 'novo' || o.status === 'producao'], ['entregue', 'Entregues', (o) => o.status === 'entregue'], ['arquivado', 'Arquivados', (o) => o.status === 'arquivado'], ['todos', 'Todos', () => true]];
     const tab = tabsDef.find((t) => t[0] === st.tab) || tabsDef[0];
     const rad = { pilula: '999px', arredondado: '10px', reto: '0px' };
@@ -355,7 +355,7 @@ class Component extends DCLogic {
         const t = v.theme || {};
         const F = api.FONTS[t.fontKey] || api.FONTS.cormorant;
         return {
-          id: v.id, themeName: v.themeName || 'Versão', chosen: v.chosen, ring: v.chosen ? '#1E8A4C' : '#E3E1EA',
+          id: v.id, themeName: v.themeName || 'Versão', chosen: v.chosen, ring: v.chosen ? '#1E8A4C' : '#E6E1D8',
           withClient: v.ownerId !== 'admin',
           canSend: v.ownerId === 'admin',
           layout: t.layout, bg: t.bg, fg: t.fg, accent: t.accent, ph: t.ph, btnFg: t.btnFg, font: F[0], weight: F[1], fstyle: t.italic ? 'italic' : 'normal',
@@ -390,7 +390,7 @@ class Component extends DCLogic {
       copyForm: () => { try { navigator.clipboard.writeText(formLink).then(() => this.setState({ copied: true })); } catch (e) {} },
       tabs: tabsDef.map((t) => {
         const on = t[0] === tab[0];
-        return { label: t[1] + ' · ' + all.filter(t[2]).length, pressed: on ? 'true' : 'false', bg: on ? '#17151F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#17151F', border: on ? '#17151F' : '#D6D3E0', pick: () => this.setState({ tab: t[0] }) };
+        return { label: t[1] + ' · ' + all.filter(t[2]).length, pressed: on ? 'true' : 'false', bg: on ? '#161513' : '#FFFFFF', fg: on ? '#FFFFFF' : '#161513', border: on ? '#161513' : '#D9D2C5', pick: () => this.setState({ tab: t[0] }) };
       }),
       orders, loading,
       hasError: !!st.error, error: st.error,

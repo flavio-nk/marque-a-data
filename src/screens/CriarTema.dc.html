@@ -8,45 +8,45 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Bodoni+Moda:wght@500;600&amp;family=Bricolage+Grotesque:wght@600;800&amp;family=Caveat:wght@700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Serif+Display&amp;family=Great+Vibes&amp;family=Italiana&amp;family=Josefin+Sans:wght@600;700&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Syne:wght@700;800&amp;family=Cinzel:wght@500;600;700&amp;family=Fraunces:ital,wght@0,400;0,600;1,400&amp;family=Pinyon+Script&amp;family=Unbounded:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Bodoni+Moda:wght@500;600&amp;family=Bricolage+Grotesque:wght@600;800&amp;family=Caveat:wght@700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Serif+Display&amp;family=Great+Vibes&amp;family=Italiana&amp;family=Josefin+Sans:wght@600;700&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Syne:wght@700;800&amp;family=Cinzel:wght@500;600;700&amp;family=Fraunces:ital,wght@0,400;0,600;1,400&amp;family=Pinyon+Script&amp;family=Unbounded:wght@600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
-body{margin:0;background:#F5F4F8}
-a{color:#4A32C4}a:hover{color:#2F1F8F}
+body{margin:0;background:#F4F1EA}
+a{color:#B5470F}a:hover{color:#8F380B}
 button,input,select{font-family:inherit}
-.fld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D6D3E0;border-radius:10px;background:#FFFFFF;color:#17151F;font-size:14px}
-.fld:focus{outline:2px solid #5B3FD6;outline-offset:1px;border-color:#5B3FD6}
-.lbl{display:block;font-size:13px;font-weight:600;color:#3D3A4A;margin-bottom:6px}
-.card{background:#FFFFFF;border:1px solid #E3E1EA;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.fld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D9D2C5;border-radius:10px;background:#FFFFFF;color:#161513;font-size:14px}
+.fld:focus{outline:2px solid #E8601C;outline-offset:1px;border-color:#B5470F}
+.lbl{display:block;font-size:13px;font-weight:600;color:#3D3935;margin-bottom:6px}
+.card{background:#FFFFFF;border:1px solid #E6E1D8;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
 .h2{margin:0;font-size:17px;font-weight:700}
-.sub{margin:-10px 0 0;font-size:14px;color:#5E5A6B}
-.tile:hover{border-color:#B9B4CC}
+.sub{margin:-10px 0 0;font-size:14px;color:#5C5750}
+.tile:hover{border-color:#BDB5A8}
 </style>
 </helmet>
 <div>
 <sc-if value="{{isFormStep}}" hint-placeholder-val="{{ true }}">
-<div style="min-height: 100vh; background: #F5F4F8; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="min-height: 100vh; background: #F4F1EA; color: #161513; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
 
-  <header style="background: #FFFFFF; border-bottom: 1px solid #E3E1EA; position: sticky; top: 0; z-index: 5">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E6E1D8; position: sticky; top: 0; z-index: 5">
     <div style="max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
-      <a href="Temas.dc.html" aria-label="Voltar para temas" style="width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #17151F">
+      <a href="Temas.dc.html" aria-label="Voltar para temas" style="width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #161513">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <div style="flex: 1 1 240px; display: flex; flex-direction: column; line-height: 1.3">
-        <span style="font-size: 13px; color: #5E5A6B; font-weight: 600">{{modeLabel}}</span>
+        <span style="font-size: 13px; color: #5C5750; font-weight: 600">{{modeLabel}}</span>
         <span style="font-size: 18px; font-weight: 700">{{name}}</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <a href="Temas.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6D3E0; color: #17151F; font-weight: 600; text-decoration: none">Cancelar</a>
+        <a href="Temas.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D9D2C5; color: #161513; font-weight: 600; text-decoration: none">Cancelar</a>
         <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
           <button onClick="{{askDelete}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #F1C4BE; background: #FFFFFF; color: #B42318; font-weight: 600; font-size: 15px; cursor: pointer">Excluir tema</button>
         </sc-if>
-        <button onClick="{{save}}" disabled="{{busy}}" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer">{{saveLabel}}</button>
+        <button onClick="{{save}}" disabled="{{busy}}" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #161513; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer">{{saveLabel}}</button>
       </div>
     </div>
     <div style="max-width: 1320px; margin: 0 auto; padding: 0 24px 10px">
       <ol aria-label="Etapas do tema" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none">
         <sc-for list="{{steps}}" as="sp" hint-placeholder-count="3">
-          <li><button onClick="{{sp.go}}" aria-current="{{sp.current}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid {{sp.ring}}; background: {{sp.bg}}; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">
+          <li><button onClick="{{sp.go}}" aria-current="{{sp.current}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid {{sp.ring}}; background: {{sp.bg}}; color: #161513; font-weight: 600; font-size: 14px; cursor: pointer">
             <span style="width: 26px; height: 26px; border-radius: 50%; background: {{sp.numBg}}; color: {{sp.numFg}}; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{sp.n}}</span>{{sp.label}}
           </button></li>
         </sc-for>
@@ -107,39 +107,39 @@ button,input,select{font-family:inherit}
       <section class="card" aria-labelledby="s-cores">
         <h2 class="h2" id="s-cores">Cores</h2>
         <p class="sub">Comece por uma foto ou por uma das 24 paletas prontas. Depois, ajuste cada cor como quiser.</p>
-        <label data-testid="photo-palette" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px; border-radius: 14px; border: 1.5px dashed #B9B4CC; background: #FAFAFC; cursor: pointer">
-          <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 12px; background: #EFECFB; color: #5B3FD6; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg></span>
-          <span style="flex: 1 1 220px; display: flex; flex-direction: column; line-height: 1.35"><strong style="font-size: 15px">{{photoTitle}}</strong><span style="font-size: 13px; color: #5E5A6B">Envie a foto do casal, do local ou da decoração: sugerimos uma paleta que combina.</span></span>
+        <label data-testid="photo-palette" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px; border-radius: 14px; border: 1.5px dashed #BDB5A8; background: #FAFAFC; cursor: pointer">
+          <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 12px; background: #FBEDE3; color: #B5470F; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"></path></svg></span>
+          <span style="flex: 1 1 220px; display: flex; flex-direction: column; line-height: 1.35"><strong style="font-size: 15px">{{photoTitle}}</strong><span style="font-size: 13px; color: #5C5750">Envie a foto do casal, do local ou da decoração: sugerimos uma paleta que combina.</span></span>
           <input id="ct-photo" type="file" accept="image/*" onChange="{{onPhoto}}" aria-label="Enviar foto para tirar as cores" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
         </label>
         <div style="display: flex; flex-direction: column; gap: 16px">
           <sc-for list="{{paletteGroups}}" as="g" hint-placeholder-count="6">
             <div role="group" aria-label="Paletas {{g.name}}" style="display: flex; flex-direction: column; gap: 8px">
-              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A6B">{{g.name}}</span>
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5750">{{g.name}}</span>
               <div style="display: flex; flex-wrap: wrap; gap: 10px">
                 <sc-for list="{{g.items}}" as="pl" hint-placeholder-count="4">
                   <button class="tile" onClick="{{pl.apply}}" aria-pressed="{{pl.pressed}}" aria-label="Paleta {{pl.label}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 7px; border-radius: 12px; border: 2px solid {{pl.ring}}; background: #FFFFFF; cursor: pointer">
-                    <span style="display: flex; width: 112px; height: 32px; border-radius: 8px; overflow: hidden; border: 1px solid #ECEAF2" aria-hidden="true">
+                    <span style="display: flex; width: 112px; height: 32px; border-radius: 8px; overflow: hidden; border: 1px solid #EEEAE2" aria-hidden="true">
                       <span style="flex: 3; background: {{pl.bg}}"></span><span style="flex: 1; background: {{pl.fg}}"></span><span style="flex: 1; background: {{pl.accent}}"></span><span style="flex: 1; background: {{pl.paper}}"></span>
                     </span>
-                    <span style="font-size: 12px; font-weight: 600; color: #3D3A4A">{{pl.label}}</span>
+                    <span style="font-size: 12px; font-weight: 600; color: #3D3935">{{pl.label}}</span>
                   </button>
                 </sc-for>
               </div>
             </div>
           </sc-for>
-          <button onClick="{{randomPalette}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px dashed #B9B4CC; background: #FFFFFF; color: #3B26A8; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+          <button onClick="{{randomPalette}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px dashed #BDB5A8; background: #FFFFFF; color: #8F380B; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
             Sortear uma paleta
           </button>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
           <sc-for list="{{colors}}" as="c" hint-placeholder-count="6">
-            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #E3E1EA; border-radius: 12px">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #E6E1D8; border-radius: 12px">
               <input type="color" id="{{c.id}}" value="{{c.value}}" onChange="{{c.change}}" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer">
               <label for="{{c.id}}" style="display: flex; flex-direction: column; line-height: 1.3; cursor: pointer">
                 <span style="font-size: 14px; font-weight: 600">{{c.label}}</span>
-                <span style="font-size: 12px; color: #5E5A6B; font-family: ui-monospace, monospace">{{c.value}}</span>
+                <span style="font-size: 12px; color: #5C5750; font-family: ui-monospace, monospace">{{c.value}}</span>
               </label>
             </div>
           </sc-for>
@@ -170,15 +170,15 @@ button,input,select{font-family:inherit}
           </div>
           <div>
             <label class="lbl" for="t-scale">Tamanho do título · {{scaleLabel}}</label>
-            <input id="t-scale" type="range" min="0.7" max="1.4" step="0.05" value="{{titleScale}}" onChange="{{onScale}}" style="width: 100%; min-height: 44px; accent-color: #5B3FD6">
+            <input id="t-scale" type="range" min="0.7" max="1.4" step="0.05" value="{{titleScale}}" onChange="{{onScale}}" style="width: 100%; min-height: 44px; accent-color: #B5470F">
           </div>
         </div>
-        <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input type="checkbox" checked="{{italic}}" onChange="{{toggleItalic}}" style="width: 18px; height: 18px; accent-color: #5B3FD6"> Títulos em itálico</label>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 14px"><input type="checkbox" checked="{{italic}}" onChange="{{toggleItalic}}" style="width: 18px; height: 18px; accent-color: #B5470F"> Títulos em itálico</label>
         <div>
           <span class="lbl">Formato dos botões</span>
           <div role="group" aria-label="Formato dos botões" style="display: flex; flex-wrap: wrap; gap: 8px">
             <sc-for list="{{shapes}}" as="s" hint-placeholder-count="3">
-              <button onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid {{s.ring}}; background: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: #17151F">
+              <button onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid {{s.ring}}; background: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: #161513">
                 <span aria-hidden="true" style="width: 44px; height: 18px; border-radius: {{s.radius}}; background: {{accent}}"></span>{{s.label}}
               </button>
             </sc-for>
@@ -193,7 +193,7 @@ button,input,select{font-family:inherit}
         <p class="sub">Como foto, título e data se organizam na primeira página.</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px">
           <sc-for list="{{layouts}}" as="l" hint-placeholder-count="8">
-            <button class="tile" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="padding: 6px; border-radius: 14px; border: 2px solid {{l.ring}}; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: center; color: #17151F">
+            <button class="tile" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="padding: 6px; border-radius: 14px; border: 2px solid {{l.ring}}; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: center; color: #161513">
               <span style="display: block; border-radius: 8px; overflow: hidden">
                 <dc-import name="CapaPreview" layout="{{l.id}}" bg="{{bg}}" fg="{{fg}}" accent="{{accent}}" ph="{{ph}}" btn-fg="{{btnFg}}" font="{{font}}" body-font="{{bodyFont}}" weight="{{weight}}" fstyle="{{fstyle}}" kicker="{{cat}}" titulo="{{sampleTitle}}" data="{{sampleDate}}" btn-radius="{{radius}}" title-scale="{{titleScale}}" aspect="4 / 5" hint-size="100%,130px"></dc-import>
               </span>
@@ -208,13 +208,13 @@ button,input,select{font-family:inherit}
         <p class="sub">O convite chega fechado e só se abre quando o convidado interage.</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px">
           <sc-for list="{{anims}}" as="a" hint-placeholder-count="9">
-            <button class="tile" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="padding: 12px; border-radius: 14px; border: 2px solid {{a.ring}}; background: {{a.bgTile}}; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; text-align: left; color: #17151F">
-              <span style="width: 40px; height: 40px; flex: none; border-radius: 10px; background: #EFECFB; color: #3B26A8; display: flex; align-items: center; justify-content: center">
+            <button class="tile" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="padding: 12px; border-radius: 14px; border: 2px solid {{a.ring}}; background: {{a.bgTile}}; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; text-align: left; color: #161513">
+              <span style="width: 40px; height: 40px; flex: none; border-radius: 10px; background: #FBEDE3; color: #8F380B; display: flex; align-items: center; justify-content: center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>
               </span>
               <span style="display: flex; flex-direction: column; line-height: 1.3">
                 <span style="font-weight: 700; font-size: 14px">{{a.label}}</span>
-                <span style="font-size: 12px; color: #5E5A6B">{{a.desc}}</span>
+                <span style="font-size: 12px; color: #5C5750">{{a.desc}}</span>
               </span>
             </button>
           </sc-for>
@@ -241,29 +241,29 @@ button,input,select{font-family:inherit}
             </select>
           </div>
         </div>
-        <p style="margin: 0; font-size: 13px; color: #5E5A6B">A música de fundo é escolhida em cada convite, na aba Música do editor.</p>
+        <p style="margin: 0; font-size: 13px; color: #5C5750">A música de fundo é escolhida em cada convite, na aba Música do editor.</p>
       </section>
       </sc-if>
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px">
         <sc-if value="{{hasPrev}}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{prev}}" style="min-height: 46px; padding: 0 18px; border-radius: 11px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 15px; cursor: pointer">← {{prevLabel}}</button>
+          <button onClick="{{prev}}" style="min-height: 46px; padding: 0 18px; border-radius: 11px; border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513; font-weight: 600; font-size: 15px; cursor: pointer">← {{prevLabel}}</button>
         </sc-if>
         <span></span>
         <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{next}}" style="min-height: 46px; padding: 0 20px; border-radius: 11px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer">Próximo: {{nextLabel}} →</button>
+          <button onClick="{{next}}" style="min-height: 46px; padding: 0 20px; border-radius: 11px; border: 0; background: #161513; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer">Próximo: {{nextLabel}} →</button>
         </sc-if>
         <sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{save}}" disabled="{{busy}}" style="min-height: 46px; padding: 0 20px; border-radius: 11px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer">{{saveLabel}}</button>
+          <button onClick="{{save}}" disabled="{{busy}}" style="min-height: 46px; padding: 0 20px; border-radius: 11px; border: 0; background: #161513; color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer">{{saveLabel}}</button>
         </sc-if>
       </div>
     </div>
 
     <aside aria-label="Prévia do tema" style="flex: 1 1 340px; position: sticky; top: 96px; display: flex; flex-direction: column; align-items: center; gap: 14px">
-      <div role="group" aria-label="Prévia" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #E9E7F0; width: 300px; box-sizing: border-box">
-        <button onClick="{{showCapa}}" aria-pressed="{{capaPressed}}" style="min-height: 40px; border-radius: 9px; border: 0; background: {{capaBg}}; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Capa</button>
-        <button onClick="{{showAbertura}}" aria-pressed="{{abPressed}}" style="min-height: 40px; border-radius: 9px; border: 0; background: {{abBg}}; color: #17151F; font-weight: 600; font-size: 14px; cursor: pointer">Abertura</button>
+      <div role="group" aria-label="Prévia" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #EBE7DF; width: 300px; box-sizing: border-box">
+        <button onClick="{{showCapa}}" aria-pressed="{{capaPressed}}" style="min-height: 40px; border-radius: 9px; border: 0; background: {{capaBg}}; color: #161513; font-weight: 600; font-size: 14px; cursor: pointer">Capa</button>
+        <button onClick="{{showAbertura}}" aria-pressed="{{abPressed}}" style="min-height: 40px; border-radius: 9px; border: 0; background: {{abBg}}; color: #161513; font-weight: 600; font-size: 14px; cursor: pointer">Abertura</button>
       </div>
-      <div style="width: 300px; height: 649px; border-radius: 40px; border: 9px solid #17151F; overflow: hidden; box-sizing: content-box; background: {{bg}}">
+      <div style="width: 300px; height: 649px; border-radius: 40px; border: 9px solid #161513; overflow: hidden; box-sizing: content-box; background: {{bg}}">
         <sc-if value="{{isCapaTab}}" hint-placeholder-val="{{ true }}">
           <dc-import name="CapaPreview" layout="{{layout}}" bg="{{bg}}" fg="{{fg}}" accent="{{accent}}" ph="{{ph}}" btn-fg="{{btnFg}}" font="{{font}}" body-font="{{bodyFont}}" weight="{{weight}}" fstyle="{{fstyle}}" kicker="{{cat}}" titulo="{{sampleTitle}}" data="{{sampleDate}}" btn-radius="{{radius}}" title-scale="{{titleScale}}" aspect="300 / 649" hint-size="300px,649px"></dc-import>
         </sc-if>
@@ -273,7 +273,7 @@ button,input,select{font-family:inherit}
           </div>
         </sc-if>
       </div>
-      <p style="margin: 0; font-size: 13px; color: #5E5A6B; text-align: center; max-width: 300px">{{previewHint}}</p>
+      <p style="margin: 0; font-size: 13px; color: #5C5750; text-align: center; max-width: 300px">{{previewHint}}</p>
     </aside>
   </div>
 </div>
@@ -326,7 +326,7 @@ class Component extends DCLogic {
       p('Românticas', 'Marfim', '#FAF6EE', '#3A3328', '#8A6D3B', '#FFFFFF', '#E8DCC4', '#EDE5D5'),
       p('Vibrantes', 'Festa', '#C2361F', '#FFF4EE', '#FFD166', '#3A1208', '#FFD166', '#A82C18'),
       p('Vibrantes', 'Tropical', '#0E4D3A', '#FFF7E6', '#FF8A3D', '#2B1406', '#FF8A3D', '#146149'),
-      p('Vibrantes', 'Neon', '#14082B', '#F5F0FF', '#2FE6C8', '#14082B', '#2A1260', '#22124A'),
+      p('Vibrantes', 'Neon', '#14082B', '#FDF3EC', '#2FE6C8', '#14082B', '#2A1260', '#22124A'),
       p('Vibrantes', 'Pop', '#FFFFFF', '#1D1A2E', '#7A3CF0', '#FFFFFF', '#7A3CF0', '#F1EAFE'),
       p('Suaves', 'Menta', '#E3F4EE', '#1D3F35', '#23735A', '#FFFFFF', '#2E8B6E', '#CBE9DE'),
       p('Suaves', 'Nuvem', '#EEF3FA', '#2C3E5C', '#4F6FA5', '#FFFFFF', '#DCE6F4', '#D3DFF0'),
@@ -352,7 +352,7 @@ class Component extends DCLogic {
       jardim: p('#1F3329', '#F3EEE4', '#CDAE6B', '#1F3329', '#E9E1D0', '#2B4538', 'cormorant', 'arco', 'envelope', { radiusKey: 'pilula', italic: false }),
       terracota: p('#F4E7DC', '#5A2E1F', '#A8482A', '#FFF6EF', '#C9673F', '#E3CBB8', 'playfair', 'foto-topo', 'envelope', { radiusKey: 'pilula', italic: false }),
       noite: p('#0F1A3A', '#EDE6D6', '#D8B868', '#0F1A3A', '#16244F', '#1C2B55', 'bodoni', 'centro', 'cortina', { radiusKey: 'pilula', italic: false }),
-      neon: p('#14082B', '#F5F0FF', '#2FE6C8', '#14082B', '#2A1260', '#22124A', 'syne', 'foto-fundo', 'iris', { radiusKey: 'pilula', italic: false }),
+      neon: p('#14082B', '#FDF3EC', '#2FE6C8', '#14082B', '#2A1260', '#22124A', 'syne', 'foto-fundo', 'iris', { radiusKey: 'pilula', italic: false }),
       delicado: p('#EBDDD3', '#4A3328', '#8C5638', '#FFF7F1', '#F7EFE8', '#D9C6B8', 'cormorant', 'moldura', 'lacre', { radiusKey: 'pilula', italic: true }),
       branco: p('#FFFFFF', '#17151F', '#17151F', '#FFFFFF', '#F1F0F4', '#ECEBF0', 'jakarta', 'centro', 'neblina', { radiusKey: 'arredondado', italic: false })
     };
@@ -377,7 +377,7 @@ class Component extends DCLogic {
       steps: names.map((label, i) => {
         const on = st.ts === i + 1, done = st.ts > i + 1;
         return { n: done ? '✓' : String(i + 1), label, current: on ? 'step' : 'false', go: () => go(i + 1),
-          ring: on ? '#5B3FD6' : '#E3E1EA', bg: on ? '#EFECFB' : '#FFFFFF', numBg: on ? '#5B3FD6' : (done ? '#E3F3EA' : '#F1EFF6'), numFg: on ? '#FFFFFF' : (done ? '#1E6B43' : '#3D3A4A') };
+          ring: on ? '#E8601C' : '#E6E1D8', bg: on ? '#FBEDE3' : '#FFFFFF', numBg: on ? '#161513' : (done ? '#E3F3EA' : '#F3F0E9'), numFg: on ? '#FFFFFF' : (done ? '#1E6B43' : '#3D3935') };
       }),
       isStep1: st.ts === 1, isStep2: st.ts === 2, isStep3: st.ts === 3,
       hasPrev: st.ts > 1, hasNext: st.ts < 3, isLast: st.ts === 3,
@@ -401,7 +401,7 @@ class Component extends DCLogic {
     const st = this.state;
     const F = this.fonts();
     const font = F[st.fontKey] || F.cormorant;
-    const bodyFonts = { jakarta: "'Plus Jakarta Sans', system-ui, sans-serif", josefin: "'Josefin Sans', sans-serif", cormorant: "'Cormorant Garamond', Georgia, serif" };
+    const bodyFonts = { jakarta: "Inter, system-ui, sans-serif", josefin: "'Josefin Sans', sans-serif", cormorant: "'Cormorant Garamond', Georgia, serif" };
     const radii = { pilula: '999px', arredondado: '10px', reto: '0px' };
     const set = (k) => (e) => this.setState({ [k]: e.target.value, saved: false });
 
@@ -418,7 +418,7 @@ class Component extends DCLogic {
       name,
       items: allPal.filter((p) => p.group === name).map((p) => {
         const on = p.bg === st.bg && p.fg === st.fg && p.accent === st.accent;
-        return Object.assign({}, p, { ring: on ? '#5B3FD6' : '#E3E1EA', pressed: on ? 'true' : 'false', apply: () => applyPal(p) });
+        return Object.assign({}, p, { ring: on ? '#E8601C' : '#E6E1D8', pressed: on ? 'true' : 'false', apply: () => applyPal(p) });
       })
     }));
     const randomPalette = () => {
@@ -434,18 +434,18 @@ class Component extends DCLogic {
     const layoutDefs = api.design.layouts.map((l) => [l.key, l.label]);
     const layouts = layoutDefs.map((d) => {
       const on = d[0] === st.layout;
-      return { id: d[0], label: d[1], pressed: on ? 'true' : 'false', ring: on ? '#5B3FD6' : '#E3E1EA', pick: () => this.setState({ layout: d[0], saved: false }) };
+      return { id: d[0], label: d[1], pressed: on ? 'true' : 'false', ring: on ? '#E8601C' : '#E6E1D8', pick: () => this.setState({ layout: d[0], saved: false }) };
     });
 
     const animDefs = api.design.anims.map((x) => [x.key, x.label, x.desc, x.icon]);
     const anims = animDefs.map((d) => {
       const on = d[0] === st.anim;
-      return { label: d[1], desc: d[2], icon: d[3], pressed: on ? 'true' : 'false', ring: on ? '#5B3FD6' : '#E3E1EA', bgTile: on ? '#F7F5FE' : '#FFFFFF', pick: () => this.setState({ anim: d[0], tab: 'abertura', saved: false }) };
+      return { label: d[1], desc: d[2], icon: d[3], pressed: on ? 'true' : 'false', ring: on ? '#E8601C' : '#E6E1D8', bgTile: on ? '#FDF5EF' : '#FFFFFF', pick: () => this.setState({ anim: d[0], tab: 'abertura', saved: false }) };
     });
 
     const shapes = [['pilula', 'Pílula'], ['arredondado', 'Arredondado'], ['reto', 'Reto']].map((d) => {
       const on = d[0] === st.radiusKey;
-      return { label: d[1], radius: radii[d[0]], pressed: on ? 'true' : 'false', ring: on ? '#5B3FD6' : '#E3E1EA', pick: () => this.setState({ radiusKey: d[0], saved: false }) };
+      return { label: d[1], radius: radii[d[0]], pressed: on ? 'true' : 'false', ring: on ? '#E8601C' : '#E6E1D8', pick: () => this.setState({ radiusKey: d[0], saved: false }) };
     });
 
     const textRatio = this.ratio(st.fg, st.bg);

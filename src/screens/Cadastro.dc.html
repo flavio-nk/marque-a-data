@@ -9,22 +9,22 @@
 <x-dc>
 <helmet>
 <style>
-.cd-fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #D6D3E0;border-radius:11px;background:#FFFFFF;color:#17151F;font:inherit;font-size:16px}
-.cd-fld:focus{outline:2px solid #5B3FD6;outline-offset:1px;border-color:#5B3FD6}
+.cd-fld{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #D9D2C5;border-radius:11px;background:#FFFFFF;color:#161513;font:inherit;font-size:16px}
+.cd-fld:focus{outline:2px solid #E8601C;outline-offset:1px;border-color:#B5470F}
 .cd-x:hover{background:rgba(127,120,150,.16)}
-.cd-x:focus-visible,.cd-link:focus-visible{outline:2px solid #5B3FD6;outline-offset:2px}
+.cd-x:focus-visible,.cd-link:focus-visible{outline:2px solid #E8601C;outline-offset:2px}
 .cd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </helmet>
-<div onClick="{{onBackdrop}}" onKeyDown="{{onKey}}" style="position: fixed; inset: 0; z-index: 80; background: rgba(23, 21, 31, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17151F">
+<div onClick="{{onBackdrop}}" onKeyDown="{{onKey}}" style="position: fixed; inset: 0; z-index: 80; background: rgba(22, 21, 19, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Inter, system-ui, sans-serif; color: #161513">
   <form role="dialog" aria-modal="true" aria-labelledby="cd-title" data-testid="modal-cadastro" onSubmit="{{submit}}" style="position: relative; background: #FFFFFF; border-radius: 18px; padding: 28px 24px 24px; width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; margin: 0">
-    <button type="button" class="cd-x" onClick="{{close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+    <button type="button" class="cd-x" onClick="{{close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3935; cursor: pointer; display: flex; align-items: center; justify-content: center">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
     </button>
     <sc-if value="{{isSignup}}" hint-placeholder-val="{{ true }}">
       <div style="padding-right: 32px">
         <h2 id="cd-title" style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Salve o seu convite</h2>
-        <p style="margin: 6px 0 0; color: #5E5A6B; font-size: 14px">Com uma conta, as fotos ficam guardadas e você continua de qualquer aparelho. O convite segue grátis até você decidir enviar aos convidados.</p>
+        <p style="margin: 6px 0 0; color: #5C5750; font-size: 14px">Com uma conta, as fotos ficam guardadas e você continua de qualquer aparelho. O convite segue grátis até você decidir enviar aos convidados.</p>
       </div>
       <div>
         <label for="cd-nome" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px">Seu nome</label>
@@ -37,18 +37,18 @@
       <div>
         <label for="cd-senha" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px">Crie uma senha</label>
         <input class="cd-fld" id="cd-senha" type="password" autocomplete="new-password" value="{{password}}" onInput="{{onPassword}}" aria-describedby="cd-senha-dica">
-        <span id="cd-senha-dica" style="display: block; margin-top: 4px; font-size: 13px; color: #5E5A6B">Pelo menos 8 caracteres.</span>
+        <span id="cd-senha-dica" style="display: block; margin-top: 4px; font-size: 13px; color: #5C5750">Pelo menos 8 caracteres.</span>
       </div>
       <div class="cd-hp" aria-hidden="true"><label for="cd-site">Site</label><input id="cd-site" tabindex="-1" autocomplete="off" value="{{website}}" onInput="{{onWebsite}}"></div>
-      <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #3D3A4A; cursor: pointer">
-        <input type="checkbox" id="cd-termos" checked="{{terms}}" onChange="{{onTerms}}" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #5B3FD6; flex: none">
+      <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #3D3935; cursor: pointer">
+        <input type="checkbox" id="cd-termos" checked="{{terms}}" onChange="{{onTerms}}" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #B5470F; flex: none">
         <span>Li e aceito os <a class="cd-link" href="#/Termos" target="_blank" rel="noopener">Termos de uso</a> e a <a class="cd-link" href="#/Termos?secao=privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</span>
       </label>
     </sc-if>
     <sc-if value="{{isLogin}}" hint-placeholder-val="{{ false }}">
       <div style="padding-right: 32px">
         <h2 id="cd-title" style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Entre na sua conta</h2>
-        <p style="margin: 6px 0 0; color: #5E5A6B; font-size: 14px">O convite que você começou vai para a sua conta.</p>
+        <p style="margin: 6px 0 0; color: #5C5750; font-size: 14px">O convite que você começou vai para a sua conta.</p>
       </div>
       <div>
         <label for="cd-user" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px">E-mail ou usuário</label>
@@ -62,8 +62,8 @@
     <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
       <p role="alert" data-testid="cadastro-erro" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FDECEA; color: #8C1D13; font-size: 14px">{{error}}</p>
     </sc-if>
-    <button type="submit" data-testid="cadastro-enviar" disabled="{{busy}}" style="min-height: 52px; border-radius: 12px; border: 0; background: #5B3FD6; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">{{submitLabel}}</button>
-    <p style="margin: 0; text-align: center; font-size: 14px; color: #5E5A6B">{{switchText}} <button type="button" class="cd-link" data-testid="cadastro-trocar" onClick="{{switchMode}}" style="border: 0; background: transparent; padding: 4px; color: #4A32C4; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline">{{switchLabel}}</button></p>
+    <button type="submit" data-testid="cadastro-enviar" disabled="{{busy}}" style="min-height: 52px; border-radius: 12px; border: 0; background: #161513; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">{{submitLabel}}</button>
+    <p style="margin: 0; text-align: center; font-size: 14px; color: #5C5750">{{switchText}} <button type="button" class="cd-link" data-testid="cadastro-trocar" onClick="{{switchMode}}" style="border: 0; background: transparent; padding: 4px; color: #B5470F; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline">{{switchLabel}}</button></p>
   </form>
 </div>
 </x-dc>

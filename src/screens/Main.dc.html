@@ -8,38 +8,38 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
 .xbtn:hover{background:rgba(127,120,150,.16)}
-.xbtn:focus-visible{outline:2px solid #5B3FD6;outline-offset:2px}
-body{margin:0;background:#F5F4F8}
-a{color:#4A32C4}a:hover{color:#2F1F8F}
+.xbtn:focus-visible{outline:2px solid #E8601C;outline-offset:2px}
+body{margin:0;background:#F4F1EA}
+a{color:#B5470F}a:hover{color:#8F380B}
 button{font-family:inherit}
-.act:hover{background:#ECEAF3}
-.pill:hover{border-color:#B9B4CC}
-.mi:hover{background:#F4F1FE}
+.act:hover{background:#EEEAE2}
+.pill:hover{border-color:#BDB5A8}
+.mi:hover{background:#FDF3EC}
 .fab{display:none}
-.mfld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D6D3E0;border-radius:10px;background:#FFFFFF;color:#17151F;font:inherit;font-size:15px}
-.mfld:focus{outline:2px solid #5B3FD6;outline-offset:1px;border-color:#5B3FD6}
-.mlbl{display:block;font-size:13px;font-weight:600;color:#3D3A4A;margin-bottom:6px}
-.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #D6D3E0;background:#FFFFFF;color:#17151F;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
-.sbtn:hover{background:#F4F1FE}
-.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#5B3FD6;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.mfld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D9D2C5;border-radius:10px;background:#FFFFFF;color:#161513;font:inherit;font-size:15px}
+.mfld:focus{outline:2px solid #E8601C;outline-offset:1px;border-color:#B5470F}
+.mlbl{display:block;font-size:13px;font-weight:600;color:#3D3935;margin-bottom:6px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #D9D2C5;background:#FFFFFF;color:#161513;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.sbtn:hover{background:#FDF3EC}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#161513;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
 .pbtn[disabled]{opacity:.6;cursor:default}
 @media (max-width:640px){.newbtn{flex:1 1 100%;justify-content:center}}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F4F3F8; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="min-height: 100vh; background: #F4F1EA; color: #161513; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
   <dc-import name="Topo" active="convites" on-logout="{{logout}}" hint-size="100%,64px"></dc-import>
 
   <main style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 96px; display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
       <div>
-        <h1 style="margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800">{{heading}}</h1>
-        <p style="margin: 6px 0 0; color: #5E5A6B">{{countLabel}}</p>
+        <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">{{heading}}</h1>
+        <p style="margin: 6px 0 0; color: #5C5750">{{countLabel}}</p>
       </div>
       <sc-if value="{{canCreate}}" hint-placeholder-val="{{ true }}">
-      <a href="{{newHref}}" onClick="{{startNew}}" class="newbtn" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 11px; background: #5B3FD6; color: #FFFFFF; font-weight: 700; text-decoration: none">
+      <a href="{{newHref}}" onClick="{{startNew}}" class="newbtn" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 11px; background: #E8601C; color: #161513; font-weight: 700; text-decoration: none">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
         Novo convite
       </a>
@@ -47,12 +47,12 @@ button{font-family:inherit}
     </div>
 
     <sc-if value="{{showVerify}}" hint-placeholder-val="{{ false }}">
-      <p role="status" data-testid="main-confirmar" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #EFECFB; color: #2F1F8F; font-size: 14px">Confirme o seu e-mail para poder liberar os convites. <a href="{{verifyHref}}" style="font-weight: 700">Confirmar agora</a></p>
+      <p role="status" data-testid="main-confirmar" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FBEDE3; color: #8F380B; font-size: 14px">Confirme o seu e-mail para poder liberar os convites. <a href="{{verifyHref}}" style="font-weight: 700">Confirmar agora</a></p>
     </sc-if>
     <sc-if value="{{hasAny}}" hint-placeholder-val="{{ true }}">
       <div style="display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center">
-        <label style="flex: 1 1 260px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid #D6D3E0; background: #FFFFFF; box-sizing: border-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5A6B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <label style="flex: 1 1 260px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid #D9D2C5; background: #FFFFFF; box-sizing: border-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C5750" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
           <input id="busca-convite" type="search" aria-label="Buscar convite" placeholder="Buscar pelo nome do convite" value="{{query}}" onInput="{{onQuery}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 15px; background: transparent">
         </label>
         <div role="group" aria-label="Filtrar por situação" style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -60,8 +60,8 @@ button{font-family:inherit}
             <button class="pill" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 14px; font-weight: 600; cursor: pointer">{{p.label}}</button>
           </sc-for>
         </div>
-        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3D3A4A">Ordenar
-          <select id="ordem" value="{{sort}}" onChange="{{onSort}}" style="min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; font: inherit; font-size: 14px">
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3D3935">Ordenar
+          <select id="ordem" value="{{sort}}" onChange="{{onSort}}" style="min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D9D2C5; background: #FFFFFF; font: inherit; font-size: 14px">
             <option value="evento">Data do evento</option>
             <option value="edicao">Última edição</option>
             <option value="nome">Nome</option>
@@ -72,9 +72,9 @@ button{font-family:inherit}
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px">
       <sc-for list="{{invites}}" as="inv" hint-placeholder-count="5">
-        <article data-invite="{{inv.id}}" style="position: relative; background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 16px; display: flex; flex-direction: column">
+        <article data-invite="{{inv.id}}" style="position: relative; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; display: flex; flex-direction: column">
           <div data-testid="card-cover" aria-hidden="true" style="height: 220px; border-radius: 16px 16px 0 0; background: {{inv.band}}; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; opacity: {{inv.coverOpacity}}">
-            <div style="width: 168px; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 22px rgba(23, 21, 31, 0.22)">
+            <div style="width: 168px; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 22px rgba(22, 21, 19, 0.22)">
               <dc-import name="CapaPreview" layout="{{inv.cp.layout}}" bg="{{inv.cp.bg}}" fg="{{inv.cp.fg}}" accent="{{inv.cp.accent}}" ph="{{inv.cp.ph}}" btn-fg="{{inv.cp.btnFg}}" font="{{inv.cp.font}}" body-font="{{inv.cp.body}}" weight="{{inv.cp.weight}}" fstyle="{{inv.cp.fstyle}}" kicker="{{inv.cp.kicker}}" titulo="{{inv.cp.title}}" data="{{inv.cp.date}}" btn-radius="{{inv.cp.radius}}" photo="{{inv.cp.photo}}" aspect="4 / 5" hint-size="168px,210px"></dc-import>
             </div>
             <span style="position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px; background: {{inv.badgeBg}}; color: {{inv.badgeFg}}; font-size: 12px; font-weight: 700">{{inv.status}}</span>
@@ -82,18 +82,18 @@ button{font-family:inherit}
           <div style="padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto">
             <div>
               <h2 style="margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere">{{inv.title}}</h2>
-              <p style="margin: 4px 0 0; font-size: 14px; color: #5E5A6B">{{inv.when}}</p>
+              <p style="margin: 4px 0 0; font-size: 14px; color: #5C5750">{{inv.when}}</p>
               <sc-if value="{{inv.fromOrder}}" hint-placeholder-val="{{ false }}">
                 <a href="#/Pedidos" data-testid="card-pedido" style="display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: #FFF1D6; color: #8A4B00; font-size: 12px; font-weight: 700; text-decoration: none">Montado a partir de um pedido</a>
               </sc-if>
               <sc-if value="{{inv.showOwner}}" hint-placeholder-val="{{ false }}">
-                <p data-owner="{{inv.ownerName}}" style="margin: 2px 0 0; font-size: 13px; color: #5E5A6B; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">de {{inv.ownerName}}<sc-if value="{{inv.ownerClient}}" hint-placeholder-val="{{ false }}"><span data-testid="badge-cliente" style="padding: 1px 8px; border-radius: 999px; background: #E6F4FF; color: #0B4A75; font-size: 11px; font-weight: 700">Cliente</span></sc-if></p>
+                <p data-owner="{{inv.ownerName}}" style="margin: 2px 0 0; font-size: 13px; color: #5C5750; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">de {{inv.ownerName}}<sc-if value="{{inv.ownerClient}}" hint-placeholder-val="{{ false }}"><span data-testid="badge-cliente" style="padding: 1px 8px; border-radius: 999px; background: #E6F4FF; color: #0B4A75; font-size: 11px; font-weight: 700">Cliente</span></sc-if></p>
               </sc-if>
             </div>
             <sc-if value="{{inv.showStats}}" hint-placeholder-val="{{ false }}">
               <div data-testid="card-stats" style="display: flex; flex-direction: column; gap: 6px">
-                <div aria-hidden="true" style="display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #ECEAF3"><span style="width: {{inv.yesPct}}; background: #1E8A4C"></span><span style="width: {{inv.noPct}}; background: #C2410C"></span></div>
-                <p style="margin: 0; font-size: 13px; color: #3D3A4A">{{inv.statsLine}}</p>
+                <div aria-hidden="true" style="display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #EEEAE2"><span style="width: {{inv.yesPct}}; background: #1E8A4C"></span><span style="width: {{inv.noPct}}; background: #C2410C"></span></div>
+                <p style="margin: 0; font-size: 13px; color: #3D3935">{{inv.statsLine}}</p>
               </div>
             </sc-if>
             <sc-if value="{{inv.showPay}}" hint-placeholder-val="{{ false }}">
@@ -103,27 +103,27 @@ button{font-family:inherit}
               <p data-testid="card-steps" style="margin: 0; font-size: 14px; font-weight: 600; color: {{inv.nextColor}}">{{inv.nextLine}}</p>
             </sc-if>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid #EEEDF3">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid #EFEBE4">
             <a href="{{inv.primaryHref}}" style="flex: 1; display: inline-flex; justify-content: center; align-items: center; min-height: 42px; border-radius: 10px; background: {{inv.primaryBg}}; color: {{inv.primaryFg}}; border: 1px solid {{inv.primaryRing}}; font-weight: 700; font-size: 14px; text-decoration: none; box-sizing: border-box">{{inv.primaryLabel}}</a>
-            <a href="{{inv.secondHref}}" target="{{inv.secondTarget}}" rel="noopener" style="display: inline-flex; align-items: center; min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #D6D3E0; color: #17151F; font-weight: 600; font-size: 14px; text-decoration: none; box-sizing: border-box">{{inv.secondLabel}}</a>
-            <button class="act" onClick="{{inv.toggleMenu}}" aria-expanded="{{inv.menuAttr}}" aria-label="Mais ações de {{inv.title}}" style="width: 42px; height: 42px; flex: none; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+            <a href="{{inv.secondHref}}" target="{{inv.secondTarget}}" rel="noopener" style="display: inline-flex; align-items: center; min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D2C5; color: #161513; font-weight: 600; font-size: 14px; text-decoration: none; box-sizing: border-box">{{inv.secondLabel}}</a>
+            <button class="act" onClick="{{inv.toggleMenu}}" aria-expanded="{{inv.menuAttr}}" aria-label="Mais ações de {{inv.title}}" style="width: 42px; height: 42px; flex: none; border-radius: 10px; border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
           </div>
           <sc-if value="{{inv.menuOpen}}" hint-placeholder-val="{{ false }}">
-            <div role="menu" onKeyDown="{{inv.menuKey}}" aria-label="Mais ações" style="position: absolute; right: 14px; bottom: 64px; z-index: 5; width: 240px; background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 12px; box-shadow: 0 12px 32px rgba(23,21,31,0.18); padding: 6px; display: flex; flex-direction: column">
-              <a role="menuitem" class="mi" href="{{inv.viewHref}}" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #17151F; font-size: 14px; text-decoration: none">Ver o convite</a>
-              <a role="menuitem" class="mi" href="{{inv.editHref}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #17151F; font-size: 14px; text-decoration: none">Editar</a>
-              <a role="menuitem" class="mi" href="{{inv.rsvpHref}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #17151F; font-size: 14px; text-decoration: none">Convidados e respostas</a>
+            <div role="menu" onKeyDown="{{inv.menuKey}}" aria-label="Mais ações" style="position: absolute; right: 14px; bottom: 64px; z-index: 5; width: 240px; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 12px; box-shadow: 0 12px 32px rgba(22,21,19,0.18); padding: 6px; display: flex; flex-direction: column">
+              <a role="menuitem" class="mi" href="{{inv.viewHref}}" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #161513; font-size: 14px; text-decoration: none">Ver o convite</a>
+              <a role="menuitem" class="mi" href="{{inv.editHref}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #161513; font-size: 14px; text-decoration: none">Editar</a>
+              <a role="menuitem" class="mi" href="{{inv.rsvpHref}}" style="display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #161513; font-size: 14px; text-decoration: none">Convidados e respostas</a>
               <sc-if value="{{inv.canAdmin}}" hint-placeholder-val="{{ true }}">
-              <span style="height: 1px; background: #EEEDF3; margin: 4px 0"></span>
-              <button role="menuitem" class="mi" onClick="{{inv.giveAccess}}" data-testid="menu-acesso" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #17151F; font: inherit; font-size: 14px; cursor: pointer">Dar acesso ao cliente…</button>
-              <button role="menuitem" class="mi" onClick="{{inv.askTransfer}}" data-testid="menu-transferir" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #17151F; font: inherit; font-size: 14px; cursor: pointer">Transferir para outra conta…</button>
+              <span style="height: 1px; background: #EFEBE4; margin: 4px 0"></span>
+              <button role="menuitem" class="mi" onClick="{{inv.giveAccess}}" data-testid="menu-acesso" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #161513; font: inherit; font-size: 14px; cursor: pointer">Dar acesso ao cliente…</button>
+              <button role="menuitem" class="mi" onClick="{{inv.askTransfer}}" data-testid="menu-transferir" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #161513; font: inherit; font-size: 14px; cursor: pointer">Transferir para outra conta…</button>
               </sc-if>
               <sc-if value="{{inv.canGrant}}" hint-placeholder-val="{{ false }}">
-              <button role="menuitem" class="mi" onClick="{{inv.grant}}" data-testid="menu-liberar" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #17151F; font: inherit; font-size: 14px; cursor: pointer">Liberar sem cobrança</button>
+              <button role="menuitem" class="mi" onClick="{{inv.grant}}" data-testid="menu-liberar" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #161513; font: inherit; font-size: 14px; cursor: pointer">Liberar sem cobrança</button>
               </sc-if>
               <sc-if value="{{inv.canCreate}}" hint-placeholder-val="{{ true }}">
-              <button role="menuitem" class="mi" onClick="{{inv.duplicate}}" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #17151F; font: inherit; font-size: 14px; cursor: pointer">Duplicar (para outro evento)</button>
-              <span style="height: 1px; background: #EEEDF3; margin: 4px 0"></span>
+              <button role="menuitem" class="mi" onClick="{{inv.duplicate}}" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #161513; font: inherit; font-size: 14px; cursor: pointer">Duplicar (para outro evento)</button>
+              <span style="height: 1px; background: #EFEBE4; margin: 4px 0"></span>
               </sc-if>
               <sc-if value="{{inv.canDelete}}" hint-placeholder-val="{{ true }}">
               <button role="menuitem" class="mi" onClick="{{inv.askDelete}}" aria-label="Excluir {{inv.title}}" style="text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #B42318; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Excluir convite…</button>
@@ -135,66 +135,66 @@ button{font-family:inherit}
     </div>
 
     <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 16px 0; color: #5E5A6B">Carregando convites…</p>
+      <p style="margin: 16px 0; color: #5C5750">Carregando convites…</p>
     </sc-if>
     <sc-if value="{{showDraftHint}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 0; font-size: 13px; color: #5E5A6B">{{draftHint}}</p>
+      <p style="margin: 0; font-size: 13px; color: #5C5750">{{draftHint}}</p>
     </sc-if>
     <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
       <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDECEA; color: #8C1D13">{{error}} <button onClick="{{reload}}" style="border: 0; background: transparent; color: #8C1D13; font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 15px">Tentar de novo</button></p>
     </sc-if>
     <sc-if value="{{isNoneClient}}" hint-placeholder-val="{{ false }}">
-      <section aria-label="Nenhum convite" data-testid="cliente-vazio" style="padding: 28px; border-radius: 18px; border: 1.5px dashed #C9C4DB; background: #FFFFFF">
+      <section aria-label="Nenhum convite" data-testid="cliente-vazio" style="padding: 28px; border-radius: 18px; border: 1.5px dashed #CDC5B7; background: #FFFFFF">
         <h2 style="margin: 0 0 6px; font-size: 22px">Seu convite ainda não chegou aqui</h2>
-        <p style="margin: 0; font-size: 15px; color: #5E5A6B">Assim que quem está fazendo o seu convite passá-lo para a sua conta, ele aparece nesta página. Daqui você acompanha as respostas dos convidados e ajusta textos e fotos quando quiser. Se preferir, monte um convite novo pelo botão “Novo convite”.</p>
+        <p style="margin: 0; font-size: 15px; color: #5C5750">Assim que quem está fazendo o seu convite passá-lo para a sua conta, ele aparece nesta página. Daqui você acompanha as respostas dos convidados e ajusta textos e fotos quando quiser. Se preferir, monte um convite novo pelo botão “Novo convite”.</p>
       </section>
     </sc-if>
     <sc-if value="{{isNone}}" hint-placeholder-val="{{ false }}">
-      <section aria-label="Primeiro convite" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 28px; border-radius: 18px; border: 1.5px dashed #C9C4DB; background: #FFFFFF">
+      <section aria-label="Primeiro convite" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 28px; border-radius: 18px; border: 1.5px dashed #CDC5B7; background: #FFFFFF">
         <div style="flex: 1 1 260px">
           <h2 style="margin: 0 0 6px; font-size: 22px">Crie seu primeiro convite em 3 passos</h2>
-          <p style="margin: 0 0 16px; font-size: 15px; color: #5E5A6B">Leva uns 5 minutos, e você pode mudar tudo depois.</p>
-          <a href="{{newHref}}" onClick="{{startNew}}" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 11px; background: #5B3FD6; color: #FFFFFF; font-weight: 700; text-decoration: none">Criar meu primeiro convite</a>
+          <p style="margin: 0 0 16px; font-size: 15px; color: #5C5750">Leva uns 5 minutos, e você pode mudar tudo depois.</p>
+          <a href="{{newHref}}" onClick="{{startNew}}" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 11px; background: #161513; color: #FFFFFF; font-weight: 700; text-decoration: none">Criar meu primeiro convite</a>
         </div>
         <ol style="flex: 2 1 420px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
-          <li style="padding: 16px; border-radius: 12px; background: #FAF9FC; font-size: 14px"><strong style="display: block; color: #5B3FD6; font-size: 18px">1</strong>Conte sobre o evento: tipo, nomes, data e local</li>
-          <li style="padding: 16px; border-radius: 12px; background: #FAF9FC; font-size: 14px"><strong style="display: block; color: #5B3FD6; font-size: 18px">2</strong>Escolha um visual entre dezenas de temas</li>
-          <li style="padding: 16px; border-radius: 12px; background: #FAF9FC; font-size: 14px"><strong style="display: block; color: #5B3FD6; font-size: 18px">3</strong>Personalize, publique e envie pelo WhatsApp</li>
+          <li style="padding: 16px; border-radius: 12px; background: #FAF8F4; font-size: 14px"><strong style="display: block; color: #B5470F; font-size: 18px">1</strong>Conte sobre o evento: tipo, nomes, data e local</li>
+          <li style="padding: 16px; border-radius: 12px; background: #FAF8F4; font-size: 14px"><strong style="display: block; color: #B5470F; font-size: 18px">2</strong>Escolha um visual entre dezenas de temas</li>
+          <li style="padding: 16px; border-radius: 12px; background: #FAF8F4; font-size: 14px"><strong style="display: block; color: #B5470F; font-size: 18px">3</strong>Personalize, publique e envie pelo WhatsApp</li>
         </ol>
       </section>
     </sc-if>
     <sc-if value="{{isFilteredEmpty}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 0; padding: 32px; text-align: center; border: 1px dashed #CFCBDB; border-radius: 16px; color: #5E5A6B">Nenhum convite encontrado. <button onClick="{{clearFilters}}" style="border: 0; background: transparent; color: #4A32C4; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: underline">Limpar busca e filtros</button></p>
+      <p style="margin: 0; padding: 32px; text-align: center; border: 1px dashed #D2CBBE; border-radius: 16px; color: #5C5750">Nenhum convite encontrado. <button onClick="{{clearFilters}}" style="border: 0; background: transparent; color: #B5470F; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: underline">Limpar busca e filtros</button></p>
     </sc-if>
   </main>
 
   <sc-if value="{{canCreate}}" hint-placeholder-val="{{ true }}">
-  <a href="{{newHref}}" onClick="{{startNew}}" class="fab" aria-label="Novo convite" style="position: fixed; right: 16px; bottom: 20px; z-index: 15; align-items: center; gap: 8px; height: 56px; padding: 0 22px; border-radius: 999px; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 24px rgba(91,63,214,0.35)">
+  <a href="{{newHref}}" onClick="{{startNew}}" class="fab" aria-label="Novo convite" style="position: fixed; right: 16px; bottom: 20px; z-index: 15; align-items: center; gap: 8px; height: 56px; padding: 0 22px; border-radius: 999px; background: #E8601C; color: #161513; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 24px rgba(22,21,19,0.22)">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
     Novo convite
   </a>
   </sc-if>
 
   <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #17151F; color: #FFFFFF; padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 16px">
+    <div role="status" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #161513; color: #FFFFFF; padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 16px">
       {{toastText}}
       <sc-if value="{{canUndo}}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{undo}}" disabled="{{busy}}" style="border: 0; background: transparent; color: #C9BEFF; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 32px">Desfazer</button>
+        <button onClick="{{undo}}" disabled="{{busy}}" style="border: 0; background: transparent; color: #F3A877; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 32px">Desfazer</button>
       </sc-if>
     </div>
   </sc-if>
 
   <sc-if value="{{showModal}}" hint-placeholder-val="{{ false }}">
-    <div style="position: fixed; inset: 0; background: rgba(23, 21, 31, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px">
+    <div style="position: fixed; inset: 0; background: rgba(22, 21, 19, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px">
       <div role="dialog" aria-modal="true" aria-labelledby="del-title" style="position: relative; background: #FFFFFF; border-radius: 16px; padding: 28px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px">
-        <button type="button" class="xbtn" onClick="{{cancelDelete}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        <button type="button" class="xbtn" onClick="{{cancelDelete}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3935; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         <div style="width: 44px; height: 44px; border-radius: 12px; background: #FDECEA; color: #B42318; display: flex; align-items: center; justify-content: center">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
         </div>
         <h2 id="del-title" style="margin: 0; font-size: 20px; font-weight: 700">Excluir “{{modalTitle}}”?</h2>
-        <p style="margin: 0; color: #5E5A6B">O link deixará de funcionar para os convidados e as respostas de presença serão apagadas. Você pode exportar as respostas antes de excluir.</p>
+        <p style="margin: 0; color: #5C5750">O link deixará de funcionar para os convidados e as respostas de presença serão apagadas. Você pode exportar as respostas antes de excluir.</p>
         <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px">
-          <button onClick="{{cancelDelete}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #17151F; font-weight: 600; font-size: 15px; cursor: pointer">Cancelar</button>
+          <button onClick="{{cancelDelete}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D9D2C5; background: #FFFFFF; color: #161513; font-weight: 600; font-size: 15px; cursor: pointer">Cancelar</button>
           <button onClick="{{confirmDelete}}" disabled="{{busy}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #B42318; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer">Excluir convite</button>
         </div>
       </div>
@@ -202,14 +202,14 @@ button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{acc.open}}" hint-placeholder-val="{{ false }}">
-    <div style="position: fixed; inset: 0; z-index: 30; background: rgba(23, 21, 31, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto">
+    <div style="position: fixed; inset: 0; z-index: 30; background: rgba(22, 21, 19, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto">
       <div role="dialog" aria-modal="true" aria-labelledby="acc-title" data-testid="modal-acesso" style="position: relative; background: #FFFFFF; border-radius: 16px; padding: 28px; width: 100%; max-width: 480px; max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
-        <button type="button" class="xbtn" onClick="{{acc.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        <button type="button" class="xbtn" onClick="{{acc.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3935; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         <sc-if value="{{acc.form}}" hint-placeholder-val="{{ true }}">
           <form onSubmit="{{acc.submit}}" style="display: flex; flex-direction: column; gap: 14px; margin: 0">
             <div style="padding-right: 36px">
               <h2 id="acc-title" style="margin: 0; font-size: 20px; font-weight: 700">Dar acesso ao cliente</h2>
-              <p style="margin: 6px 0 0; color: #5E5A6B; font-size: 14px">“{{acc.title}}” passa para a conta do cliente, com convidados e respostas. Ele recebe um link para criar a senha e, depois, só vê e edita os próprios convites: não cria convites nem temas. Você continua vendo e editando tudo.</p>
+              <p style="margin: 6px 0 0; color: #5C5750; font-size: 14px">“{{acc.title}}” passa para a conta do cliente, com convidados e respostas. Ele recebe um link para criar a senha e, depois, só vê e edita os próprios convites: não cria convites nem temas. Você continua vendo e editando tudo.</p>
             </div>
             <sc-if value="{{acc.hasClients}}" hint-placeholder-val="{{ false }}">
               <div>
@@ -232,7 +232,7 @@ button{font-family:inherit}
                 <input class="mfld" id="acc-whats" type="tel" inputmode="tel" autocomplete="off" placeholder="(11) 98765-4321" value="{{acc.phone}}" onInput="{{acc.onPhone}}">
               </div>
               <div>
-                <label class="mlbl" for="acc-email">E-mail <span style="font-weight: 500; color: #5E5A6B">(opcional)</span></label>
+                <label class="mlbl" for="acc-email">E-mail <span style="font-weight: 500; color: #5C5750">(opcional)</span></label>
                 <input class="mfld" id="acc-email" type="email" autocomplete="off" value="{{acc.email}}" onInput="{{acc.onEmail}}">
               </div>
             </sc-if>
@@ -249,7 +249,7 @@ button{font-family:inherit}
           <div data-testid="acesso-pronto" style="display: flex; flex-direction: column; gap: 14px">
             <div style="padding-right: 36px">
               <h2 id="acc-title" style="margin: 0; font-size: 20px; font-weight: 700">Pronto! Agora é só enviar</h2>
-              <p style="margin: 6px 0 0; color: #5E5A6B; font-size: 14px">“{{acc.title}}” está na conta de <strong>{{acc.clientName}}</strong> (usuário <strong>{{acc.username}}</strong>). Envie a mensagem abaixo: o link vale por 7 dias e pode ser usado uma vez. Se precisar, gere outro em Usuários.</p>
+              <p style="margin: 6px 0 0; color: #5C5750; font-size: 14px">“{{acc.title}}” está na conta de <strong>{{acc.clientName}}</strong> (usuário <strong>{{acc.username}}</strong>). Envie a mensagem abaixo: o link vale por 7 dias e pode ser usado uma vez. Se precisar, gere outro em Usuários.</p>
             </div>
             <div>
               <label class="mlbl" for="acc-link">Link de acesso</label>
@@ -276,12 +276,12 @@ button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{tr.open}}" hint-placeholder-val="{{ false }}">
-    <div style="position: fixed; inset: 0; z-index: 30; background: rgba(23, 21, 31, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px">
+    <div style="position: fixed; inset: 0; z-index: 30; background: rgba(22, 21, 19, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px">
       <form role="dialog" aria-modal="true" aria-labelledby="tr-title" data-testid="modal-transferir" onSubmit="{{tr.submit}}" style="position: relative; background: #FFFFFF; border-radius: 16px; padding: 28px; width: 100%; max-width: 440px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; margin: 0">
-        <button type="button" class="xbtn" onClick="{{tr.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        <button type="button" class="xbtn" onClick="{{tr.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3935; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         <div style="padding-right: 36px">
           <h2 id="tr-title" style="margin: 0; font-size: 20px; font-weight: 700">Transferir “{{tr.title}}”</h2>
-          <p style="margin: 6px 0 0; color: #5E5A6B; font-size: 14px">O convite vai com os convidados e as respostas. O link dos convidados continua o mesmo. Hoje ele está na conta de <strong>{{tr.current}}</strong>.</p>
+          <p style="margin: 6px 0 0; color: #5C5750; font-size: 14px">O convite vai com os convidados e as respostas. O link dos convidados continua o mesmo. Hoje ele está na conta de <strong>{{tr.current}}</strong>.</p>
         </div>
         <div>
           <label class="mlbl" for="tr-para">Passar para</label>
@@ -466,8 +466,8 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state;
     const all = st.items || [];
-    const fonts = { cormorant: "'Cormorant Garamond', Georgia, serif", playfair: "'Playfair Display', Georgia, serif", bodoni: "'Bodoni Moda', Georgia, serif", dmserif: "'DM Serif Display', Georgia, serif", italiana: "'Italiana', serif", greatvibes: "'Great Vibes', cursive", caveat: "'Caveat', cursive", bricolage: "'Bricolage Grotesque', sans-serif", syne: "'Syne', sans-serif", josefin: "'Josefin Sans', sans-serif", jakarta: "'Plus Jakarta Sans', sans-serif" };
-    const badge = { 'No ar': ['#DDF3E4', '#135C2E'], 'Em preparo': ['#FFF1D6', '#8A4B00'], 'Encerrado': ['#ECEBF0', '#4A4757'], 'Aguardando pagamento': ['#FFF1D6', '#6B3A00'], 'Suspenso': ['#FDECEA', '#8C1D13'], 'Fora do ar': ['#ECEBF0', '#4A4757'] };
+    const fonts = { cormorant: "'Cormorant Garamond', Georgia, serif", playfair: "'Playfair Display', Georgia, serif", bodoni: "'Bodoni Moda', Georgia, serif", dmserif: "'DM Serif Display', Georgia, serif", italiana: "'Italiana', serif", greatvibes: "'Great Vibes', cursive", caveat: "'Caveat', cursive", bricolage: "'Bricolage Grotesque', sans-serif", syne: "'Syne', sans-serif", josefin: "'Josefin Sans', sans-serif", jakarta: "Inter, system-ui, sans-serif" };
+    const badge = { 'No ar': ['#DDF3E4', '#135C2E'], 'Em preparo': ['#FFF1D6', '#8A4B00'], 'Encerrado': ['#EEEAE2', '#4A4640'], 'Aguardando pagamento': ['#FFF1D6', '#6B3A00'], 'Suspenso': ['#FDECEA', '#8C1D13'], 'Fora do ar': ['#EEEAE2', '#4A4640'] };
     const filterMap = { 'Todos': null, 'No ar': 'No ar', 'Em preparo': 'Em preparo', 'Encerrados': 'Encerrado' };
     const want = filterMap[st.filter];
     const q = st.query.trim().toLowerCase();
@@ -540,7 +540,7 @@ class Component extends DCLogic {
           return (left.length === 1 ? 'Falta 1 passo: ' : 'Faltam ' + left.length + ' passos. Próximo: ') + left[0].label.charAt(0).toLowerCase() + left[0].label.slice(1);
         })(),
         nextColor: ready.steps.some((x) => !x.ok && x.key !== 'publicado') ? '#8A4B00' : '#135C2E',
-        band: 'color-mix(in srgb, ' + (th.bg || '#1F3329') + ' 18%, #F4F3F8)',
+        band: 'color-mix(in srgb, ' + (th.bg || '#1F3329') + ' 18%, #F4F1EA)',
         cp: (() => {
           const T = api.themeTokens(th);
           const d = i.eventDate ? api.fmt.dots(i.eventDate) : '';
@@ -550,7 +550,7 @@ class Component extends DCLogic {
         })(),
         primaryLabel: waiting ? (i.statusLabel === 'Suspenso' ? 'Ver situação' : 'Ver o Pix') : (draft ? 'Continuar editando' : 'Ver respostas'),
         primaryHref: waiting ? '#/Liberar/' + i.id : (draft ? '#/Editor/' + i.id : '#/Respostas/' + i.id),
-        primaryBg: ended ? '#FFFFFF' : '#5B3FD6', primaryFg: ended ? '#17151F' : '#FFFFFF', primaryRing: ended ? '#D6D3E0' : '#5B3FD6',
+        primaryBg: ended ? '#FFFFFF' : '#161513', primaryFg: ended ? '#161513' : '#FFFFFF', primaryRing: ended ? '#D9D2C5' : '#161513',
         secondLabel: release && !waiting ? 'Liberar' : (draft && !waiting ? 'Ver' : 'Editar'),
         secondHref: release && !waiting ? '#/Liberar/' + i.id : (draft && !waiting ? '#/c/' + i.id : '#/Editor/' + i.id),
         secondTarget: draft && !release && !waiting ? '_blank' : '_self',
@@ -567,7 +567,7 @@ class Component extends DCLogic {
     const count = (label) => (label === 'Todos' ? withStatus.length : withStatus.filter((i) => i.groupLabel === filterMap[label]).length);
     const pills = ['Todos', 'No ar', 'Em preparo', 'Encerrados'].map((label) => {
       const on = label === st.filter;
-      return { label: label + ' · ' + count(label), pressed: on ? 'true' : 'false', bg: on ? '#17151F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#17151F', border: on ? '#17151F' : '#D6D3E0', pick: () => this.setState({ filter: label }) };
+      return { label: label + ' · ' + count(label), pressed: on ? 'true' : 'false', bg: on ? '#161513' : '#FFFFFF', fg: on ? '#FFFFFF' : '#161513', border: on ? '#161513' : '#D9D2C5', pick: () => this.setState({ filter: label }) };
     });
     const pendingItem = all.find((i) => i.id === st.pending);
     const n = all.length;

@@ -8,36 +8,31 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
 .pwbox{position:relative}
 .pwbox .fld{padding-right:48px}
-.pweye{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#5E5A6B;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.pweye:hover{background:#F1EFF6;color:#17151F}
-.pweye:focus-visible{outline:2px solid #5B3FD6;outline-offset:1px}
-body{margin:0;background:#F5F4F8}
-.fld{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid #D6D3E0;border-radius:10px;background:#FFFFFF;color:#17151F;font:inherit;font-size:16px}
-.fld:focus{outline:2px solid #5B3FD6;outline-offset:1px;border-color:#5B3FD6}
+.pweye{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#5C5750;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pweye:hover{background:#F3F0E9;color:#161513}
+.pweye:focus-visible{outline:2px solid #E8601C;outline-offset:1px}
+body{margin:0;background:#F4F1EA}
+.fld{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid #D9D2C5;border-radius:10px;background:#FFFFFF;color:#161513;font:inherit;font-size:16px}
+.fld:focus{outline:2px solid #E8601C;outline-offset:1px;border-color:#B5470F}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F5F4F8; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
-  <form onSubmit="{{submit}}" style="width: 100%; max-width: 380px; background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 18px; padding: 32px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
-    <div style="display: flex; align-items: center; gap: 10px">
-      <div style="width: 36px; height: 36px; border-radius: 10px; background: #5B3FD6; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
-      </div>
-      <span style="font-weight: 700; font-size: 18px">Marque a data</span>
+<div style="min-height: 100vh; background: #F4F1EA; color: #161513; font-family: Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+  <form onSubmit="{{submit}}" style="width: 100%; max-width: 380px; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 18px; padding: 32px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center"><img src="/marca/logo.svg" alt="Marque a data" width="200" height="44" style="display: block; width: 200px; height: auto"></div>
+    <div>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">Entrar</h1>
+      <p style="margin: 6px 0 0; color: #5C5750; font-size: 14px">Entre com seu usuário e senha para criar e editar seus convites. Convidados não precisam de conta: eles abrem o convite pelo link.</p>
     </div>
     <div>
-      <h1 style="margin: 0; font-size: 24px; font-weight: 700">Entrar</h1>
-      <p style="margin: 6px 0 0; color: #5E5A6B; font-size: 14px">Entre com seu usuário e senha para criar e editar seus convites. Convidados não precisam de conta: eles abrem o convite pelo link.</p>
-    </div>
-    <div>
-      <label for="user" style="display: block; font-size: 13px; font-weight: 600; color: #3D3A4A; margin-bottom: 6px">Usuário ou e-mail</label>
+      <label for="user" style="display: block; font-size: 13px; font-weight: 600; color: #3D3935; margin-bottom: 6px">Usuário ou e-mail</label>
       <input class="fld" id="user" autocomplete="username" autocapitalize="none" spellcheck="false" value="{{username}}" onInput="{{onUsername}}">
     </div>
     <div>
-      <label for="pw" style="display: block; font-size: 13px; font-weight: 600; color: #3D3A4A; margin-bottom: 6px">Senha</label>
+      <label for="pw" style="display: block; font-size: 13px; font-weight: 600; color: #3D3935; margin-bottom: 6px">Senha</label>
       <div class="pwbox">
         <input class="fld" id="pw" type="{{eye.type}}" autocomplete="current-password" value="{{password}}" onInput="{{onPassword}}">
         <button type="button" class="pweye" onClick="{{eye.toggle}}" aria-label="{{eye.label}}" aria-pressed="{{eye.pressed}}" title="{{eye.label}}"><sc-if value="{{eye.shown}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.3 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if><sc-if value="{{eye.hidden}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if></button>
@@ -49,27 +44,27 @@ body{margin:0;background:#F5F4F8}
     <sc-if value="{{setupHint}}" hint-placeholder-val="{{ false }}">
       <p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FBEFD9; color: #6B3A00; font-size: 13px">A senha ainda não foi definida. No Vercel, abra o projeto › Settings › Environment Variables, crie a variável <strong>ADMIN_PASSWORD</strong> com a senha desejada e faça um novo deploy.</p>
     </sc-if>
-    <button type="submit" disabled="{{busy}}" style="min-height: 48px; border-radius: 10px; border: 0; background: #5B3FD6; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">{{buttonLabel}}</button>
-    <button type="button" onClick="{{toggleForgot}}" aria-expanded="{{forgotAttr}}" style="align-self: center; min-height: 40px; padding: 0 8px; border: 0; background: transparent; color: #4A32C4; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline">Esqueci minha senha</button>
+    <button type="submit" disabled="{{busy}}" style="min-height: 48px; border-radius: 10px; border: 0; background: #161513; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">{{buttonLabel}}</button>
+    <button type="button" onClick="{{toggleForgot}}" aria-expanded="{{forgotAttr}}" style="align-self: center; min-height: 40px; padding: 0 8px; border: 0; background: transparent; color: #B5470F; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline">Esqueci minha senha</button>
     <sc-if value="{{forgotHelp}}" hint-placeholder-val="{{ false }}">
-      <p role="status" data-testid="forgot-help" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #F4F1FE; color: #2F1F8F; font-size: 14px; line-height: 1.5">Peça a quem fez o seu convite (ou a um administrador da plataforma) um <strong>novo link de acesso</strong>. Pelo link você cria uma senha nova e continua de onde parou: nada se perde.</p>
+      <p role="status" data-testid="forgot-help" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDF3EC; color: #8F380B; font-size: 14px; line-height: 1.5">Peça a quem fez o seu convite (ou a um administrador da plataforma) um <strong>novo link de acesso</strong>. Pelo link você cria uma senha nova e continua de onde parou: nada se perde.</p>
     </sc-if>
     <sc-if value="{{forgotMail}}" hint-placeholder-val="{{ false }}">
-      <div data-testid="forgot-mail" style="padding: 14px; border-radius: 12px; background: #F4F1FE; display: flex; flex-direction: column; gap: 10px">
+      <div data-testid="forgot-mail" style="padding: 14px; border-radius: 12px; background: #FDF3EC; display: flex; flex-direction: column; gap: 10px">
         <sc-if value="{{fgSent}}" hint-placeholder-val="{{ false }}">
-          <p role="status" style="margin: 0; color: #2F1F8F; font-size: 14px; line-height: 1.5">Se houver uma conta com <strong>{{fgEmail}}</strong>, enviamos um link para criar uma senha nova. Ele vale por 2 horas. Veja também a caixa de spam.</p>
+          <p role="status" style="margin: 0; color: #8F380B; font-size: 14px; line-height: 1.5">Se houver uma conta com <strong>{{fgEmail}}</strong>, enviamos um link para criar uma senha nova. Ele vale por 2 horas. Veja também a caixa de spam.</p>
         </sc-if>
         <sc-if value="{{fgForm}}" hint-placeholder-val="{{ true }}">
-          <label for="fg-email" style="font-size: 13px; font-weight: 600; color: #2F1F8F">Seu e-mail</label>
+          <label for="fg-email" style="font-size: 13px; font-weight: 600; color: #8F380B">Seu e-mail</label>
           <input class="fld" id="fg-email" type="email" autocomplete="email" value="{{fgEmail}}" onInput="{{onFgEmail}}">
           <sc-if value="{{fgHasError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #8C1D13; font-size: 13px">{{fgError}}</p></sc-if>
-          <button type="button" data-testid="forgot-send" onClick="{{sendForgot}}" disabled="{{fgBusy}}" style="min-height: 44px; border-radius: 10px; border: 0; background: #17151F; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{fgLabel}}</button>
-          <span style="font-size: 12px; color: #3D3A4A">Não tem e-mail cadastrado? Peça um novo link de acesso a quem fez o seu convite.</span>
+          <button type="button" data-testid="forgot-send" onClick="{{sendForgot}}" disabled="{{fgBusy}}" style="min-height: 44px; border-radius: 10px; border: 0; background: #161513; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{fgLabel}}</button>
+          <span style="font-size: 12px; color: #3D3935">Não tem e-mail cadastrado? Peça um novo link de acesso a quem fez o seu convite.</span>
         </sc-if>
       </div>
     </sc-if>
     <sc-if value="{{canSignup}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 4px 0 0; padding-top: 14px; border-top: 1px solid #EEEDF3; text-align: center; font-size: 14px; color: #5E5A6B">Ainda não tem conta? <a href="#/Criar" data-testid="go-signup" style="font-weight: 700">Crie seu convite</a></p>
+      <p style="margin: 4px 0 0; padding-top: 14px; border-top: 1px solid #EFEBE4; text-align: center; font-size: 14px; color: #5C5750">Ainda não tem conta? <a href="#/Criar" data-testid="go-signup" style="font-weight: 700">Crie seu convite</a></p>
     </sc-if>
   </form>
 </div>

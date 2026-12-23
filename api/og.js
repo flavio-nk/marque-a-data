@@ -20,6 +20,8 @@ const W = 1200, H = 630;
 // muda quando o desenho da imagem muda (as imagens já guardadas pelos aplicativos são trocadas)
 const DESENHO = 'b1';
 const SITE = 'Marque a data';
+// prévia genérica: muda quando o desenho dela muda (b2: nova marca, 23/12/2026)
+const GENERICA = 'b2-g';
 const GENERIC_DESC = 'Toque para abrir o convite. É rápido e não precisa instalar nada.';
 const FONT_DIR = path.join(process.cwd(), 'api', '_lib', 'og-fonts');
 // fonte do título no convite → arquivo e peso (subconjunto latino)
@@ -69,7 +71,7 @@ function photoOf(inv) {
 
 function infoOf(inv, acc) {
   const pub = !!(inv && acc && isPublic(inv, acc));
-  if (!pub) return { pub: false, title: SITE, description: GENERIC_DESC, v: DESENHO + '-g' };
+  if (!pub) return { pub: false, title: SITE, description: GENERIC_DESC, v: GENERICA };
   const th = inv.theme || {};
   const su = inv.setup || {};
   const names = clean(inv.names) || clean(su.names) || clean(inv.coverTitle) || clean(inv.title) || 'Convite';
@@ -171,15 +173,23 @@ function overlayTree(d, hasPhoto) {
   return el('div', { width: W, height: H, display: 'flex', position: 'relative' }, kids);
 }
 
+// Prévia genérica com a marca (manual da marca): fundo papel, logo principal, texto em tinta e laranja escuro.
+let LOGO = null;
+function logoSrc() {
+  if (!LOGO) LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(FONT_DIR, 'marca-logo.png')).toString('base64');
+  return LOGO;
+}
+const LOCK_INK = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5C5750" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>').toString('base64');
+
 function genericTree() {
-  return el('div', { width: W, height: H, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22, background: '#17151F', color: '#FFFFFF' }, [
-    el('div', { display: 'flex', fontFamily: 'UI', fontWeight: 600, fontSize: 24, letterSpacing: 7, textTransform: 'uppercase', color: '#C9BFFF' }, 'Você recebeu um convite'),
-    el('div', { display: 'flex', fontFamily: 'Titulo', fontSize: 96, color: '#FFFFFF' }, SITE),
+  return el('div', { width: W, height: H, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 34, background: '#F4F1EA', color: '#161513' }, [
+    el('div', { display: 'flex', fontFamily: 'UI', fontWeight: 600, fontSize: 24, letterSpacing: 7, textTransform: 'uppercase', color: '#B5470F' }, 'Você recebeu um convite'),
+    { type: 'img', props: { src: logoSrc(), width: 640, height: Math.round(640 * 149 / 678) } },
     {
       type: 'div',
       props: {
-        style: { display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'UI', fontWeight: 600, fontSize: 24, color: 'rgba(255, 255, 255, 0.82)' },
-        children: [{ type: 'img', props: { src: LOCK, width: 22, height: 22 } }, 'Convite digital · abre no navegador, sem instalar nada']
+        style: { display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'UI', fontWeight: 600, fontSize: 24, color: '#5C5750' },
+        children: [{ type: 'img', props: { src: LOCK_INK, width: 22, height: 22 } }, 'Convite digital · abre no navegador, sem instalar nada']
       }
     }
   ]);
@@ -191,7 +201,6 @@ async function render(info, req) {
     { name: 'Data', data: font('cormorant-600'), weight: 600, style: 'normal' }
   ];
   if (!info.pub) {
-    fonts.push({ name: 'Titulo', data: font('greatvibes'), weight: 400, style: 'normal' });
     const svg = await satori(genericTree(), { width: W, height: H, fonts });
     return sharp(Buffer.from(svg)).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
   }

@@ -8,52 +8,52 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <style>
 .xbtn:hover{background:rgba(127,120,150,.16)}
-.xbtn:focus-visible{outline:2px solid #5B3FD6;outline-offset:2px}
-body{margin:0;background:#F5F4F8}
-a{color:#4A32C4}a:hover{color:#2F1F8F}
+.xbtn:focus-visible{outline:2px solid #E8601C;outline-offset:2px}
+body{margin:0;background:#F4F1EA}
+a{color:#B5470F}a:hover{color:#8F380B}
 button,input,select,textarea{font-family:inherit}
-.fld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D6D3E0;border-radius:10px;background:#FFFFFF;color:#17151F;font-size:14px}
-.fld:focus{outline:2px solid #5B3FD6;outline-offset:1px;border-color:#5B3FD6}
-.lbl{display:block;font-size:13px;font-weight:600;color:#3D3A4A;margin-bottom:6px}
-.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #D6D3E0;background:#FFFFFF;color:#17151F;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.btn:hover{background:#F5F4F8}
-.pri{border:0;background:#5B3FD6;color:#FFFFFF}
-.pri:hover{background:#4A32C4}
+.fld{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #D9D2C5;border-radius:10px;background:#FFFFFF;color:#161513;font-size:14px}
+.fld:focus{outline:2px solid #E8601C;outline-offset:1px;border-color:#B5470F}
+.lbl{display:block;font-size:13px;font-weight:600;color:#3D3935;margin-bottom:6px}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #D9D2C5;background:#FFFFFF;color:#161513;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{background:#F4F1EA}
+.pri{border:0;background:#161513;color:#FFFFFF}
+.pri:hover{background:#2E2B27}
 .danger{color:#B42318;border-color:#F1C4BE}
 button:disabled{opacity:.5;cursor:not-allowed}
 .seg{min-height:40px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
 .lrow{display:grid;grid-template-columns:minmax(180px,1.3fr) 170px 120px minmax(140px,1fr) 316px;gap:6px 14px;align-items:center}
-.lhead{padding:8px 20px;background:#FAF9FC;border-bottom:1px solid #EEECF3;color:#5E5A6B;font-size:12px;font-weight:600}
-.mlbl{display:none;font-size:11px;font-weight:600;color:#5E5A6B}
-.ib{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3D3A4A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
-.ib:hover{background:#F1EFF6}
-.ib:focus-visible,.tagb:focus-visible{outline:2px solid #5B3FD6;outline-offset:1px}
-.sbtn{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #D6D3E0;background:#FFFFFF;color:#17151F;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
-.sbtn:hover{background:#F5F4F8}
+.lhead{padding:8px 20px;background:#FAF8F4;border-bottom:1px solid #EEEAE2;color:#5C5750;font-size:12px;font-weight:600}
+.mlbl{display:none;font-size:11px;font-weight:600;color:#5C5750}
+.ib{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3D3935;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.ib:hover{background:#F3F0E9}
+.ib:focus-visible,.tagb:focus-visible{outline:2px solid #E8601C;outline-offset:1px}
+.sbtn{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #D9D2C5;background:#FFFFFF;color:#161513;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.sbtn:hover{background:#F4F1EA}
 .chip{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;max-width:100%;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.5;box-sizing:border-box}
 .chip>.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ptog{display:inline-flex;align-items:center;gap:4px;margin:2px 0 0 -6px;min-height:28px;padding:0 6px;border:0;border-radius:7px;background:transparent;color:#4A32C4;font-size:12px;font-weight:600;cursor:pointer}
-.ptog:hover{background:#F1EFF6}
-.ptog:focus-visible{outline:2px solid #5B3FD6;outline-offset:1px}
-.cad{display:flex;align-items:center;gap:6px;font-size:12px;color:#3D3A4A;line-height:1.45;white-space:nowrap}
+.ptog{display:inline-flex;align-items:center;gap:4px;margin:2px 0 0 -6px;min-height:28px;padding:0 6px;border:0;border-radius:7px;background:transparent;color:#B5470F;font-size:12px;font-weight:600;cursor:pointer}
+.ptog:hover{background:#F3F0E9}
+.ptog:focus-visible{outline:2px solid #E8601C;outline-offset:1px}
+.cad{display:flex;align-items:center;gap:6px;font-size:12px;color:#3D3935;line-height:1.45;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:900px){.lhead{display:none}.lrow{grid-template-columns:1fr 1fr;align-items:start}.lrow>.c-wide{grid-column:1/-1}.lrow>.c-act{justify-content:flex-start!important;margin-left:-6px}.mlbl{display:block}}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F5F4F8; color: #17151F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="min-height: 100vh; background: #F4F1EA; color: #161513; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
 
-  <header style="background: #FFFFFF; border-bottom: 1px solid #E3E1EA">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E6E1D8">
     <div style="max-width: 1100px; margin: 0 auto; padding: 12px 24px 0; display: flex; flex-direction: column; gap: 8px">
-      <nav aria-label="Caminho" style="font-size: 13px; color: #5E5A6B; display: flex; align-items: center; gap: 6px; min-width: 0">
-        <a href="Main.dc.html" style="color: #5E5A6B; font-weight: 600">Meus convites</a>
+      <nav aria-label="Caminho" style="font-size: 13px; color: #5C5750; display: flex; align-items: center; gap: 6px; min-width: 0">
+        <a href="Main.dc.html" style="color: #5C5750; font-weight: 600">Meus convites</a>
         <span aria-hidden="true">›</span>
-        <span style="color: #17151F; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{invTitle}}</span>
+        <span style="color: #161513; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{invTitle}}</span>
       </nav>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
-        <h1 style="margin: 0; font-size: 24px; letter-spacing: -0.02em; flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere">{{invTitle}}</h1>
+        <h1 style="margin: 0; font-size: 30px; flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; font-weight: 400; letter-spacing: -0.005em; font-family: 'Instrument Serif', Georgia, serif">{{invTitle}}</h1>
         <span style="padding: 4px 12px; border-radius: 999px; background: {{statusBg}}; color: {{statusFg}}; font-size: 13px; font-weight: 700">{{statusLabel}}</span>
         <a href="{{guestHref}}" target="_blank" rel="noopener" class="btn">Ver convite</a>
         <button class="btn" onClick="{{exportCsv}}">
@@ -62,7 +62,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </button>
       </div>
       <div role="tablist" aria-label="Seções do convite" style="display: flex; gap: 4px; margin-bottom: -1px; overflow-x: auto">
-        <a href="{{editHref}}" role="tab" aria-selected="false" style="padding: 12px 14px; color: #3D3A4A; font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap">Editar</a>
+        <a href="{{editHref}}" role="tab" aria-selected="false" style="padding: 12px 14px; color: #3D3935; font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap">Editar</a>
         <button role="tab" onClick="{{showList}}" aria-selected="{{listSel}}" style="padding: 12px 14px; border: 0; background: transparent; color: {{listTabFg}}; font-weight: 700; font-size: 15px; border-bottom: 3px solid {{listTabLine}}; cursor: pointer; white-space: nowrap">Convidados</button>
         <button role="tab" onClick="{{showShare}}" aria-selected="{{shareSel}}" style="padding: 12px 14px; border: 0; background: transparent; color: {{shareTabFg}}; font-weight: 700; font-size: 15px; border-bottom: 3px solid {{shareTabLine}}; cursor: pointer; white-space: nowrap">Compartilhar</button>
       </div>
@@ -71,16 +71,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   <main style="max-width: 1100px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px">
     <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
-      <section data-testid="respostas-bloqueado" aria-label="Convite sem liberação" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 18px 20px; border-radius: 16px; background: #EFECFB; border: 1px solid #D9D2F7">
+      <section data-testid="respostas-bloqueado" aria-label="Convite sem liberação" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 18px 20px; border-radius: 16px; background: #FBEDE3; border: 1px solid #F5D3BE">
         <div style="flex: 1 1 320px; min-width: 0">
           <h2 style="margin: 0 0 4px; font-size: 17px; font-weight: 800">{{lockTitle}}</h2>
-          <p style="margin: 0; font-size: 14px; color: #3D3A4A">{{lockText}}</p>
+          <p style="margin: 0; font-size: 14px; color: #3D3935">{{lockText}}</p>
         </div>
-        <a href="{{lockHref}}" data-testid="respostas-liberar" style="flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #5B3FD6; color: #FFFFFF; font-weight: 700; text-decoration: none">{{lockCta}}</a>
+        <a href="{{lockHref}}" data-testid="respostas-liberar" style="flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #161513; color: #FFFFFF; font-weight: 700; text-decoration: none">{{lockCta}}</a>
       </section>
     </sc-if>
     <sc-if value="{{isShare}}" hint-placeholder-val="{{ false }}">
-      <section aria-label="Compartilhar" style="background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 16px; padding: 22px; max-width: 640px">
+      <section aria-label="Compartilhar" style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 22px; max-width: 640px">
         <h2 style="margin: 0 0 14px; font-size: 18px">Enviar o convite</h2>
         <sc-if value="{{hasInv}}" hint-placeholder-val="{{ true }}">
           <dc-import name="Compartilhar" invite="{{shareInvite}}" on-slug-change="{{onSlug}}" hint-size="100%,360px"></dc-import>
@@ -89,23 +89,23 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </sc-if>
 
     <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
-    <section aria-label="Resumo das respostas" style="display: flex; flex-wrap: wrap; gap: 18px; padding: 20px 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E1EA">
+    <section aria-label="Resumo das respostas" style="display: flex; flex-wrap: wrap; gap: 18px; padding: 20px 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E6E1D8">
       <div style="flex: 2 1 440px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
         <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px">
           <span data-testid="sum-people" style="font-size: 40px; font-weight: 800; line-height: 1; color: #1E6B43">{{sum.people}}</span>
           <span style="font-size: 16px; font-weight: 600">{{sum.peopleLabel}}</span>
-          <span style="font-size: 14px; color: #5E5A6B">{{sum.peopleNote}}</span>
+          <span style="font-size: 14px; color: #5C5750">{{sum.peopleNote}}</span>
         </div>
-        <div role="img" aria-label="{{sum.barAria}}" style="display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #ECEAF3">
+        <div role="img" aria-label="{{sum.barAria}}" style="display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #EEEAE2">
           <span style="width: {{sum.yesPct}}; background: #1E8A4C"></span><span style="width: {{sum.noPct}}; background: #C2410C"></span>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px">
           <span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #1E8A4C; margin-right: 6px"></span><strong>{{sum.yes}}</strong> vão</span>
           <span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #C2410C; margin-right: 6px"></span><strong>{{sum.no}}</strong> não vão</span>
           <sc-if value="{{sum.hasPending}}" hint-placeholder-val="{{ true }}">
-            <span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #ECEAF3; border: 1px solid #C9C4DB; margin-right: 6px; box-sizing: border-box"></span><strong>{{sum.pending}}</strong> sem resposta</span>
+            <span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #EEEAE2; border: 1px solid #CDC5B7; margin-right: 6px; box-sizing: border-box"></span><strong>{{sum.pending}}</strong> sem resposta</span>
           </sc-if>
-          <span style="color: #5E5A6B">{{sum.total}}</span>
+          <span style="color: #5C5750">{{sum.total}}</span>
         </div>
       </div>
       <div style="flex: 1 1 250px; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 14px 16px; border-radius: 12px; background: {{dl.bg}}; border: 1px solid {{dl.ring}}">
@@ -119,30 +119,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
     </section>
 
-    <section aria-label="Enviar o convite" style="background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 16px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
+    <section aria-label="Enviar o convite" style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
       <span style="font-weight: 700">{{linkTitle}}</span>
-      <span data-testid="link-box" style="flex: 1 1 220px; min-width: 0; min-height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #F5F4F8; font-size: 15px; font-weight: 600; color: #17151F; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{shortLink}}</span>
+      <span data-testid="link-box" style="flex: 1 1 220px; min-width: 0; min-height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #F4F1EA; font-size: 15px; font-weight: 600; color: #161513; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{shortLink}}</span>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
         <button class="btn" onClick="{{copyLink}}">Copiar link</button>
         <button class="btn" onClick="{{shareWhatsApp}}" style="background: #1E7A45; border-color: #1E7A45; color: #FFFFFF">WhatsApp</button>
         <button class="btn" onClick="{{showShare}}">QR code e mais</button>
       </div>
-      <span style="flex-basis: 100%; font-size: 13px; color: #5E5A6B">{{linkNote}}</span>
-      <div style="flex-basis: 100%; display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #EEECF3">
+      <span style="flex-basis: 100%; font-size: 13px; color: #5C5750">{{linkNote}}</span>
+      <div style="flex-basis: 100%; display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #EEEAE2">
         <button role="switch" data-testid="personal-switch" onClick="{{togglePersonal}}" aria-checked="{{personalAttr}}" aria-label="Convites com o nome de cada convidado" style="position: relative; width: 46px; height: 26px; flex: none; border-radius: 999px; border: 0; background: {{switchBg}}; cursor: pointer; padding: 0">
           <span aria-hidden="true" style="position: absolute; top: 3px; left: {{switchKnob}}; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: left .15s"></span>
         </button>
-        <span style="font-size: 14px"><strong>Convites com o nome de cada convidado</strong> <span style="color: #5E5A6B">· {{personalNote}}</span></span>
+        <span style="font-size: 14px"><strong>Convites com o nome de cada convidado</strong> <span style="color: #5C5750">· {{personalNote}}</span></span>
       </div>
     </section>
 
-    <section aria-labelledby="list-title" style="background: #FFFFFF; border: 1px solid #E3E1EA; border-radius: 14px; overflow: hidden">
-      <div style="padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EEECF3">
+    <section aria-labelledby="list-title" style="background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 14px; overflow: hidden">
+      <div style="padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EEEAE2">
         <h2 id="list-title" style="margin: 0; font-size: 18px">{{listTitle}}</h2>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-          <div role="group" aria-label="Filtrar" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: #F1EFF6">
+          <div role="group" aria-label="Filtrar" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: #F3F0E9">
             <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-              <button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 34px; padding: 0 12px; border-radius: 9px; border: 0; background: {{t.bg}}; color: #17151F; font-weight: 600; font-size: 13px; cursor: pointer">{{t.label}}</button>
+              <button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 34px; padding: 0 12px; border-radius: 9px; border: 0; background: {{t.bg}}; color: #161513; font-weight: 600; font-size: 13px; cursor: pointer">{{t.label}}</button>
             </sc-for>
           </div>
           <label for="busca" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar por nome</label>
@@ -158,7 +158,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
       <ul style="list-style: none; margin: 0; padding: 0">
         <sc-for list="{{rows}}" as="g" hint-placeholder-count="4">
-          <li data-item="{{g.key}}" data-guest="{{g.guestId}}" style="position: relative; padding: {{g.pad}}; border-bottom: 1px solid #EEECF3">
+          <li data-item="{{g.key}}" data-guest="{{g.guestId}}" style="position: relative; padding: {{g.pad}}; border-bottom: 1px solid #EEEAE2">
             <sc-if value="{{g.viewing}}" hint-placeholder-val="{{ true }}">
               <div class="lrow" style="font-size: 13px">
                 <div class="c-wide" style="min-width: 0">
@@ -174,7 +174,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                         <span class="chip" title="{{p.title}}" style="border: 1px solid {{p.ring}}; background: {{p.bg}}; color: {{p.fg}}"><span aria-hidden="true" style="font-weight: 700">{{p.mark}}</span><span class="nm" style="text-decoration: {{p.deco}}">{{p.name}}</span><span class="sr">{{p.sr}}</span></span>
                       </sc-for>
                       <sc-if value="{{g.hasMore}}" hint-placeholder-val="{{ false }}">
-                        <span style="font-size: 12px; color: #5E5A6B; padding-left: 4px">{{g.more}}</span>
+                        <span style="font-size: 12px; color: #5C5750; padding-left: 4px">{{g.more}}</span>
                       </sc-if>
                     </div>
                   </sc-if>
@@ -183,17 +183,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
                   <span class="mlbl">Cadastrados</span>
                   <sc-if value="{{g.isGuest}}" hint-placeholder-val="{{ true }}">
                     <div style="display: flex; align-items: center; gap: 10px">
-                      <span title="Total de pessoas cadastradas" style="min-width: 34px; height: 34px; padding: 0 6px; box-sizing: border-box; border-radius: 9px; background: #F1EFF6; color: #17151F; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums">{{g.cadTotal}}</span>
+                      <span title="Total de pessoas cadastradas" style="min-width: 34px; height: 34px; padding: 0 6px; box-sizing: border-box; border-radius: 9px; background: #F3F0E9; color: #161513; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums">{{g.cadTotal}}</span>
                       <div style="display: flex; flex-direction: column">
                         <span class="cad"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>{{g.cadGuests}}</span>
                         <sc-if value="{{g.hasComp}}" hint-placeholder-val="{{ false }}">
-                          <span class="cad" style="color: #5E5A6B"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{g.cadComp}}</span>
+                          <span class="cad" style="color: #5C5750"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{g.cadComp}}</span>
                         </sc-if>
                       </div>
                     </div>
                   </sc-if>
                   <sc-if value="{{g.notGuest}}" hint-placeholder-val="{{ false }}">
-                    <span style="font-size: 12px; color: #5E5A6B">Resposta pelo link geral</span>
+                    <span style="font-size: 12px; color: #5C5750">Resposta pelo link geral</span>
                   </sc-if>
                 </div>
                 <div>
@@ -210,12 +210,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
                       <span title="Restrição alimentar: {{g.diet}}" style="display: inline-flex; align-items: center; gap: 4px; max-width: 100%; box-sizing: border-box; padding: 2px 8px; border-radius: 6px; background: #FFF4E5; color: #8A4B00; font-size: 12px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 3v8a2 2 0 0 0 2 2v8"></path><path d="M11 3v8a2 2 0 0 1-2 2"></path><path d="M17 21V3c-2 1-3 4-3 8h3"></path></svg><span class="sr">Restrição alimentar: </span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{g.diet}}</span></span>
                     </sc-if>
                     <sc-if value="{{g.hasMsg}}" hint-placeholder-val="{{ false }}">
-                      <button type="button" class="tagb" onClick="{{g.toggleMsg}}" aria-expanded="{{g.msgExpanded}}" title="{{g.msgQuoted}}" style="display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: #EEEAFB; color: #43299F; font-size: 12px; font-weight: 600; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>Mensagem</button>
+                      <button type="button" class="tagb" onClick="{{g.toggleMsg}}" aria-expanded="{{g.msgExpanded}}" title="{{g.msgQuoted}}" style="display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: #FBEBE0; color: #8F380B; font-size: 12px; font-weight: 600; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>Mensagem</button>
                     </sc-if>
-                    <sc-if value="{{g.noNotes}}" hint-placeholder-val="{{ true }}"><span style="color: #B9B5C6">—</span></sc-if>
+                    <sc-if value="{{g.noNotes}}" hint-placeholder-val="{{ true }}"><span style="color: #BDB6AA">—</span></sc-if>
                   </div>
                   <sc-if value="{{g.msgOpen}}" hint-placeholder-val="{{ false }}">
-                    <p data-msg="{{g.key}}" style="margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; background: #F6F4FD; color: #17151F; font-size: 13px; font-style: italic; overflow-wrap: anywhere">{{g.msgQuoted}}</p>
+                    <p data-msg="{{g.key}}" style="margin: 6px 0 0; padding: 8px 10px; border-radius: 8px; background: #FDF5EF; color: #161513; font-size: 13px; font-style: italic; overflow-wrap: anywhere">{{g.msgQuoted}}</p>
                   </sc-if>
                 </div>
                 <div class="c-wide c-act" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0">
@@ -250,12 +250,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <div>
                   <label class="lbl" for="{{g.ids.comp}}">Acompanhantes extras</label>
                   <input class="fld" id="{{g.ids.comp}}" type="number" min="0" max="20" value="{{g.ed.companions}}" onInput="{{g.onCompanions}}">
-                  <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">{{g.ed.total}}</span>
+                  <span style="display: block; margin-top: 6px; font-size: 12px; color: #5C5750">{{g.ed.total}}</span>
                 </div>
                 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
                   <button type="submit" class="btn pri">Salvar</button>
                   <button type="button" class="btn" onClick="{{g.cancel}}">Cancelar</button>
-                  <span style="font-size: 12px; color: #5E5A6B">O link deste convidado continua o mesmo.</span>
+                  <span style="font-size: 12px; color: #5C5750">O link deste convidado continua o mesmo.</span>
                 </div>
               </form>
             </sc-if>
@@ -264,12 +264,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <form data-answer="{{g.key}}" onSubmit="{{ans.save}}" style="display: flex; flex-direction: column; gap: 12px">
                 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
                   <strong style="font-size: 16px">{{g.name}}</strong>
-                  <span style="font-size: 13px; color: #5E5A6B">{{ans.title}}</span>
+                  <span style="font-size: 13px; color: #5C5750">{{ans.title}}</span>
                 </div>
                 <sc-if value="{{ans.isGuest}}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; flex-direction: column; gap: 8px">
                     <sc-for list="{{ans.rows}}" as="pr" hint-placeholder-count="2">
-                      <div data-person="{{pr.idx}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border: 1px solid #E3E1EA; border-radius: 10px">
+                      <div data-person="{{pr.idx}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border: 1px solid #E6E1D8; border-radius: 10px">
                         <sc-if value="{{pr.fixed}}" hint-placeholder-val="{{ true }}">
                           <span style="flex: 1 1 180px; font-weight: 600">{{pr.name}}</span>
                         </sc-if>
@@ -283,8 +283,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
                       </div>
                     </sc-for>
                     <sc-for list="{{ans.extraRows}}" as="er" hint-placeholder-count="1">
-                      <div data-extra="{{er.idx}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border: 1px dashed #D6D3E0; border-radius: 10px">
-                        <label for="{{er.id}}" style="font-size: 13px; font-weight: 600; color: #3D3A4A">{{er.label}}</label>
+                      <div data-extra="{{er.idx}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border: 1px dashed #D9D2C5; border-radius: 10px">
+                        <label for="{{er.id}}" style="font-size: 13px; font-weight: 600; color: #3D3935">{{er.label}}</label>
                         <input class="fld" id="{{er.id}}" value="{{er.value}}" onInput="{{er.onInput}}" placeholder="Nome do acompanhante" style="flex: 1 1 200px; width: auto">
                         <button type="button" class="btn" onClick="{{er.remove}}" aria-label="{{er.removeAria}}">Remover</button>
                       </div>
@@ -292,7 +292,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                     <sc-if value="{{ans.canAddExtra}}" hint-placeholder-val="{{ false }}">
                       <button type="button" class="btn" data-testid="add-extra" onClick="{{ans.addExtra}}" style="align-self: flex-start; border-style: dashed">+ Adicionar acompanhante</button>
                     </sc-if>
-                    <span style="font-size: 12px; color: #5E5A6B">{{ans.limitText}}</span>
+                    <span style="font-size: 12px; color: #5C5750">{{ans.limitText}}</span>
                   </div>
                 </sc-if>
                 <sc-if value="{{ans.isResp}}" hint-placeholder-val="{{ false }}">
@@ -332,9 +332,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </sc-for>
       </ul>
       <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 0; padding: 28px 20px; text-align: center; color: #5E5A6B">{{emptyText}}</p>
+        <p style="margin: 0; padding: 28px 20px; text-align: center; color: #5C5750">{{emptyText}}</p>
       </sc-if>
-      <div style="padding: 14px 20px; font-size: 13px; color: #5E5A6B">{{footer}}</div>
+      <div style="padding: 14px 20px; font-size: 13px; color: #5C5750">{{footer}}</div>
     </section>
     </sc-if>
   </main>
@@ -342,7 +342,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <sc-if value="{{addModal.open}}" hint-placeholder-val="{{ false }}">
     <div onClick="{{addModal.backdrop}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(15, 14, 20, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
       <div role="dialog" aria-modal="true" aria-labelledby="add-title" data-testid="novo-convite" tabindex="-1" style="position: relative; width: min(760px, 100%); max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; padding: 20px 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35)">
-        <button type="button" class="xbtn" onClick="{{addModal.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3A4A; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        <button type="button" class="xbtn" onClick="{{addModal.close}}" aria-label="Fechar" title="Fechar" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #3D3935; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         <form onSubmit="{{addModal.save}}" style="display: flex; flex-direction: column; gap: 14px">
           <h2 id="add-title" style="margin: 0; padding-right: 48px; font-size: 18px">{{addModal.title}}</h2>
           <sc-if value="{{addModal.hasLast}}" hint-placeholder-val="{{ false }}">
@@ -353,7 +353,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <div>
                 <label class="lbl" for="g-name">Nome do convite</label>
                 <input class="fld" id="g-name" value="{{form.name}}" onInput="{{form.onName}}" placeholder="Ex.: Família Silva">
-                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">Aparece no convite. Vazio: usa os nomes dos convidados.</span>
+                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5C5750">Aparece no convite. Vazio: usa os nomes dos convidados.</span>
               </div>
               <div>
                 <label class="lbl" for="g-people">Convidados (um nome por linha)</label>
@@ -362,7 +362,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <div>
                 <label class="lbl" for="g-comp">Acompanhantes extras</label>
                 <input class="fld" id="g-comp" type="number" min="0" max="20" value="{{form.companions}}" onInput="{{form.onCompanions}}">
-                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5E5A6B">{{form.total}}</span>
+                <span style="display: block; margin-top: 6px; font-size: 12px; color: #5C5750">{{form.total}}</span>
               </div>
             </div>
           </sc-if>
@@ -370,7 +370,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <div style="display: flex; flex-direction: column; gap: 10px">
               <label class="lbl" for="g-bulk" style="margin: 0">Um convite por linha</label>
               <textarea class="fld" id="g-bulk" rows="7" value="{{bulkText}}" onInput="{{onBulk}}" placeholder="Família Silva: João Silva, Maria Silva +2&#10;Carlos Souza +1&#10;Ana Lima, Bia Lima" style="resize: vertical; font-family: ui-monospace, monospace; font-size: 13px"></textarea>
-              <p style="margin: 0; font-size: 13px; color: #5E5A6B">Formato: <strong>Nome do convite:</strong> convidados separados por vírgula e <strong>+N</strong> para acompanhantes extras. O nome do convite e o +N são opcionais. {{bulkCount}}</p>
+              <p style="margin: 0; font-size: 13px; color: #5C5750">Formato: <strong>Nome do convite:</strong> convidados separados por vírgula e <strong>+N</strong> para acompanhantes extras. O nome do convite e o +N são opcionais. {{bulkCount}}</p>
             </div>
           </sc-if>
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 4px">
@@ -386,9 +386,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </sc-if>
 
   <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); max-width: calc(100% - 32px); box-sizing: border-box; background: #17151F; color: #FFFFFF; padding: 12px 18px; border-radius: 10px; font-size: 14px; display: flex; align-items: center; gap: 16px">
+    <div role="status" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); max-width: calc(100% - 32px); box-sizing: border-box; background: #161513; color: #FFFFFF; padding: 12px 18px; border-radius: 10px; font-size: 14px; display: flex; align-items: center; gap: 16px">
       <span style="overflow-wrap: anywhere">{{toast}}</span>
-      <button onClick="{{closeToast}}" style="border: 0; background: transparent; color: #C9BEFF; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 32px">OK</button>
+      <button onClick="{{closeToast}}" style="border: 0; background: transparent; color: #F3A877; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 32px">OK</button>
     </div>
   </sc-if>
 </div>
@@ -531,8 +531,8 @@ class Component extends DCLogic {
     const inv = this.state.inv;
     const seg = (on, kind) => ({
       bg: on ? (kind === 'yes' ? '#1E6B43' : '#8A4B00') : '#FFFFFF',
-      fg: on ? '#FFFFFF' : '#17151F',
-      ring: on ? (kind === 'yes' ? '#1E6B43' : '#8A4B00') : '#D6D3E0'
+      fg: on ? '#FFFFFF' : '#161513',
+      ring: on ? (kind === 'yes' ? '#1E6B43' : '#8A4B00') : '#D9D2C5'
     });
     const common = {
       dietId: 'an-diet-' + a.key, msgId: 'an-msg-' + a.key,
@@ -652,7 +652,7 @@ class Component extends DCLogic {
     const pending = items.filter((it) => !it.r).length;
     const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
     const stats = [
-      { label: 'Convites', value: String(items.length), note: pending ? plural(pending, 'aguardando resposta', 'aguardando resposta') : (items.length ? 'todos responderam' : 'nenhum ainda'), color: '#17151F' },
+      { label: 'Convites', value: String(items.length), note: pending ? plural(pending, 'aguardando resposta', 'aguardando resposta') : (items.length ? 'todos responderam' : 'nenhum ainda'), color: '#161513' },
       { label: 'Vão comparecer', value: String(sum.g + sum.c), note: plural(sum.g, 'convidado', 'convidados') + ' + ' + plural(sum.c, 'acompanhante', 'acompanhantes'), color: '#1E6B43' },
       { label: 'Não vão comparecer', value: String(sum.n), note: sum.n === 1 ? 'pessoa' : 'pessoas', color: '#8A4B00' }
     ];
@@ -674,7 +674,7 @@ class Component extends DCLogic {
       const answering = !!(st.answer && st.answer.key === it.key);
       const Y = (n) => ({ name: n, mark: '✓', sr: ' (vai)', title: n + ' · vai', bg: '#E3F3EA', fg: '#1E6B43', ring: '#E3F3EA', deco: 'none' });
       const N = (n) => ({ name: n, mark: '✕', sr: ' (não vai)', title: n + ' · não vai', bg: '#FFFFFF', fg: '#8E2A1F', ring: '#F2C4BE', deco: 'line-through' });
-      const W = (n) => ({ name: n, mark: '·', sr: ' (aguardando)', title: n + ' · aguardando resposta', bg: '#FFFFFF', fg: '#5E5A6B', ring: '#E3E1EA', deco: 'none' });
+      const W = (n) => ({ name: n, mark: '·', sr: ' (aguardando)', title: n + ' · aguardando resposta', bg: '#FFFFFF', fg: '#5C5750', ring: '#E6E1D8', deco: 'none' });
       const A = (n) => ({ name: n, mark: '+', sr: ' (acompanhante)', title: n + ' · acompanhante', bg: '#E3F3EA', fg: '#1E6B43', ring: '#E3F3EA', deco: 'none' });
       const people = [];
       let more = '', going = 0, notGoing = 0;
@@ -724,8 +724,8 @@ class Component extends DCLogic {
         status: !r ? 'Pendente' : (r.go ? (going > 1 ? 'Vão' : 'Vai') : (notGoing > 1 ? 'Não vão' : 'Não vai')),
         hasFrac: !!(r && r.go && g), frac: g ? going + '/' + g.max : '',
         statusTitle: r ? (r.via === 'painel' ? 'Registrada por você em ' : 'Resposta em ') + api.fmt.short(r.updatedAt || r.createdAt) : 'Aguardando resposta',
-        badgeBg: !r ? '#F1EFF6' : (r.go ? '#E3F3EA' : '#FDECEA'),
-        badgeFg: !r ? '#3D3A4A' : (r.go ? '#1E6B43' : '#B42318'),
+        badgeBg: !r ? '#F3F0E9' : (r.go ? '#E3F3EA' : '#FDECEA'),
+        badgeFg: !r ? '#3D3935' : (r.go ? '#1E6B43' : '#B42318'),
         people, hasMore: !!more, more,
         hasDiet: !!(r && r.diet), diet: (r && r.diet) || '',
         hasMsg: !!(r && r.msg), msgQuoted: r && r.msg ? '“' + r.msg + '”' : '', msgOpen, msgExpanded: msgOpen ? 'true' : 'false',
@@ -813,15 +813,15 @@ class Component extends DCLogic {
     const past = !!dDate && dDate.getTime() < Date.now();
     const daysLeft = dDate ? Math.ceil((dDate.getTime() - Date.now()) / 86400000) : 0;
     const ddmm = dDate ? String(dDate.getDate()).padStart(2, '0') + '/' + String(dDate.getMonth() + 1).padStart(2, '0') : '';
-    const dlV = !inv ? { title: '', note: '', bg: '#FFFFFF', ring: '#E3E1EA', fg: '#5E5A6B', canRemind: false, canSet: false, remind: () => {} } : (deadline ? {
+    const dlV = !inv ? { title: '', note: '', bg: '#FFFFFF', ring: '#E6E1D8', fg: '#5C5750', canRemind: false, canSet: false, remind: () => {} } : (deadline ? {
       title: 'Prazo de resposta: ' + api.fmt.day(deadline),
       note: past ? 'O prazo terminou: o formulário está fechado.' : (daysLeft <= 1 ? 'termina amanhã' : 'faltam ' + daysLeft + ' dias') + (guests.length && pending ? ' · ' + plural(pending, 'convite ainda não respondeu', 'convites ainda não responderam') : ''),
       bg: past ? '#FDECEA' : '#FFF8EA', ring: past ? '#F2C4BE' : '#F3D9A8', fg: past ? '#8C1D13' : '#6B3E00',
       canRemind: !past, canSet: false,
       remind: () => this.copy('Oi! Ainda não recebemos sua confirmação para ' + inv.title + '. Responda até ' + ddmm + ' pelo convite: ' + link, 'Lembrete copiado: cole no WhatsApp de quem ainda não respondeu.')
-    } : { title: 'Sem prazo de resposta', note: 'As respostas ficam abertas até você definir um prazo.', bg: '#F5F4F8', ring: '#E3E1EA', fg: '#5E5A6B', canRemind: false, canSet: true, remind: () => {} });
+    } : { title: 'Sem prazo de resposta', note: 'As respostas ficam abertas até você definir um prazo.', bg: '#F4F1EA', ring: '#E6E1D8', fg: '#5C5750', canRemind: false, canSet: true, remind: () => {} });
     const view = st.view === 'share' ? 'share' : 'list';
-    const tabStyle = (on) => ({ fg: on ? '#3B26A8' : '#3D3A4A', line: on ? '#5B3FD6' : 'transparent' });
+    const tabStyle = (on) => ({ fg: on ? '#8F380B' : '#3D3935', line: on ? '#E8601C' : 'transparent' });
     const slug = inv ? String(inv.title).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : 'convite';
 
     // liberação (convites de clientes): null = não se aplica
@@ -848,7 +848,7 @@ class Component extends DCLogic {
       sum: sumV, dl: dlV,
       shortLink: link ? api.shortLink(link) : '—',
       personalAttr: personalOn ? 'true' : 'false',
-      switchBg: personalOn ? '#5B3FD6' : '#C9C4DB', switchKnob: personalOn ? '23px' : '3px',
+      switchBg: personalOn ? '#161513' : '#CDC5B7', switchKnob: personalOn ? '23px' : '3px',
       personalNote: personalOn ? plural(guests.length, 'convite individual', 'convites individuais') + ' · cada um recebe o seu link' : 'cada convidado recebe o seu link e você limita os acompanhantes',
       togglePersonal: () => {
         if (!inv) return;

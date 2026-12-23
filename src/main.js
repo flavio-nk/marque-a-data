@@ -140,7 +140,7 @@ function PhoneFrame({ children }) {
 }
 
 function Loading() {
-  return h('div', { style: 'min-height:100vh;display:flex;align-items:center;justify-content:center;font:500 15px "Plus Jakarta Sans",system-ui,sans-serif;color:#5E5A6B' }, 'Carregando…');
+  return h('div', { style: 'min-height:100vh;display:flex;align-items:center;justify-content:center;font:500 15px Inter,system-ui,sans-serif;color:#5C5750' }, 'Carregando…');
 }
 
 function App() {
