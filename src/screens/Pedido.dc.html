@@ -1332,7 +1332,7 @@ class Component extends DCLogic {
 
     return {
       plat, headTitle: plat ? 'Novo convite' : 'Pedido de convite digital',
-      backHref: logged ? '#/Main' : '#/Criar', backLabel: logged ? 'Meus convites' : 'Voltar',
+      backHref: logged ? '#/Main' : '/', backLabel: logged ? 'Meus convites' : 'Voltar',
       headerMax: wide ? '1180px' : '760px', layoutMax: wide ? '1180px' : '760px',
       intro: (plat ? 'Em 2 passos o convite fica pronto, e você ' : 'Em 3 passos você monta o convite e ') +
         (wide ? 'vê ao lado como ele vai ficando.' : 'vê como ele vai ficando no botão “Ver o convite”.') +

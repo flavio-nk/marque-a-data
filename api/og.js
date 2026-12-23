@@ -270,6 +270,8 @@ async function lookup(idOrSlug) {
 async function page(req, res, p) {
   let html = '';
   try { html = await indexHtml(req); } catch (e) { console.error(e); throw httpError(502, 'Não foi possível abrir o convite agora.'); }
+  // a página inicial (site de divulgação) e as etiquetas dela ficam fora da página do convite
+  html = html.replace(/<!--site-meta-->[\s\S]*?<!--\/site-meta-->/, '').replace(/<!--site-->[\s\S]*?<!--\/site-->/, '');
   try {
     const slug = String(p || '').split('/').filter(Boolean)[0] || '';
     const { inv, info } = await lookup(slug);

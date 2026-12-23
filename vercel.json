@@ -51,10 +51,6 @@
     {
       "source": "/pedido",
       "destination": "/index.html"
-    },
-    {
-      "source": "/criar",
-      "destination": "/index.html"
     }
   ],
   "functions": {
@@ -62,5 +58,12 @@
       "includeFiles": "api/_lib/og-fonts/**",
       "maxDuration": 15
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/criar",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }

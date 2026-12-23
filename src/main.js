@@ -8,8 +8,9 @@ const h = React.createElement;
 const ADMIN = new Set(['Main', 'Novo', 'Temas', 'CriarTema', 'Editor', 'Respostas', 'Usuarios', 'Pedidos', 'Liberar', 'Confirmar', 'Vendas']);
 // telas só de administradores
 const ADMIN_ONLY = new Set(['Usuarios', 'Pedidos', 'Vendas']);
-// telas abertas sem login: link de acesso do cliente, formulário de pedido, página de venda e termos
-const PUBLIC = new Set(['Acesso', 'Pedido', 'Criar', 'Termos']);
+// telas abertas sem login: link de acesso do cliente, formulário de pedido e termos
+// (a página de venda é a página inicial, em index.html)
+const PUBLIC = new Set(['Acesso', 'Pedido', 'Termos']);
 // com o cadastro pelo site aberto, os dois primeiros passos do convite funcionam sem conta
 // (a conta é pedida ao escolher o visual)
 const ANON = new Set(['Novo', 'Temas']);
@@ -29,14 +30,14 @@ function parseRoute() {
   }
   // formulário de pedido: /pedido (link fácil de divulgar)
   if (/^\/pedido\/?$/.test(window.location.pathname) && !window.location.hash) return { name: 'Pedido', params: {}, key: 'pedido' };
-  // página de venda: /criar
-  if (/^\/criar\/?$/.test(window.location.pathname) && !window.location.hash) return { name: 'Criar', params: {}, key: 'criar' };
   const raw = window.location.hash.replace(/^#\/?/, '');
   const [pathPart, queryPart] = raw.split('?');
   const parts = pathPart.split('/').filter(Boolean);
   const params = {};
   new URLSearchParams(queryPart || '').forEach((v, k) => { params[k] = v; });
   let name = parts[0] || 'Main';
+  // a antiga página de venda virou a página inicial
+  if (name === 'Criar') { window.location.replace('/'); return { name: 'Main', params: {}, key: 'criar' }; }
   if (name === 'c') { name = 'Convite'; }
   if (name === 'Convidados') name = 'Respostas'; // a tela de convites individuais foi unida à de respostas
   if (parts[1]) params.id = decodeURIComponent(parts[1]);
@@ -176,7 +177,7 @@ function App() {
     return h(Acesso, { key: route.key, route, onLogin: () => refreshMe().then(() => { window.location.hash = '#/Main'; }) });
   }
   if (!me) return h(Loading);
-  if (route.name === 'Criar' || route.name === 'Termos') {
+  if (route.name === 'Termos') {
     const Page = getComponent(route.name);
     return h(Page, { key: route.key + ':' + visit, route, me });
   }
@@ -201,5 +202,21 @@ function App() {
 }
 
 const root = document.getElementById('app');
-root.textContent = ''; // remove a tela de carregamento desenhada antes do app chegar
-render(h(App), root);
+// página inicial (site de divulgação, em index.html): o app só começa quando o endereço vira uma
+// rota (#/Main, #/Novo…); até lá nada é desenhado nem buscado (ver public/site-boot.js)
+const isSite = () => document.documentElement.classList.contains('site') && window.location.pathname === '/' && !/^#\/./.test(window.location.hash);
+const isSiteUrl = () => window.location.pathname === '/' && !/^#\/./.test(window.location.hash);
+function start() {
+  document.documentElement.classList.remove('site');
+  // o site sai da página: o app tem os próprios títulos e menus
+  const site = document.getElementById('site');
+  if (site) site.remove();
+  // voltar do app para a página inicial (ex.: botão Voltar do navegador) recarrega o site
+  window.addEventListener('hashchange', () => { if (isSiteUrl()) window.location.reload(); });
+  root.textContent = ''; // remove a tela de carregamento desenhada antes do app chegar
+  render(h(App), root);
+}
+if (isSite()) {
+  const wait = () => { if (!isSite()) { window.removeEventListener('hashchange', wait); start(); } };
+  window.addEventListener('hashchange', wait);
+} else start();

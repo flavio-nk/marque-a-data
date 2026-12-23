@@ -195,7 +195,7 @@ class Component extends DCLogic {
       logout: () => { if (this.props.onLogout) this.props.onLogout(); },
       hasError: !!S.error, error: S.error,
       cfgOpen: !!S.open,
-      openHint: S.open ? 'Aberto: qualquer pessoa cria conta e monta convites em /criar.' : 'Fechado: a página /criar mostra "em breve" e ninguém se cadastra.',
+      openHint: S.open ? 'Aberto: qualquer pessoa cria conta e monta convites pela página inicial (marqueadata.com.br).' : 'Fechado: a página inicial mostra "em breve" no lugar dos botões de criar e ninguém se cadastra.',
       onOpen: (e) => this.setState({ open: !!e.target.checked, cfgNote: '' }),
       priceInput: S.priceInput,
       onPrice: (e) => this.setState({ priceInput: e.target.value, cfgNote: '' }),
